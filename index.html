@@ -7,7 +7,7 @@
 <title>Coup de chat</title>
 <link rel="icon" href="assets/icon.png?v=2">
 <link rel="apple-touch-icon" href="assets/icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=56">
+<link rel="stylesheet" href="styles.css?v=57">
 <script>
 // the background: a new one each time the app is opened (all of them come up before one repeats), or the one chosen in Settings
 window.BG = {
@@ -32,7 +32,7 @@ BG.show();
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="assets/icon.png?v=2" alt="" width="24" height="24"> <b>Coup de chat</b> <span id="testTag" class="tensetag" hidden>TEST</span></div>
+  <div class="brand"><img src="assets/icon.png?v=2" alt="" width="24" height="24"> <b>Coup de chat</b> <span id="testTag" class="tensetag" hidden>PAUSED</span></div>
   <nav id="nav">
     <button data-view="home" class="active">Home</button>
     <button data-view="tcfhub">TCF Exercises</button>
@@ -806,7 +806,9 @@ BG.show();
         <button id="testVoice">🔊 Test voice</button>
         <button id="exportBtn">Back up progress</button>
         <label class="filebtn">Restore backup<input type="file" id="importFile" accept=".json"></label>
+        <button id="pauseBtn">Pause saving</button>
       </div>
+      <p class="muted small" id="pauseNote"></p>
       <p class="muted small" id="envNote"></p>
     </div>
   </section>
@@ -817,15 +819,15 @@ BG.show();
 <script src="data/verbs.js"></script>
 <script src="data/sentences.js"></script>
 <script src="data/lessons.js"></script>
-<script src="data/extra.js?v=56"></script>
-<script src="data/tcf.js?v=56"></script>
+<script src="data/extra.js?v=57"></script>
+<script src="data/tcf.js?v=57"></script>
 <script src="data/sounds.js"></script>
-<script src="data/comp.js?v=56"></script>
-<script src="data/warmup.js?v=56"></script>
-<script src="data/task3_easy.js?v=56"></script>
-<script src="data/task3_b2.js?v=56"></script>
-<script src="task3.js?v=56"></script>
-<script src="drills.js?v=56"></script>
-<script src="app.js?v=56"></script>
+<script src="data/comp.js?v=57"></script>
+<script src="data/warmup.js?v=57"></script>
+<script src="data/task3_easy.js?v=57"></script>
+<script src="data/task3_b2.js?v=57"></script>
+<script src="task3.js?v=57"></script>
+<script src="drills.js?v=57"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>

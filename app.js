@@ -72,22 +72,31 @@ function check(user, answers) {
 
 // ---------------------------------------------------------------- storage
 const KEY = "monfrancais-v1";
-// While testing, practice stays in memory and is gone after a reload; only settings are saved.
-// Set to false at launch.
-const TEST_MODE = true;
-const store = (() => {
-  let d;
-  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { d = {}; }
-  if (TEST_MODE) {
-    // set aside anything recorded while testing, then start empty
-    if (Object.keys(d).some(k => k !== "settings")) localStorage.setItem(KEY + "-testing", JSON.stringify(d));
-    d = { settings: d.settings || {} };
-    localStorage.setItem(KEY, JSON.stringify(d));
-  }
-  d.items ||= {}; d.misses ||= []; d.log ||= []; d.tcf ||= []; d.speak ||= {}; d.settings ||= {}; d.days ||= {};
-  return d;
-})();
-const save = () => localStorage.setItem(KEY, JSON.stringify(TEST_MODE ? { settings: store.settings } : store));
+// Settings -> Pause saving: practice then stays in memory and is dropped at the next reload; what was saved before stays as it is
+const PAUSE = KEY + "-paused";
+let paused = !!localStorage.getItem(PAUSE);
+const readSaved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const withDefaults = d => { d.items ||= {}; d.misses ||= []; d.log ||= []; d.tcf ||= []; d.speak ||= {}; d.settings ||= {}; d.days ||= {}; return d; };
+const store = withDefaults(readSaved());
+const save = () => localStorage.setItem(KEY, JSON.stringify(paused ? { ...readSaved(), settings: store.settings } : store)); // settings are kept even while paused
+function setPaused(on) {
+  if (on) { save(); localStorage.setItem(PAUSE, "1"); paused = true; showPaused(); toast("Saving is paused. Your saved progress is safe."); }
+  else { localStorage.removeItem(PAUSE); location.reload(); } // the reload drops the practice done while paused
+}
+function showPaused() {
+  $("#testTag").hidden = !paused; $("#pauseBtn").textContent = paused ? "Resume saving" : "Pause saving";
+  $("#pauseNote").textContent = paused ? "Paused: new practice isn't saved, and it's dropped when you reload or press Resume saving. Progress from before the pause is safe." : "Your practice is saved in this browser as you go.";
+}
+// the app open in two windows: take over what the other one saved, so neither overwrites the other
+window.addEventListener("storage", e => {
+  if (e.key === PAUSE) { if (e.newValue) { paused = true; showPaused(); } else location.reload(); return; }
+  if (e.key !== KEY || !e.newValue || paused) return;
+  const draft = tcfDraft, d = withDefaults(readSaved());
+  d.tcf = d.tcf.map(a => draft && a.date === draft.date ? draft : a); // the answer on screen stays the same object
+  if (draft && store.tcf.includes(draft) && !d.tcf.includes(draft)) d.tcf.unshift(draft);
+  for (const k of Object.keys(store)) delete store[k];
+  Object.assign(store, d); updateBadge(); renderHome();
+});
 const BOX_DAYS = [0, 1, 3, 7, 21], LEARNED = 5; // box 5 = answered right after the 21-day wait: off the list
 const dayStart = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 // which "Today" tile an answer counts for
@@ -1527,13 +1536,12 @@ function init() {
   };
   $("#importFile").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    if (TEST_MODE) return toast("Restore is off in test mode.");
+    if (paused) return toast("Press Resume saving first, then restore.");
     try { const d = JSON.parse(await f.text()); if (!d.items) throw 0; localStorage.setItem(KEY, JSON.stringify(d)); location.reload(); } catch { toast("That file isn't a Coup de chat backup."); }
   };
   speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
   const notes = [];
-  $("#testTag").hidden = !TEST_MODE;
-  if (TEST_MODE) notes.push("Test mode: practice isn't saved and clears when you reload the page. Your settings are kept.");
+  $("#pauseBtn").onclick = () => setPaused(!paused); showPaused();
   if (!SR) notes.push("Speech recognition isn't available in this browser: open the app in Google Chrome to answer by voice.");
   if (location.protocol === "file:") notes.push("Opened as a file: the microphone may ask permission every time.");
   $("#envNote").textContent = notes.join(" ");
