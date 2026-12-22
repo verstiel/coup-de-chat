@@ -627,7 +627,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     });
     const fb = h("div");
     const checkBtn = h("button", { class: "primary", onclick: doCheck }, "Check");
-    const actions = h("div", { class: "actions" }, checkBtn, listenBtn(() => forms.join("\n"), "🔊 Listen", slowly));
+    const actions = h("div", { class: "actions end" }, checkBtn, listenBtn(() => forms.join("\n"), "🔊 Listen", slowly));
     exEl.append(actions, fb);
     inputs[0].focus();
     let checked = false;
@@ -681,7 +681,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     if (english) { engEl = h("div", { class: "english", style: "display:none" }, english); exEl.append(engEl); }
     const fb = h("div");
     const checkBtn = h("button", { class: "primary", onclick: doCheck }, "Check");
-    const actions = h("div", { class: "actions" }, checkBtn);
+    const actions = h("div", { class: "actions end" }, checkBtn);
     if (engEl) actions.append(h("button", { onclick: () => engEl.style.display = "" }, "Show translation"));
     exEl.append(actions, fb);
     inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); (actions.querySelector("button.primary") || checkBtn).click(); } });
@@ -754,10 +754,10 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
         rel.forEach(x => used.add(itemKey(x)));
         rel.forEach(x => x.related = true); queue.unshift(...rel); total += rel.length;
         box.append(h("div", { class: "tip" }, rel.length ? `Right. Next: ${rel.length} related example${rel.length > 1 ? "s" : ""} on the same point.` : "Right."));
-        ok.remove(); peek.remove(); const n = h("button", { class: "primary", onclick: next }, "Next →"); box.append(h("div", { class: "actions" }, n)); n.focus();
+        ok.remove(); peek.remove(); const n = h("button", { class: "primary", onclick: next }, "Next →"); box.append(h("div", { class: "actions end" }, n)); n.focus();
       } }, "Check");
       inp2.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); (box.querySelector("button.primary") || ok).click(); } });
-      box.append(h("div", { class: "actions" }, ok, peek)); fb.append(box); inp2.focus();
+      box.append(h("div", { class: "actions end" }, ok, peek)); fb.append(box); inp2.focus();
     }
   }
   next();
@@ -1231,6 +1231,8 @@ function speakCustom(text) {
   renderSpeak({ custom: true, name: "Model answer", tip: "One sentence at a time.", items: sentences.map(fr => ({ fr, en: "" })) }, 0);
 }
 let speakRec = null, mediaRec = null, myAudioUrl = null;
+// phones give the microphone to one thing at a time: recording her voice as well would leave speech recognition with nothing
+const ON_PHONE = matchMedia("(pointer: coarse)").matches;
 function renderSpeak(set, i) {
   if (speakRec) { speakRec.abort(); speakRec = null; }
   const area = $(set.custom ? "#speakArea" : "#pronArea"); area.innerHTML = ""; // custom = a model answer from a TCF task
@@ -1245,7 +1247,7 @@ function renderSpeak(set, i) {
   const rec = h("button", { class: "primary mic", onclick: start }, "🎙 Say it");
   ex.append(h("div", { class: "actions" },
     listenBtn(it.fr, "🔊 Play", 1), listenBtn(it.fr, "🐢 Slow", 0.7),
-    rec, playMine,
+    rec, ON_PHONE ? null : playMine,
     h("button", { disabled: i === 0, onclick: () => renderSpeak(set, i - 1) }, "← Prev"),
     h("button", { onclick: () => renderSpeak(set, (i + 1) % set.items.length) }, "Next →")));
   ex.append(score, heard);
@@ -1253,7 +1255,7 @@ function renderSpeak(set, i) {
     if (speakRec) { speakRec.stop(); return; }
     stopSpeech();
     // record her own voice too (MediaRecorder: free, stays on this computer)
-    try {
+    if (!ON_PHONE) try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const chunks = []; mediaRec = new MediaRecorder(stream);
       mediaRec.ondataavailable = e => chunks.push(e.data);
