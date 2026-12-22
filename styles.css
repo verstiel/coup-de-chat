@@ -209,7 +209,7 @@ select.gap { font-size: 16px; }
 select.gap.ok { border-color: var(--ok); } select.gap.bad { border-color: var(--bad); }
 input[type=range], input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
 .brand img { vertical-align: -6px; margin-right: 4px; border-radius: 4px; image-rendering: pixelated; }
-.welcome h1 { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.welcome h1 { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .welcome h1 img { flex: none; image-rendering: pixelated; }
 #streakLine { font-size: clamp(11.5px, 3.7vw, 16px); white-space: nowrap; }
 @media (max-width: 480px) { .welcome { padding: 24px 18px 28px; } .welcome h1 { font-size: 26px; } }
