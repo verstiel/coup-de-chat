@@ -306,7 +306,8 @@ body:has(.view.active > :is(.hub, .welcome)) main { flex: 1; display: grid; plac
 #view-home { width: min(500px, 100%); }
 .welcome .mascot { margin: 0 0 12px; }
 .welcome .skills { margin-top: 16px; }
-.welcome .skills button { height: 56px; font-size: 15px; }
+.welcome .skills button { position: relative; height: 56px; font-size: 15px; }
+.welcome .skills button:is(:hover, :focus-visible, :active)::before { content: ""; position: absolute; left: 18px; top: 50%; width: 21px; height: 18px; margin-top: -9px; background: url("assets/paw.svg") center / contain no-repeat; }
 #view-tcfhub, #view-genhub { width: min(640px, 100%); }
 .hub { margin: 0; padding: 32px 36px 36px; text-align: center; }
 .hub h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; }
