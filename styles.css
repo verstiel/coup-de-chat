@@ -120,7 +120,7 @@ kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 4
 
 /* pixel theme: dusk classroom (assets/classroom.svg, drawn by tools/build_bg.py) */
 body { min-height: 100vh; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#2b1d2b40, #2b1d2b40), #2b1d2b url("assets/classroom.svg?v=3") center / cover no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#2b1d2b40, #2b1d2b40), #2b1d2b url("assets/classroom.svg?v=4") center / cover no-repeat; }
 .brand, .card h2, .card h3, nav button, .verbname, .stat b, .score, .timer, button.primary { font-family: ui-monospace, "SF Mono", Monaco, Menlo, monospace; }
 .card, .ex { border: 3px solid var(--line); border-radius: 4px; box-shadow: 0 0 0 3px #21151f, 6px 6px 0 3px #0006; }
 button, .filebtn, select, nav button, input.ans, textarea, .model, .stat, .feedback, .chip, .tensetag, .badge, #toast, kbd, .progressbar { border-radius: 3px; }
