@@ -7,7 +7,7 @@
 <title>Coup de chat</title>
 <link rel="icon" href="assets/icon.png?v=2">
 <link rel="apple-touch-icon" href="assets/icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
 <header class="top">
@@ -155,18 +155,18 @@
 
   <!-- WEAK -->
   <section id="view-weak" class="view">
-    <div class="card">
+    <div class="card page">
       <h2 class="paw">Weak Spots</h2>
-      <p class="muted small">Every question you miss, in any exercise, comes back here until you've got it right five times, with longer and longer waits.</p>
+      <p class="muted">Every question you miss, in any exercise, comes back here until you've got it right five times, with longer and longer waits.</p>
       <div class="ladder"><span>Missed<b>due now</b></span><span>Right 1×<b>wait 1 day</b></span><span>Right 2×<b>wait 3 days</b></span><span>Right 3×<b>wait 7 days</b></span><span>Right 4×<b>wait 21 days</b></span><span>Right 5×<b>learned</b></span></div>
-      <details class="how"><summary>How it works</summary><ul class="small">
+      <details class="how"><summary>How it works</summary><ul>
         <li><b>Review what's due</b> gives you up to 20 items whose wait is over. This is the one to do daily.</li>
         <li><b>Review all weak spots</b> also includes the ones still waiting. Extra practice counts as a drill, but it only moves an item up if it was due. Waiting is what tests your memory.</li>
         <li><b>A miss at any point</b> sends the item back to the start.</li>
         <li><b>Category</b> is the kind of mistake you made last time, with the same names as the topics to review.</li>
         <li><b>Drilled</b> is how many times you've answered the item since you first missed it.</li>
         <li><b>Drill</b> next to a topic practises your recent misses on that topic together. <b>Drill</b> in the table practises that one item.</li>
-        <li><b>Filters</b> under the column names narrow the table. They don't change what the review buttons give you.</li>
+        <li><b>Column names</b> open a menu to sort or filter the table. This doesn't change what the review buttons give you.</li>
         <li><b>Suspend</b> takes an item out of reviews, the count and the topic list. Its history is kept, and <b>Resume</b> brings it back at the same step. It can still turn up in normal exercises.</li>
       </ul></details>
       <div class="row gap"><button class="primary" id="weakStart">Review what's due</button><button id="weakAll">Review all weak spots</button></div>
@@ -174,9 +174,9 @@
       <div id="weakList"></div>
     </div>
     <div id="weakArea"></div>
-    <div class="card">
-      <h2>Your error families</h2>
-      <p class="muted small">From your practice sessions. The tips in the drills target these.</p>
+    <details class="card fold">
+      <summary><h2>Your error families</h2></summary>
+      <p class="muted">From your practice sessions. The tips in the drills target these.</p>
       <ul class="slips">
         <li><b>être vs avoir</b> in the passé composé: <i>arriver, partir, venir, aller</i> take <b>être</b>; <i>prendre, finir</i> take <b>avoir</b>.</li>
         <li><b>Participles</b>: <i>pris</i> (not <i>prendu</i>), <i>fait</i> (not <i>fais</i>), <i>vendu</i> (not <i>vendré</i>).</li>
@@ -184,11 +184,11 @@
         <li><b>Agreement with être</b>: <i>elle est allée</i>, <i>ils sont venus</i>.</li>
         <li><b>Accents</b>: é, è, à, ç change meaning, so they count.</li>
       </ul>
-    </div>
-    <div class="card" id="recentCard">
-      <h2>Recent sessions</h2>
+    </details>
+    <details class="card fold" id="recentCard">
+      <summary><h2>Recent sessions</h2></summary>
       <div id="recentLog"></div>
-    </div>
+    </details>
   </section>
 
   <!-- GUIDES -->
@@ -783,15 +783,15 @@
 <script src="data/verbs.js"></script>
 <script src="data/sentences.js"></script>
 <script src="data/lessons.js"></script>
-<script src="data/extra.js?v=40"></script>
-<script src="data/tcf.js?v=40"></script>
+<script src="data/extra.js?v=41"></script>
+<script src="data/tcf.js?v=41"></script>
 <script src="data/sounds.js"></script>
-<script src="data/comp.js?v=40"></script>
-<script src="data/warmup.js?v=40"></script>
-<script src="data/task3_easy.js?v=40"></script>
-<script src="data/task3_b2.js?v=40"></script>
-<script src="task3.js?v=40"></script>
-<script src="drills.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="data/comp.js?v=41"></script>
+<script src="data/warmup.js?v=41"></script>
+<script src="data/task3_easy.js?v=41"></script>
+<script src="data/task3_b2.js?v=41"></script>
+<script src="task3.js?v=41"></script>
+<script src="drills.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
