@@ -1388,11 +1388,12 @@ function weakMenu(key, ws, redraw) {
 }
 document.addEventListener("click", e => { if (e.target.isConnected && !e.target.closest(".colmenu, .colhead")) $(".colmenu")?.remove(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $(".colmenu")?.remove(); });
-function renderWeak() { renderWeakLists(renderWeak.showOff); $("#weakArea").innerHTML = ""; }
+function renderWeak() { renderWeakLists(renderWeak.showOff); $("#weakArea").innerHTML = ""; $("#weakBox").open = true; }
 function renderWeakLists(showOff) {
   const list = $("#weakList"); list.innerHTML = "";
   const ws = weakItems();
-  if (!ws.length) { list.append(h("p", { class: "muted" }, "Nothing here yet: weak spots appear after your first mistakes.")); }
+  $("#weakBox > summary").textContent = `Topics and weak spots (${ws.length})`; $("#weakBox > summary").hidden = !ws.length;
+  if (!ws.length) { $("#weakBox").open = true; list.append(h("p", { class: "muted" }, "Nothing here yet: weak spots appear after your first mistakes.")); }
   else {
     if (!ws.some(w => categoryOf(...w) === weakFilter.cat)) weakFilter.cat = "";
     const title = h("h3", { style: "margin-top:18px" }), rows = h("tbody", { id: "weakRows" }), head = h("tr", {}), wrap = h("div", { class: "weakwrap" });
@@ -1431,6 +1432,7 @@ function renderWeakLists(showOff) {
 function startWeak(all) {
   const src = (all ? weakItems() : dueItems()).map(([id]) => itemFromId(id)).filter(Boolean);
   if (!src.length) return toast(all ? "No weak spots yet." : "Nothing is due. Try Review all weak spots.");
+  $("#weakBox").open = false; // make room for the questions; renderWeak opens it again
   runSession($("#weakArea"), uniqueItems(shuffle(src)).slice(0, 20), { mode: "Weak-spot review", onDone: () => { renderWeak(); renderHome(); } });
   $("#weakArea").scrollIntoView({ behavior: "smooth" });
 }
