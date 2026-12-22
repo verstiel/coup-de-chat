@@ -5,7 +5,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les articles",
   "level": "A1",
-  "instruction": "Write un, une or des.",
+  "instruction": "un, une or des",
   "prompt": "Nous avons ____ chien et deux chats.",
   "answers": [
    "un"
@@ -18,7 +18,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les articles",
   "level": "A1",
-  "instruction": "Write un, une or des.",
+  "instruction": "un, une or des",
   "prompt": "Elle a ____ sœur et trois frères.",
   "answers": [
    "une"
@@ -31,7 +31,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les articles",
   "level": "A1",
-  "instruction": "Write un, une or des.",
+  "instruction": "un, une or des",
   "prompt": "Il y a ____ livres sur la table.",
   "answers": [
    "des"
@@ -44,7 +44,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les articles",
   "level": "A1",
-  "instruction": "Write le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Tu vas à ____ école le matin.",
   "answers": [
    "l'"
@@ -57,7 +57,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les articles",
   "level": "A1",
-  "instruction": "Write le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Tu as ____ clés de la maison ?",
   "answers": [
    "les"
@@ -70,7 +70,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 1st group verbs",
   "level": "A1",
-  "instruction": "Put the -er verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Nous ____ (travailler) ensemble.",
   "answers": [
    "travaillons"
@@ -83,7 +83,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 1st group verbs",
   "level": "A1",
-  "instruction": "Put the -er verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (chercher) du travail à Montréal ?",
   "answers": [
    "cherches"
@@ -96,7 +96,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 1st group verbs",
   "level": "A1",
-  "instruction": "Put the -er verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Mes amis ____ (habiter) à Montréal.",
   "answers": [
    "habitent"
@@ -109,7 +109,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 1st group verbs",
   "level": "A1",
-  "instruction": "Put the -er verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Vous ____ (donner) un cadeau au bébé.",
   "answers": [
    "donnez"
@@ -122,7 +122,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 1st group verbs",
   "level": "A1",
-  "instruction": "Put the -er verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ma mère ____ (aimer) le thé.",
   "answers": [
    "aime"
@@ -135,7 +135,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 2nd group verbs",
   "level": "A1",
-  "instruction": "Put the -ir verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Vous ____ (choisir) la glace à la vanille.",
   "answers": [
    "choisissez"
@@ -148,7 +148,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 2nd group verbs",
   "level": "A1",
-  "instruction": "Put the -ir verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il ____ (finir) son café.",
   "answers": [
    "finit"
@@ -161,7 +161,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 2nd group verbs",
   "level": "A1",
-  "instruction": "Put the -ir verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elles ____ (choisir) la même robe.",
   "answers": [
    "choisissent"
@@ -174,7 +174,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 2nd group verbs",
   "level": "A1",
-  "instruction": "Put the -ir verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (remplir) la bouteille d'eau.",
   "answers": [
    "remplis"
@@ -187,7 +187,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 2nd group verbs",
   "level": "A1",
-  "instruction": "Put the -ir verb in the present.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Mon frère et moi ____ (grandir) ensemble.",
   "answers": [
    "grandissons"
@@ -200,7 +200,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 3rd group verbs",
   "level": "A1",
-  "instruction": "Put the verb in the present. These are irregular or end in -re.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Vous ____ (prendre) le bus le matin.",
   "answers": [
    "prenez"
@@ -213,7 +213,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 3rd group verbs",
   "level": "A1",
-  "instruction": "Put the verb in the present. These are irregular or end in -re.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ils ____ (vouloir) du pain.",
   "answers": [
    "veulent"
@@ -226,7 +226,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 3rd group verbs",
   "level": "A1",
-  "instruction": "Put the verb in the present. These are irregular or end in -re.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je ____ (répondre) à la question.",
   "answers": [
    "réponds"
@@ -239,7 +239,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 3rd group verbs",
   "level": "A1",
-  "instruction": "Put the verb in the present. These are irregular or end in -re.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elle ____ (venir) avec nous.",
   "answers": [
    "vient"
@@ -252,7 +252,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le présent – 3rd group verbs",
   "level": "A1",
-  "instruction": "Put the verb in the present. These are irregular or end in -re.",
+  "instruction": "Conjugate the verb.",
   "prompt": "On ____ (attendre) le docteur.",
   "answers": [
    "attend"
@@ -265,7 +265,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "La négation",
   "level": "A2",
-  "instruction": "Write rien, jamais or personne.",
+  "instruction": "rien, jamais or personne",
   "prompt": "Il est toujours en retard. Il n'est ____ à l'heure.",
   "answers": [
    "jamais"
@@ -278,7 +278,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "La négation",
   "level": "A2",
-  "instruction": "Write rien, jamais or personne.",
+  "instruction": "rien, jamais or personne",
   "prompt": "Je suis seul à la maison : il n'y a ____.",
   "answers": [
    "personne"
@@ -291,7 +291,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "La négation",
   "level": "A2",
-  "instruction": "Write rien, jamais or personne.",
+  "instruction": "rien, jamais or personne",
   "prompt": "Le bébé n'a pas mangé. Il ne veut ____ manger.",
   "answers": [
    "rien"
@@ -304,7 +304,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "La négation",
   "level": "A2",
-  "instruction": "Write ne, n' or pas.",
+  "instruction": "ne, n' or pas",
   "prompt": "Je ____ comprends pas la question.",
   "answers": [
    "ne"
@@ -317,7 +317,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "La négation",
   "level": "A2",
-  "instruction": "Write ne, n' or pas.",
+  "instruction": "ne, n' or pas",
   "prompt": "Ton café n'est ____ bon.",
   "answers": [
    "pas"
@@ -395,7 +395,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les mots interrogatifs",
   "level": "A1",
-  "instruction": "Write the question word: où, quand, comment, pourquoi or qui.",
+  "instruction": "où, quand, comment, pourquoi or qui",
   "prompt": "— ____ est cette femme ? — C'est ma mère.",
   "answers": [
    "Qui"
@@ -408,7 +408,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les mots interrogatifs",
   "level": "A1",
-  "instruction": "Write the question word: où, quand, comment, pourquoi or qui.",
+  "instruction": "où, quand, comment, pourquoi or qui",
   "prompt": "— ____ habites-tu ? — À Toronto.",
   "answers": [
    "Où"
@@ -421,7 +421,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les mots interrogatifs",
   "level": "A1",
-  "instruction": "Write the question word: où, quand, comment, pourquoi or qui.",
+  "instruction": "où, quand, comment, pourquoi or qui",
   "prompt": "— ____ viens-tu ? — Demain matin.",
   "answers": [
    "Quand"
@@ -434,7 +434,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les mots interrogatifs",
   "level": "A1",
-  "instruction": "Write the question word: où, quand, comment, pourquoi or qui.",
+  "instruction": "où, quand, comment, pourquoi or qui",
   "prompt": "— ____ vas-tu ? — Très bien, merci.",
   "answers": [
    "Comment"
@@ -447,7 +447,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les mots interrogatifs",
   "level": "A1",
-  "instruction": "Write quel, quelle, quels or quelles.",
+  "instruction": "quel, quelle, quels or quelles",
   "prompt": "____ heure est-il ?",
   "answers": [
    "Quelle"
@@ -460,7 +460,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Il y a",
   "level": "A1",
-  "instruction": "Write il y a or il n'y a pas.",
+  "instruction": "il y a or il n'y a pas",
   "prompt": "____ trois chats dans le parc.",
   "answers": [
    "Il y a"
@@ -473,7 +473,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Il y a",
   "level": "A1",
-  "instruction": "Write il y a or il n'y a pas.",
+  "instruction": "il y a or il n'y a pas",
   "prompt": "Je veux un thé, mais ____ d'eau.",
   "answers": [
    "il n'y a pas"
@@ -525,7 +525,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les prépositions de lieu",
   "level": "A1",
-  "instruction": "Write dans, sous, devant or derrière.",
+  "instruction": "dans, sous, devant or derrière",
   "prompt": "Nous habitons ____ une petite maison.",
   "answers": [
    "dans"
@@ -538,7 +538,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les prépositions de lieu",
   "level": "A1",
-  "instruction": "Write dans, sous, devant or derrière.",
+  "instruction": "dans, sous, devant or derrière",
   "prompt": "Je vois mal le film : un homme très grand est ____ moi. (in front of)",
   "answers": [
    "devant"
@@ -551,7 +551,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les prépositions de lieu",
   "level": "A1",
-  "instruction": "Write dans, sous, devant or derrière.",
+  "instruction": "dans, sous, devant or derrière",
   "prompt": "Il cherche ____ la table : ses clés sont tombées.",
   "answers": [
    "sous"
@@ -564,7 +564,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les prépositions de lieu",
   "level": "A1",
-  "instruction": "Write à, chez or entre.",
+  "instruction": "à, chez or entre",
   "prompt": "Ce soir, je mange ____ mes amis.",
   "answers": [
    "chez"
@@ -577,7 +577,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les prépositions de lieu",
   "level": "A1",
-  "instruction": "Write à, chez or entre.",
+  "instruction": "à, chez or entre",
   "prompt": "Ma maison est ____ la banque et l'école.",
   "answers": [
    "entre"
@@ -655,7 +655,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les adjectifs possessifs",
   "level": "A1",
-  "instruction": "Write son, sa or ses.",
+  "instruction": "son, sa or ses",
   "prompt": "Elle parle avec ____ mère.",
   "answers": [
    "sa"
@@ -668,7 +668,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les adjectifs possessifs",
   "level": "A1",
-  "instruction": "Write son, sa or ses.",
+  "instruction": "son, sa or ses",
   "prompt": "Il donne de l'eau à ____ chats.",
   "answers": [
    "ses"
@@ -681,7 +681,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les adjectifs possessifs",
   "level": "A1",
-  "instruction": "Write mon, ma or mes.",
+  "instruction": "mon, ma or mes",
   "prompt": "Je cherche ____ clés.",
   "answers": [
    "mes"
@@ -694,7 +694,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les adjectifs possessifs",
   "level": "A1",
-  "instruction": "Write mon, ma or mes.",
+  "instruction": "mon, ma or mes",
   "prompt": "Il y a un parc à côté de ____ école. (my)",
   "answers": [
    "mon"
@@ -707,7 +707,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les adjectifs possessifs",
   "level": "A1",
-  "instruction": "Write notre or nos.",
+  "instruction": "notre or nos",
   "prompt": "Nous vendons ____ maison.",
   "answers": [
    "notre"
@@ -819,7 +819,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le futur proche",
   "level": "A2",
-  "instruction": "Put the verb in the futur proche.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je ____ (téléphoner) au docteur lundi.",
   "answers": [
    "vais téléphoner"
@@ -832,7 +832,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le futur proche",
   "level": "A2",
-  "instruction": "Put the verb in the futur proche.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (voir) ta sœur dimanche.",
   "answers": [
    "vas voir"
@@ -845,7 +845,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le futur proche",
   "level": "A2",
-  "instruction": "Put the verb in the futur proche.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il ____ (avoir) six ans demain.",
   "answers": [
    "va avoir"
@@ -858,7 +858,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les connecteurs",
   "level": "A1",
-  "instruction": "Write et, mais, ou or donc.",
+  "instruction": "et, mais, ou or donc",
   "prompt": "J'aime le café, ____ je n'aime pas le thé.",
   "answers": [
    "mais"
@@ -871,7 +871,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les connecteurs",
   "level": "A1",
-  "instruction": "Write et, mais, ou or donc.",
+  "instruction": "et, mais, ou or donc",
   "prompt": "Tu veux une pomme ____ une glace ? Une seule chose !",
   "answers": [
    "ou"
@@ -884,7 +884,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les connecteurs",
   "level": "A1",
-  "instruction": "Write et, mais, ou or donc.",
+  "instruction": "et, mais, ou or donc",
   "prompt": "Le bus est en retard, ____ j'attends.",
   "answers": [
    "donc"
@@ -897,7 +897,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les connecteurs",
   "level": "A1",
-  "instruction": "Write aussi, alors or avec.",
+  "instruction": "aussi, alors or avec",
   "prompt": "J'ai un frère et j'ai ____ une sœur.",
   "answers": [
    "aussi"
@@ -910,7 +910,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les connecteurs",
   "level": "A1",
-  "instruction": "Write aussi, alors or avec.",
+  "instruction": "aussi, alors or avec",
   "prompt": "Mon père est venu ____ ma mère.",
   "answers": [
    "avec"
@@ -923,7 +923,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 1st group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Hier, nous ____ (manger) des crêpes.",
   "answers": [
    "avons mangé"
@@ -936,7 +936,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 1st group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il ____ (acheter) un cadeau pour sa fille.",
   "answers": [
    "a acheté"
@@ -949,7 +949,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 1st group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elles ____ (parler) avec le directeur.",
   "answers": [
    "ont parlé"
@@ -988,7 +988,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 2nd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (choisir) une belle couleur.",
   "answers": [
    "as choisi"
@@ -1001,7 +1001,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 2nd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Le client ____ (réussir) à trouver la banque.",
   "answers": [
    "a réussi"
@@ -1014,7 +1014,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 2nd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Nous ____ (remplir) les verres.",
   "answers": [
    "avons rempli"
@@ -1053,7 +1053,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 3rd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Hier, tu ____ (voir) mon frère au parc.",
   "answers": [
    "as vu"
@@ -1066,7 +1066,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 3rd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Vous ____ (prendre) ma voiture.",
   "answers": [
    "avez pris"
@@ -1079,7 +1079,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – 3rd group verbs",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elle ____ (faire) un gâteau pour la fête.",
   "answers": [
    "a fait"
@@ -1157,7 +1157,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – avoir ou être",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ma mère ____ (tomber) devant la porte.",
   "answers": [
    "est tombée"
@@ -1170,7 +1170,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le passé composé – avoir ou être",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ils ____ (rester) à la maison dimanche.",
   "answers": [
    "sont restés"
@@ -1183,7 +1183,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les verbes pronominaux",
   "level": "A2",
-  "instruction": "Write the reflexive pronoun: me, te, se, nous or vous.",
+  "instruction": "me, te, se, nous or vous",
   "prompt": "Le weekend, je ____ repose chez ma mère.",
   "answers": [
    "me"
@@ -1196,7 +1196,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les verbes pronominaux",
   "level": "A2",
-  "instruction": "Write the reflexive pronoun: me, te, se, nous or vous.",
+  "instruction": "me, te, se, nous or vous",
   "prompt": "Vous ____ reposez le dimanche.",
   "answers": [
    "vous"
@@ -1209,7 +1209,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les verbes pronominaux",
   "level": "A2",
-  "instruction": "Put the verb in the present.",
+  "instruction": "Conjugate the verb in the present.",
   "prompt": "Le bébé ____ (se réveiller) chaque nuit.",
   "answers": [
    "se réveille"
@@ -1222,7 +1222,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les verbes pronominaux",
   "level": "A2",
-  "instruction": "Put the verb in the present.",
+  "instruction": "Conjugate the verb in the present.",
   "prompt": "Nous ____ (se lever) avant toi.",
   "answers": [
    "nous levons"
@@ -1235,7 +1235,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les verbes pronominaux",
   "level": "A2",
-  "instruction": "Put the verb in the passé composé.",
+  "instruction": "Conjugate the verb in the passé composé.",
   "prompt": "Hier, elle ____ (se lever) à midi.",
   "answers": [
    "s'est levée"
@@ -1248,7 +1248,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'imparfait",
   "level": "A2",
-  "instruction": "Put the verb in the imparfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Avant, vous ____ (habiter) à Toronto.",
   "answers": [
    "habitiez"
@@ -1261,7 +1261,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'imparfait",
   "level": "A2",
-  "instruction": "Put the verb in the imparfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Quand j'étais petite, je ____ (manger) beaucoup de chocolat.",
   "answers": [
    "mangeais"
@@ -1274,7 +1274,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'imparfait",
   "level": "A2",
-  "instruction": "Put the verb in the imparfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il ____ (faire) toujours le pain le dimanche.",
   "answers": [
    "faisait"
@@ -1287,7 +1287,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'imparfait",
   "level": "A2",
-  "instruction": "Put the verb in the imparfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Nous ____ (être) très jeunes.",
   "answers": [
    "étions"
@@ -1300,7 +1300,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'imparfait",
   "level": "A2",
-  "instruction": "Put the verb in the imparfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elles ____ (prendre) le bus ensemble.",
   "answers": [
    "prenaient"
@@ -1313,7 +1313,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Passé Composé et l'Imparfait",
   "level": "A2",
-  "instruction": "Passé composé or imparfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Nous ____ (attendre) le bus quand tu es arrivé.",
   "answers": [
    "attendions"
@@ -1326,7 +1326,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Passé Composé et l'Imparfait",
   "level": "A2",
-  "instruction": "Passé composé or imparfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Hier, elle ____ (vendre) sa voiture.",
   "answers": [
    "a vendu"
@@ -1339,7 +1339,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Passé Composé et l'Imparfait",
   "level": "A2",
-  "instruction": "Passé composé or imparfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Avant, il ____ (téléphoner) à sa mère chaque soir.",
   "answers": [
    "téléphonait"
@@ -1352,7 +1352,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Passé Composé et l'Imparfait",
   "level": "A2",
-  "instruction": "Passé composé or imparfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je parlais avec ma mère quand le bébé ____ (tomber).",
   "answers": [
    "est tombé"
@@ -1365,7 +1365,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Passé Composé et l'Imparfait",
   "level": "A2",
-  "instruction": "Passé composé or imparfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "La maison ____ (être) petite, mais belle.",
   "answers": [
    "était"
@@ -1378,7 +1378,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COD (Complément d'Objet Direct)",
   "level": "A2",
-  "instruction": "Replace the object with le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Tu prends la voiture ? → Tu ____ prends ?",
   "answers": [
    "la"
@@ -1391,7 +1391,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COD (Complément d'Objet Direct)",
   "level": "A2",
-  "instruction": "Replace the object with le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Nous vendons les livres. → Nous ____ vendons.",
   "answers": [
    "les"
@@ -1404,7 +1404,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COD (Complément d'Objet Direct)",
   "level": "A2",
-  "instruction": "Replace the object with le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Elle attend son frère. → Elle ____ attend.",
   "answers": [
    "l'"
@@ -1417,7 +1417,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COD (Complément d'Objet Direct)",
   "level": "A2",
-  "instruction": "Replace the object with le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Je ne vois pas le bus. → Je ne ____ vois pas.",
   "answers": [
    "le"
@@ -1430,7 +1430,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COD (Complément d'Objet Direct)",
   "level": "A2",
-  "instruction": "Replace the object with le, la, l' or les.",
+  "instruction": "le, la, l' or les",
   "prompt": "Il va finir le gâteau. → Il va ____ finir.",
   "answers": [
    "le"
@@ -1443,7 +1443,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COI (Complément d'Objet Indirect)",
   "level": "A2",
-  "instruction": "Replace the person with lui or leur.",
+  "instruction": "lui or leur",
   "prompt": "Je donne le livre à mon frère. → Je ____ donne le livre.",
   "answers": [
    "lui"
@@ -1456,7 +1456,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COI (Complément d'Objet Indirect)",
   "level": "A2",
-  "instruction": "Replace the person with lui or leur.",
+  "instruction": "lui or leur",
   "prompt": "Il répond à ses clients. → Il ____ répond.",
   "answers": [
    "leur"
@@ -1469,7 +1469,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COI (Complément d'Objet Indirect)",
   "level": "A2",
-  "instruction": "Replace the person with lui or leur.",
+  "instruction": "lui or leur",
   "prompt": "Nous parlons à la directrice. → Nous ____ parlons.",
   "answers": [
    "lui"
@@ -1482,7 +1482,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COI (Complément d'Objet Indirect)",
   "level": "A2",
-  "instruction": "Replace the person with lui or leur.",
+  "instruction": "lui or leur",
   "prompt": "Tu ne téléphones pas à tes amis. → Tu ne ____ téléphones pas.",
   "answers": [
    "leur"
@@ -1495,7 +1495,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le COI (Complément d'Objet Indirect)",
   "level": "A2",
-  "instruction": "Write me, te, nous or vous.",
+  "instruction": "me, te, nous or vous",
   "prompt": "Tu veux de l'eau ? Je ____ donne mon verre.",
   "answers": [
    "te"
@@ -1508,7 +1508,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Comparatifs",
   "level": "A2",
-  "instruction": "Write plus, moins or aussi.",
+  "instruction": "plus, moins or aussi",
   "prompt": "Mon père a 60 ans. Ma mère a 55 ans. → Ma mère est ____ jeune que mon père.",
   "answers": [
    "plus"
@@ -1521,7 +1521,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Comparatifs",
   "level": "A2",
-  "instruction": "Write plus, moins or aussi.",
+  "instruction": "plus, moins or aussi",
   "prompt": "Mon thé est à 2 $. Ton café est à 5 $. → Mon thé est ____ cher que ton café.",
   "answers": [
    "moins"
@@ -1534,7 +1534,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Comparatifs",
   "level": "A2",
-  "instruction": "Write plus, moins or aussi.",
+  "instruction": "plus, moins or aussi",
   "prompt": "Il a 20 ans et moi aussi. → Il est ____ jeune que moi.",
   "answers": [
    "aussi"
@@ -1547,7 +1547,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Comparatifs",
   "level": "A2",
-  "instruction": "Write meilleur, meilleure or mieux.",
+  "instruction": "meilleur, meilleure or mieux",
   "prompt": "Ton gâteau est bon, mais son gâteau est ____ que ton gâteau.",
   "answers": [
    "meilleur"
@@ -1560,7 +1560,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Comparatifs",
   "level": "A2",
-  "instruction": "Write meilleur, meilleure or mieux.",
+  "instruction": "meilleur, meilleure or mieux",
   "prompt": "Tu parles bien français, mais elle parle ____.",
   "answers": [
    "mieux"
@@ -1705,7 +1705,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adjectifs Démonstratifs",
   "level": "A2",
-  "instruction": "Write ce, cet, cette or ces.",
+  "instruction": "ce, cet, cette or ces",
   "prompt": "____ film est très intéressant.",
   "answers": [
    "Ce"
@@ -1718,7 +1718,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adjectifs Démonstratifs",
   "level": "A2",
-  "instruction": "Write ce, cet, cette or ces.",
+  "instruction": "ce, cet, cette or ces",
   "prompt": "____ homme cherche sa fille.",
   "answers": [
    "Cet"
@@ -1731,7 +1731,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adjectifs Démonstratifs",
   "level": "A2",
-  "instruction": "Write ce, cet, cette or ces.",
+  "instruction": "ce, cet, cette or ces",
   "prompt": "Je n'aime pas ____ robe.",
   "answers": [
    "cette"
@@ -1744,7 +1744,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adjectifs Démonstratifs",
   "level": "A2",
-  "instruction": "Write ce, cet, cette or ces.",
+  "instruction": "ce, cet, cette or ces",
   "prompt": "Tu connais ____ gens ?",
   "answers": [
    "ces"
@@ -1757,7 +1757,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adjectifs Démonstratifs",
   "level": "A2",
-  "instruction": "Write ce, cet, cette or ces.",
+  "instruction": "ce, cet, cette or ces",
   "prompt": "____ histoire est vraie.",
   "answers": [
    "Cette"
@@ -1770,7 +1770,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Démonstratifs",
   "level": "A2",
-  "instruction": "Write celui, celle, ceux or celles.",
+  "instruction": "celui, celle, ceux or celles",
   "prompt": "Cette voiture est grande, mais ____ de mon père est petite.",
   "answers": [
    "celle"
@@ -1783,7 +1783,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Démonstratifs",
   "level": "A2",
-  "instruction": "Write celui, celle, ceux or celles.",
+  "instruction": "celui, celle, ceux or celles",
   "prompt": "Ce chien est à moi, et ____ de Marie est noir.",
   "answers": [
    "celui"
@@ -1796,7 +1796,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Démonstratifs",
   "level": "A2",
-  "instruction": "Write celui, celle, ceux or celles.",
+  "instruction": "celui, celle, ceux or celles",
   "prompt": "Mes chats sont petits, mais ____ de ma sœur sont grands.",
   "answers": [
    "ceux"
@@ -1809,7 +1809,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Démonstratifs",
   "level": "A2",
-  "instruction": "Write celui, celle, ceux or celles.",
+  "instruction": "celui, celle, ceux or celles",
   "prompt": "Je n'ai pas mes clés. J'ai ____ de mon frère.",
   "answers": [
    "celles"
@@ -1822,7 +1822,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Démonstratifs",
   "level": "A2",
-  "instruction": "Write celui, celle, ceux or celles.",
+  "instruction": "celui, celle, ceux or celles",
   "prompt": "Tu veux ce livre-ci ou ____-là ?",
   "answers": [
    "celui"
@@ -1835,7 +1835,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple",
   "level": "A2",
-  "instruction": "Put the verb in the futur simple.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Demain, je ____ (manger) chez ma mère.",
   "answers": [
    "mangerai"
@@ -1848,7 +1848,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple",
   "level": "A2",
-  "instruction": "Put the verb in the futur simple.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (finir) ton travail lundi.",
   "answers": [
    "finiras"
@@ -1861,7 +1861,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple",
   "level": "A2",
-  "instruction": "Put the verb in the futur simple.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Nous ____ (attendre) devant l'école.",
   "answers": [
    "attendrons"
@@ -1874,7 +1874,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple",
   "level": "A2",
-  "instruction": "Put the verb in the futur simple.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Vous ____ (avoir) le temps demain.",
   "answers": [
    "aurez"
@@ -1887,7 +1887,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple",
   "level": "A2",
-  "instruction": "Put the verb in the futur simple.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ils ____ (venir) avec leurs enfants.",
   "answers": [
    "viendront"
@@ -1900,7 +1900,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adverbes de Fréquence",
   "level": "A2",
-  "instruction": "Write toujours, souvent, rarement or jamais.",
+  "instruction": "toujours, souvent, rarement or jamais",
   "prompt": "Il prend le bus lundi, mardi, jeudi et vendredi. Il prend ____ le bus. (often)",
   "answers": [
    "souvent"
@@ -1913,7 +1913,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adverbes de Fréquence",
   "level": "A2",
-  "instruction": "Write toujours, souvent, rarement or jamais.",
+  "instruction": "toujours, souvent, rarement or jamais",
   "prompt": "Je mange du chocolat une fois par an. J'en mange ____. (rarely)",
   "answers": [
    "rarement"
@@ -1926,7 +1926,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adverbes de Fréquence",
   "level": "A2",
-  "instruction": "Write toujours, souvent, rarement or jamais.",
+  "instruction": "toujours, souvent, rarement or jamais",
   "prompt": "Elle est là chaque jour. Elle est ____ là.",
   "answers": [
    "toujours"
@@ -1939,7 +1939,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Adverbes de Fréquence",
   "level": "A2",
-  "instruction": "Write toujours, souvent, rarement or jamais.",
+  "instruction": "toujours, souvent, rarement or jamais",
   "prompt": "Je n'aime pas la bière. Je n'en prends ____.",
   "answers": [
    "jamais"
@@ -1965,7 +1965,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Impératif",
   "level": "A2",
-  "instruction": "Give the order.",
+  "instruction": "Conjugate the verb.",
   "prompt": "____ (parler, vous) plus fort !",
   "answers": [
    "Parlez"
@@ -1978,7 +1978,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Impératif",
   "level": "A2",
-  "instruction": "Give the order.",
+  "instruction": "Conjugate the verb.",
   "prompt": "____ (finir, tu) ton pain !",
   "answers": [
    "Finis"
@@ -1991,7 +1991,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Impératif",
   "level": "A2",
-  "instruction": "Give the order.",
+  "instruction": "Conjugate the verb.",
   "prompt": "____ (manger, tu) avec nous !",
   "answers": [
    "Mange"
@@ -2004,7 +2004,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Impératif",
   "level": "A2",
-  "instruction": "Give the order.",
+  "instruction": "Conjugate the verb.",
   "prompt": "____ (prendre, nous) la voiture !",
   "answers": [
    "Prenons"
@@ -2095,7 +2095,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Depuis, Pendant, Pour",
   "level": "A2",
-  "instruction": "Write depuis, pendant or pour.",
+  "instruction": "",
   "prompt": "Elle étudie le français ____ trois mois.",
   "answers": [
    "depuis"
@@ -2108,7 +2108,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Depuis, Pendant, Pour",
   "level": "A2",
-  "instruction": "Write depuis, pendant or pour.",
+  "instruction": "",
   "prompt": "Hier, nous avons parlé ____ deux heures.",
   "answers": [
    "pendant"
@@ -2121,7 +2121,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Depuis, Pendant, Pour",
   "level": "A2",
-  "instruction": "Write depuis, pendant or pour.",
+  "instruction": "",
   "prompt": "Il est malade ____ lundi. (since)",
   "answers": [
    "depuis"
@@ -2134,7 +2134,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Depuis, Pendant, Pour",
   "level": "A2",
-  "instruction": "Write depuis, pendant or pour.",
+  "instruction": "",
   "prompt": "Il a dormi ____ le film. (during)",
   "answers": [
    "pendant"
@@ -2147,7 +2147,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Depuis, Pendant, Pour",
   "level": "A2",
-  "instruction": "Write depuis, pendant or pour.",
+  "instruction": "",
   "prompt": "Demain, elle part à Paris ____ trois mois. (planned stay)",
   "answers": [
    "pour"
@@ -2290,7 +2290,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Possessifs",
   "level": "B1",
-  "instruction": "Write the possessive pronoun: le mien, la tienne, les siens…",
+  "instruction": "le mien, la tienne, les siens…",
   "prompt": "Ce livre est à moi. C'est ____.",
   "answers": [
    "le mien"
@@ -2303,7 +2303,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Possessifs",
   "level": "B1",
-  "instruction": "Write the possessive pronoun: le mien, la tienne, les siens…",
+  "instruction": "le mien, la tienne, les siens…",
   "prompt": "Cette voiture est à toi. C'est ____.",
   "answers": [
    "la tienne"
@@ -2316,7 +2316,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Possessifs",
   "level": "B1",
-  "instruction": "Write the possessive pronoun: le mien, la tienne, les siens…",
+  "instruction": "le mien, la tienne, les siens…",
   "prompt": "Ces clés sont à elle. Ce sont ____.",
   "answers": [
    "les siennes"
@@ -2329,7 +2329,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Possessifs",
   "level": "B1",
-  "instruction": "Write the possessive pronoun: le mien, la tienne, les siens…",
+  "instruction": "le mien, la tienne, les siens…",
   "prompt": "Cette maison est à nous. C'est ____.",
   "answers": [
    "la nôtre"
@@ -2342,7 +2342,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Possessifs",
   "level": "B1",
-  "instruction": "Write the possessive pronoun: le mien, la tienne, les siens…",
+  "instruction": "le mien, la tienne, les siens…",
   "prompt": "Ces chats sont à eux. Ce sont ____.",
   "answers": [
    "les leurs"
@@ -2355,7 +2355,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Qui et Que",
   "level": "A2",
-  "instruction": "Write qui, que or qu'.",
+  "instruction": "qui, que or qu'",
   "prompt": "C'est ma sœur ____ parle.",
   "answers": [
    "qui"
@@ -2368,7 +2368,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Qui et Que",
   "level": "A2",
-  "instruction": "Write qui, que or qu'.",
+  "instruction": "qui, que or qu'",
   "prompt": "Le gâteau ____ tu manges est très bon.",
   "answers": [
    "que"
@@ -2381,7 +2381,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Qui et Que",
   "level": "A2",
-  "instruction": "Write qui, que or qu'.",
+  "instruction": "qui, que or qu'",
   "prompt": "La femme ____ il attend est en retard.",
   "answers": [
    "qu'"
@@ -2394,7 +2394,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Qui et Que",
   "level": "A2",
-  "instruction": "Write qui, que or qu'.",
+  "instruction": "qui, que or qu'",
   "prompt": "J'ai un ami ____ habite à Paris.",
   "answers": [
    "qui"
@@ -2407,7 +2407,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Qui et Que",
   "level": "A2",
-  "instruction": "Write qui, que or qu'.",
+  "instruction": "qui, que or qu'",
   "prompt": "Voilà le film ____ nous voulons voir.",
   "answers": [
    "que"
@@ -2420,7 +2420,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Articles Partitifs",
   "level": "A1",
-  "instruction": "Write du, de la, de l' or des.",
+  "instruction": "du, de la, de l' or des",
   "prompt": "Je mange ____ pain le matin.",
   "answers": [
    "du"
@@ -2433,7 +2433,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Articles Partitifs",
   "level": "A1",
-  "instruction": "Write du, de la, de l' or des.",
+  "instruction": "du, de la, de l' or des",
   "prompt": "Il y a ____ bière dans mon verre.",
   "answers": [
    "de la"
@@ -2446,7 +2446,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Articles Partitifs",
   "level": "A1",
-  "instruction": "Write du, de la, de l' or des.",
+  "instruction": "du, de la, de l' or des",
   "prompt": "Je donne ____ eau à mon chien.",
   "answers": [
    "de l'"
@@ -2459,7 +2459,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Articles Partitifs",
   "level": "A1",
-  "instruction": "Write du, de la, de l' or des.",
+  "instruction": "du, de la, de l' or des",
   "prompt": "Nous achetons ____ fruits au marché.",
   "answers": [
    "des"
@@ -2485,7 +2485,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait",
   "level": "B1",
-  "instruction": "Put the verb in the plus-que-parfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elle n'était pas là : elle ____ (partir) avant midi.",
   "answers": [
    "était partie"
@@ -2498,7 +2498,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait",
   "level": "B1",
-  "instruction": "Put the verb in the plus-que-parfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il avait peur parce qu'il ____ (voir) un grand chien.",
   "answers": [
    "avait vu"
@@ -2511,7 +2511,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait",
   "level": "B1",
-  "instruction": "Put the verb in the plus-que-parfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "À midi, nous ____ (finir) le travail de la semaine.",
   "answers": [
    "avions fini"
@@ -2524,7 +2524,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait",
   "level": "B1",
-  "instruction": "Put the verb in the plus-que-parfait.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Tu ____ (donner) tes clés à ton frère avant la fête.",
   "answers": [
    "avais donné"
@@ -2550,7 +2550,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait et le Passé Composé",
   "level": "B1",
-  "instruction": "Passé composé or plus-que-parfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Quand je suis arrivée, le bus n'était pas là : il ____ (partir).",
   "answers": [
    "était parti"
@@ -2563,7 +2563,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait et le Passé Composé",
   "level": "B1",
-  "instruction": "Passé composé or plus-que-parfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Hier, il ____ (téléphoner) à sa sœur.",
   "answers": [
    "a téléphoné"
@@ -2576,7 +2576,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Plus-que-parfait et le Passé Composé",
   "level": "B1",
-  "instruction": "Passé composé or plus-que-parfait? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il était content parce qu'il ____ (réussir) son examen.",
   "answers": [
    "avait réussi"
@@ -2615,7 +2615,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Put the verb in the conditionnel présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Si tu avais le temps, nous ____ (manger) ensemble.",
   "answers": [
    "mangerions"
@@ -2628,7 +2628,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Put the verb in the conditionnel présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je ____ (vouloir) deux thés, merci.",
   "answers": [
    "voudrais"
@@ -2641,7 +2641,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Put the verb in the conditionnel présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "____-vous (pouvoir) répondre à ma question ?",
   "answers": [
    "Pourriez"
@@ -2654,7 +2654,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Put the verb in the conditionnel présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Avec plus de temps, tu ____ (avoir) moins de problèmes.",
   "answers": [
    "aurais"
@@ -2667,7 +2667,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Put the verb in the conditionnel présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Elle ____ (être) contente de te voir.",
   "answers": [
    "serait"
@@ -2680,7 +2680,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple et le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Futur simple or conditionnel? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Demain, il ____ (finir) à six heures.",
   "answers": [
    "finira"
@@ -2693,7 +2693,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple et le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Futur simple or conditionnel? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "S'il avait une voiture, il ____ (venir) avec nous.",
   "answers": [
    "viendrait"
@@ -2706,7 +2706,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Futur Simple et le Conditionnel Présent",
   "level": "B1",
-  "instruction": "Futur simple or conditionnel? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Si tu viens, nous ____ (aller) à la plage.",
   "answers": [
    "irons"
@@ -2745,7 +2745,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Subjonctif Présent",
   "level": "B1",
-  "instruction": "Put the verb in the subjonctif présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il faut que vous ____ (parler) français avec moi.",
   "answers": [
    "parliez"
@@ -2758,7 +2758,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Subjonctif Présent",
   "level": "B1",
-  "instruction": "Put the verb in the subjonctif présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je veux que tu ____ (être) prêt à midi.",
   "answers": [
    "sois"
@@ -2771,7 +2771,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Subjonctif Présent",
   "level": "B1",
-  "instruction": "Put the verb in the subjonctif présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il faut qu'elle ____ (prendre) le bus.",
   "answers": [
    "prenne"
@@ -2784,7 +2784,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Subjonctif Présent",
   "level": "B1",
-  "instruction": "Put the verb in the subjonctif présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Mon père veut que nous ____ (faire) le travail ensemble.",
   "answers": [
    "fassions"
@@ -2797,7 +2797,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Le Subjonctif Présent",
   "level": "B1",
-  "instruction": "Put the verb in the subjonctif présent.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il faut que tu ____ (choisir) entre les deux.",
   "answers": [
    "choisisses"
@@ -2810,7 +2810,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Indicatif et le Subjonctif",
   "level": "B1",
-  "instruction": "Indicatif (present) or subjonctif? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Je sais que tu ____ (avoir) un problème.",
   "answers": [
    "as"
@@ -2823,7 +2823,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Indicatif et le Subjonctif",
   "level": "B1",
-  "instruction": "Indicatif (present) or subjonctif? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Il faut que tu ____ (avoir) ton livre.",
   "answers": [
    "aies"
@@ -2836,7 +2836,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Indicatif et le Subjonctif",
   "level": "B1",
-  "instruction": "Indicatif (present) or subjonctif? Conjugate the verb.",
+  "instruction": "Conjugate the verb.",
   "prompt": "Ma mère veut que je ____ (venir) dimanche.",
   "answers": [
    "vienne"
@@ -2875,7 +2875,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Coordination",
   "level": "A2",
-  "instruction": "Write mais, ou, donc, car or ni.",
+  "instruction": "mais, ou, donc, car or ni",
   "prompt": "Elle ne travaille pas, ____ son fils est malade. (because)",
   "answers": [
    "car"
@@ -2888,7 +2888,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Coordination",
   "level": "A2",
-  "instruction": "Write mais, ou, donc, car or ni.",
+  "instruction": "mais, ou, donc, car or ni",
   "prompt": "Il n'a pas de voiture, ____ il prend le bus.",
   "answers": [
    "donc"
@@ -2901,7 +2901,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Coordination",
   "level": "A2",
-  "instruction": "Write mais, ou, donc, car or ni.",
+  "instruction": "mais, ou, donc, car or ni",
   "prompt": "Elle n'aime ni le café ____ le thé.",
   "answers": [
    "ni"
@@ -2914,7 +2914,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Coordination",
   "level": "A2",
-  "instruction": "Write mais, ou, donc, car or ni.",
+  "instruction": "mais, ou, donc, car or ni",
   "prompt": "Tu viens lundi ____ dimanche ?",
   "answers": [
    "ou"
@@ -2927,7 +2927,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Coordination",
   "level": "A2",
-  "instruction": "Write mais, ou, donc, car or ni.",
+  "instruction": "mais, ou, donc, car or ni",
   "prompt": "Ce restaurant est bon, ____ il est très cher.",
   "answers": [
    "mais"
@@ -2940,7 +2940,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Subordination",
   "level": "B1",
-  "instruction": "Write quand, si, comme or parce que.",
+  "instruction": "quand, si, comme or parce que",
   "prompt": "Je ne viens pas ____ je travaille. (because)",
   "answers": [
    "parce que"
@@ -2953,7 +2953,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Subordination",
   "level": "B1",
-  "instruction": "Write quand, si, comme or parce que.",
+  "instruction": "quand, si, comme or parce que",
   "prompt": "____ tu veux, nous pouvons partir maintenant. (if)",
   "answers": [
    "Si"
@@ -2966,7 +2966,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Subordination",
   "level": "B1",
-  "instruction": "Write quand, si, comme or parce que.",
+  "instruction": "quand, si, comme or parce que",
   "prompt": "Il était à l'école ____ sa mère a téléphoné. (when)",
   "answers": [
    "quand"
@@ -2979,7 +2979,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Subordination",
   "level": "B1",
-  "instruction": "Choose the right words.",
+  "instruction": "",
   "prompt": "Je parle français avec lui ____ (parce qu' / pour qu') il comprenne.",
   "answers": [
    "pour qu'"
@@ -2992,7 +2992,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Subordination",
   "level": "B1",
-  "instruction": "Choose the right words.",
+  "instruction": "",
   "prompt": "Finis ton travail ____ (avant que / parce que) nous partions.",
   "answers": [
    "avant que"
@@ -3005,7 +3005,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Temps",
   "level": "B1",
-  "instruction": "Write the conjunction.",
+  "instruction": "",
   "prompt": "Il regarde la télévision ____ que je travaille. (while)",
   "answers": [
    "pendant",
@@ -3020,7 +3020,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Temps",
   "level": "B1",
-  "instruction": "Write the conjunction.",
+  "instruction": "",
   "prompt": "Elle est contente ____ qu'elle habite ici. (since)",
   "answers": [
    "depuis"
@@ -3033,7 +3033,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Conjonctions de Temps",
   "level": "B1",
-  "instruction": "Write the conjunction.",
+  "instruction": "",
   "prompt": "Nous attendons ____ ce que le bus arrive. (until)",
   "answers": [
    "jusqu'à"
@@ -3072,7 +3072,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Relatifs",
   "level": "B1",
-  "instruction": "Write qui, que, dont or où.",
+  "instruction": "qui, que, dont or où",
   "prompt": "C'est le film ____ je t'ai parlé.",
   "answers": [
    "dont"
@@ -3085,7 +3085,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Relatifs",
   "level": "B1",
-  "instruction": "Write qui, que, dont or où.",
+  "instruction": "qui, que, dont or où",
   "prompt": "Voilà la maison ____ je suis née.",
   "answers": [
    "où"
@@ -3098,7 +3098,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Relatifs",
   "level": "B1",
-  "instruction": "Write qui, que, dont or où.",
+  "instruction": "qui, que, dont or où",
   "prompt": "Le chien ____ est dans la voiture est à moi.",
   "answers": [
    "qui"
@@ -3111,7 +3111,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Relatifs",
   "level": "B1",
-  "instruction": "Write qui, que, dont or où.",
+  "instruction": "qui, que, dont or où",
   "prompt": "La robe ____ vous avez choisie est belle.",
   "answers": [
    "que"
@@ -3124,7 +3124,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "Les Pronoms Relatifs",
   "level": "B1",
-  "instruction": "Write qui, que, dont or où.",
+  "instruction": "qui, que, dont or où",
   "prompt": "Le jour ____ il est arrivé, nous étions à l'école.",
   "answers": [
    "où"
@@ -3137,7 +3137,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Infinitif",
   "level": "B1",
-  "instruction": "Write à, de, pour or sans. If nothing is needed, write X.",
+  "instruction": "à, de, pour or sans. If nothing is needed, write X.",
   "prompt": "Elle commence ____ comprendre.",
   "answers": [
    "à"
@@ -3150,7 +3150,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Infinitif",
   "level": "B1",
-  "instruction": "Write à, de, pour or sans. If nothing is needed, write X.",
+  "instruction": "à, de, pour or sans. If nothing is needed, write X.",
   "prompt": "Il a fini ____ manger.",
   "answers": [
    "de"
@@ -3163,7 +3163,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Infinitif",
   "level": "B1",
-  "instruction": "Write à, de, pour or sans. If nothing is needed, write X.",
+  "instruction": "à, de, pour or sans. If nothing is needed, write X.",
   "prompt": "Je veux ____ dormir maintenant.",
   "answers": [
    "X"
@@ -3176,7 +3176,7 @@ window.LESSONS = [
   "source": "lessons",
   "lesson": "L'Infinitif",
   "level": "B1",
-  "instruction": "Write à, de, pour or sans. If nothing is needed, write X.",
+  "instruction": "à, de, pour or sans. If nothing is needed, write X.",
   "prompt": "Il est parti ____ dire au revoir. (without)",
   "answers": [
    "sans"

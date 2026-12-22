@@ -77,7 +77,7 @@ input.ans.slip { border-color: var(--warn); }
 .tip { margin: 6px 0; }
 .tip::before { content: "💡 "; }
 .sentence { font-size: 22px; line-height: 1.7; margin: 8px 0 4px; }
-.sentence input.ans { display: inline-block; width: auto; min-width: 140px; font-size: 20px; padding: 2px 8px; }
+.sentence input.ans { display: inline-block; width: 160px; max-width: 100%; font-size: 20px; padding: 2px 8px; }
 .clue { color: var(--cyan); font-size: 15px; }
 .english { color: var(--muted); font-style: italic; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -106,7 +106,6 @@ textarea { width: 100%; min-height: 160px; background: #271a27; color: var(--tex
 .heard { color: var(--muted); font-style: italic; }
 
 /* weak */
-.weakrow { display: grid; grid-template-columns: 1fr 70px 80px; gap: 8px; border-top: 1px solid var(--line); padding: 6px 0; font-size: 14px; }
 
 /* guides */
 svg text { font-family: inherit; }
@@ -176,9 +175,20 @@ nav button { padding: 6px 10px; font-size: 14px; }
 .b3 { border-left-color: var(--cyan) !important; } .b4 { border-left-color: var(--orange) !important; }
 
 /* weak spots */
-.weakrow { grid-template-columns: minmax(0, 1fr) minmax(0, 150px) 62px 92px 78px 82px 138px; align-items: center; }
+.weakwrap { position: relative; }
+.weaktable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.weaktable th { padding: 0; font-weight: normal; }
+.weaktable th, .weaktable td { border-top: 1px solid var(--line); text-align: left; }
+.weaktable td { padding: 7px 6px; overflow-wrap: anywhere; }
+.weaktable td:not(:first-child) { white-space: nowrap; } .weaktable td.small { white-space: normal; min-width: 90px; }
+button.colhead { width: 100%; padding: 8px 6px; background: none; border: 0; box-shadow: none; color: var(--muted); font-size: 13px; text-align: left; white-space: nowrap; }
+button.colhead.on, button.colhead:hover { color: var(--accent); }
+.colmenu { position: absolute; z-index: 4; width: 210px; max-height: 380px; overflow-y: auto; padding: 8px; background: var(--panel2); border: 2px solid var(--accent); box-shadow: 4px 4px 0 #0008; }
+.colmenu button { display: block; width: 100%; padding: 7px 8px; background: none; border: 0; box-shadow: none; text-align: left; }
+.colmenu button:hover { color: var(--accent); } .colmenu button.on { background: var(--accent); color: #3a2130; }
+.colmenu div { margin: 6px 4px 2px; } .colmenu input { width: 100%; padding: 7px; font-size: 16px; background: #271a27; color: var(--text); border: 1px solid var(--line); border-radius: 3px; }
 .weakrow button { padding: 4px 8px; font-size: 13px; }
-.weakrow.off > span { opacity: .6; }
+.weakrow.off > td:not(.rowbtns) { opacity: .6; }
 .steps { color: var(--accent); letter-spacing: 1px; }
 .ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 12px 0; }
 .ladder span { background: var(--panel2); border-top: 4px solid var(--accent); padding: 6px 8px; font-size: 13px; text-align: center; }
@@ -186,7 +196,7 @@ nav button { padding: 6px 10px; font-size: 14px; }
 .ladder b { display: block; }
 details summary { cursor: pointer; color: var(--accent); margin: 8px 0; }
 .how li { margin-bottom: 4px; }
-@media (max-width: 760px) { .ladder { grid-template-columns: repeat(3, 1fr); } .weakrow { grid-template-columns: 1fr 1fr 1fr; } .weakrow > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .ladder { grid-template-columns: repeat(3, 1fr); } }
 #todayStats h3, #weekStats h3 { font-size: 14px; margin: 12px 0 6px; color: var(--muted); }
 #todayStats .stats, #weekStats .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
 #todayStats small, #weekStats small { display: block; font-size: 12px; margin-top: 2px; }
@@ -213,8 +223,7 @@ h2.paw::before { content: ""; display: inline-block; width: 21px; height: 18px; 
 .skills.three button { padding-left: 6px; padding-right: 6px; }
 .weakrow button { white-space: nowrap; }
 .rowbtns { display: flex; gap: 6px; justify-content: flex-end; }
-.filters input { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 3px; }
-.filters input, .filters select { width: 100%; min-width: 0; font-size: 13px; padding: 4px 6px; }
+.weaktable td.rowbtns { display: table-cell; text-align: right; } td.rowbtns button + button { margin-left: 6px; }
 /* progress: last 7 days */
 .wkey { display: flex; gap: 16px; margin: 0 0 4px; font-size: 13px; }
 .wkey i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
@@ -255,6 +264,42 @@ details.translate { margin: 4px 0; } details.translate summary { cursor: pointer
 }
 @media (max-width: 370px) { .top { padding: 10px 8px; } nav button { padding: 8px 5px; font-size: 11px; } }
 @media (max-width: 340px) { nav { gap: 0; } nav button { padding: 8px 4px; font-size: 10px; } }
+
+/* the clue stays beside its box */
+.blank { white-space: nowrap; } .hint.long { white-space: normal; }
+@media (max-width: 480px) {
+  .blank { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; vertical-align: baseline; }
+  .sentence input.ans { flex: 0 1 130px; width: 130px; min-width: 70px; }
+  .rest { display: block; }
+}
+
+/* phones: weak spots keep four columns; a tap on a row opens the rest */
+@media (max-width: 760px) {
+  .weaktable .wide { display: none; }
+  .weaktable td, button.colhead { padding-left: 3px; padding-right: 3px; }
+  .weaktable td:first-child::after { content: attr(data-cat); display: block; color: var(--muted); font-size: 12px; }
+  .weaktable .steps { font-size: 11px; letter-spacing: 0; }
+  tr.weakrow { cursor: pointer; }
+  .weaktable tbody { display: block; } .weaktable thead { display: block; }
+  .weaktable tr { display: grid; grid-template-columns: minmax(0, 1fr) 58px 66px 68px; align-items: center; border-top: 1px solid var(--line); }
+  .weaktable th, .weaktable td { border-top: 0; } .weaktable td[colspan] { grid-column: 1 / -1; white-space: normal; }
+  .weaktable { display: block; } .weaktable td.rowbtns { display: none; }
+  .weaktable tr.open td.rowbtns { display: flex; align-items: center; grid-column: 1 / -1; } td.rowbtns::before { content: attr(data-drilled); margin-right: auto; color: var(--muted); font-size: 13px; }
+  td.rowbtns button + button { margin-left: 0; }
+
+  /* progress: three numbers on one row, then one line for each skill */
+  #todayStats h3 { margin: 10px 0 2px; }
+  #todayStats .stats { display: block; margin: 0; }
+  #todayStats .stats:first-child { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #todayStats .stat { min-width: 0; }
+  #todayStats .stats:first-child .stat { padding: 6px 8px; } #todayStats .stats:first-child span { font-size: 11px; line-height: 1.25; }
+  #todayStats .stats:first-child b { font-size: 15px; } #todayStats .stats:first-child b .pct { display: inline; }
+  #todayStats h3 + .stats .stat { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; padding: 5px 2px; background: none; border-top: 1px solid var(--line); }
+  #todayStats h3 + .stats .stat > span { order: -1; font-size: 14px; color: var(--text); } #todayStats h3 + .stats .stat > b { font-size: 14px; }
+  #todayStats h3 + .stats small { flex-basis: 100%; margin: 0; color: var(--muted); }
+}
+@media (max-width: 480px) { #weekStats .stat b { font-size: 17px; white-space: nowrap; } }
+@media (max-width: 370px) { .hint { white-space: normal; min-width: 0; overflow-wrap: anywhere; } }
 
 /* phones */
 @media (max-width: 480px) { .skills:not(.two) { grid-template-columns: 1fr; } }

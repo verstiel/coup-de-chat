@@ -670,13 +670,12 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     } else {
       const d = item.data; prompt = d.prompt; answers = d.answers; clue = d.clue; english = d.english;
       tense = d.tense; verb = d.verb; instruction = d.instruction; lesson = d.lesson; if (d.tip) tipList.push(d.tip);
-      if (lesson || instruction) exEl.append(h("div", { class: "muted small" }, [lesson, instruction].filter(Boolean).join(" — ")));
+      if (lesson || instruction) exEl.append(h("div", { class: "muted small" }, ...[lesson, instruction].filter(Boolean).map(t => h("div", {}, t))));
     }
     const inp = h("input", { class: "ans", autocomplete: "off", spellcheck: "false", autocapitalize: "off" });
     wireAccentInput(inp);
     const [before, after] = prompt.split("____");
-    exEl.append(h("div", { class: "sentence" }, before, inp, after ?? ""));
-    if (clue) exEl.append(h("div", { class: "clue" }, `use: ${clue}`));
+    exEl.append(blankLine(before, inp, after, clue));
     let engEl = null;
     if (english) { engEl = h("div", { class: "english", style: "display:none" }, english); exEl.append(engEl); }
     const fb = h("div");
@@ -744,7 +743,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
       const peek = h("button", { onclick: () => { const hide = explain.style.display === ""; explain.style.display = hide ? "none" : ""; peek.textContent = hide ? "Show the answer" : "Hide the answer"; inp2.focus(); } }, "Show the answer");
       const inp2 = h("input", { class: "ans", autocomplete: "off", spellcheck: "false", autocapitalize: "off" }); wireAccentInput(inp2);
       const box = h("div", { class: "feedback" }, h("h3", {}, "Now type the corrected answer"),
-        h("div", { class: "sentence" }, before, inp2, after ?? ""), english ? h("div", { class: "english" }, english) : null);
+        blankLine(before, inp2, after, clue), english ? h("div", { class: "english" }, english) : null);
       const ok = h("button", { class: "primary", onclick: () => {
         const r = check(inp2.value, answers);
         inp2.classList.add(r.ok ? "ok" : "bad");
@@ -909,13 +908,14 @@ function renderHome() {
   const answered = store.tcf.filter(x => x.date && localDay(x.date) === today());
   const wrote = answered.filter(x => window.TCF.tasks[x.task]?.mode === "write").length, spoke = answered.length - wrote;
   const tile = (name, big, ...sub) => `<div class="stat"><b>${big}</b><span>${name}</span>${sub.filter(Boolean).map(s => `<small>${s}</small>`).join("")}</div>`;
-  const scored = (name, k) => tile(name, score(r(k), n(k)));
+  const today0 = (right, count) => count ? score(right, count) : "–"; // a dash: not practised today
+  const scored = (name, k) => tile(name, today0(r(k), n(k)));
   const part = (k, name) => n(k) && `${name}: ${r(k)}/${n(k)}`;
   const t = dayTotals(dayStart(0));
-  $("#todayStats").innerHTML = `<div class="stats">` + tile("Weak spots due", dueItems().length) + tile("Correct answers", score(t.right, t.n)) + tile("Day streak", streak) +
+  $("#todayStats").innerHTML = `<div class="stats">` + tile("Weak spots due", dueItems().length) + tile("Correct answers", today0(t.right, t.n)) + tile("Day streak", streak) +
     `</div><h3>TCF exercises</h3><div class="stats">` +
-    tile("Compréhension orale", score(r("co") + r("num") + r("t3"), n("co") + n("num") + n("t3")), part("co", "Questions"), part("num", "Numbers"), part("t3", "Task 3 opinions")) + scored("Compréhension écrite", "ce") +
-    tile("Expression écrite", wrote, wrote && "answers written") + tile("Expression orale", spoke + n("warm"), spoke && `Answers: ${spoke}`, n("warm") && `Task 2 warm-ups: ${n("warm")}`) +
+    tile("Compréhension orale", today0(r("co") + r("num") + r("t3"), n("co") + n("num") + n("t3")), part("co", "Questions"), part("num", "Numbers"), part("t3", "Task 3 opinions")) + scored("Compréhension écrite", "ce") +
+    tile("Expression écrite", wrote || "–", wrote && "answers written") + tile("Expression orale", spoke + n("warm") || "–", spoke && `Answers: ${spoke}`, n("warm") && `Task 2 warm-ups: ${n("warm")}`) +
     `</div><h3>General exercises</h3><div class="stats">` + scored("Fill in the blanks", "fill") + scored("Conjugations", "conj") + scored("Pronunciation", "pron") + `</div>`;
   renderWeek(tile);
   $("#streakLine").textContent = streak ? `${streak}-day streak. Keep it going.` : "Answer one question to start a streak.";
@@ -1306,6 +1306,15 @@ function align(t, hrd) {
   return { hit, pct: m ? Math.round(hit.filter(Boolean).length / m * 100) : 0 };
 }
 
+// a sentence with its answer box: only the clue in brackets stays beside the box; on a phone the rest goes on the next line
+function blankLine(before, inp, after = "", clue) {
+  const m = after.match(/^\s*(\([^)]*\))/) || after.match(/(\([^)]*\))\s*$/); // right after the box, or at the end of the sentence
+  const hint = m ? m[1] : clue ? `(${clue})` : "";
+  let rest = m ? after.replace(m[1], " ").replace(/\s+/g, " ").trimEnd() : after, end = "";
+  if (/^[\s.,;:!?…»)]*$/.test(rest)) { end = rest; rest = ""; } // punctuation alone doesn't get a line of its own
+  return h("div", { class: "sentence" }, before, h("span", { class: "blank" }, inp, hint && h("span", { class: "hint" + (hint.length > 18 ? " long" : "") }, " " + hint), end), rest && h("span", { class: "rest" }, rest));
+}
+
 // WEAK
 function describe(id) {
   const it = itemFromId(id); if (!it) return id;
@@ -1329,11 +1338,13 @@ function refreshSoon() {
 }
 const categoryOf = (id, it) => (PATTERNS[it.cat || store.misses.findLast(m => m.id === id)?.cat || categorise(id)] || PATTERNS.other)[0];
 function weakRow(id, it) {
-  const n = it.drills || 0, label = it.off ? "suspended" : it.due <= Date.now() ? "now" : it.due <= dayStart(1) ? "tomorrow" : new Date(it.due).toLocaleDateString();
-  return h("div", { class: "weakrow" + (it.off ? " off" : "") }, h("span", {}, describe(id)), h("span", { class: "small" }, categoryOf(id, it)), h("span", {}, `${it.wrong}×`),
-    h("span", {}, n ? `${n}× (${it.drillsRight || 0} right)` : "not yet"),
-    h("span", { class: "steps", title: `Step ${it.box} of 5` }, "●".repeat(it.box) + "○".repeat(LEARNED - it.box)), h("span", {}, label),
-    h("span", { class: "rowbtns" }, it.off ? "" : h("button", { onclick: () => drillOne(id) }, "Drill"), h("button", { onclick: () => { it.off = !it.off; save(); updateBadge(); renderWeakLists(!it.off || !!$("details.suspended")?.open); renderHome(); toast(it.off ? "Suspended. It's under Suspended, at the bottom of the list." : "Back in your weak spots."); } }, it.off ? "Resume" : "Suspend")));
+  const n = it.drills || 0, label = it.off ? "suspended" : it.due <= Date.now() ? "now" : it.due <= dayStart(1) ? "tomorrow" : new Date(it.due).toLocaleDateString(), drilled = n ? `${n}× (${it.drillsRight || 0} right)` : "not yet";
+  const flip = () => { weakOpen = weakOpen === id ? null : id; for (const r of $$("#weakList tr.weakrow")) { r.classList.toggle("open", r.dataset.id === weakOpen); r.setAttribute("aria-expanded", r.dataset.id === weakOpen); } };
+  // on a phone the category sits under the item, and a tap on the row opens the drill count and the buttons
+  return h("tr", { class: "weakrow" + (it.off ? " off" : "") + (weakOpen === id ? " open" : ""), "data-id": id, tabindex: "0", "aria-expanded": String(weakOpen === id), onclick: flip, onkeydown: e => { if (e.key === "Enter" && e.target === e.currentTarget) flip(); } },
+    h("td", { "data-cat": categoryOf(id, it) }, describe(id)), h("td", { class: "small wide" }, categoryOf(id, it)), h("td", {}, `${it.wrong}×`), h("td", { class: "wide" }, drilled),
+    h("td", {}, h("span", { class: "steps", title: `Step ${it.box} of 5` }, "●".repeat(it.box) + "○".repeat(LEARNED - it.box))), h("td", {}, label),
+    h("td", { class: "rowbtns", "data-drilled": `Drilled: ${drilled}`, onclick: e => e.stopPropagation() }, it.off ? "" : h("button", { onclick: () => drillOne(id) }, "Drill"), h("button", { onclick: () => { it.off = !it.off; save(); updateBadge(); renderWeakLists(!it.off || !!$("details.suspended")?.open); renderHome(); toast(it.off ? "Suspended. It's under Suspended, at the bottom of the list." : "Back in your weak spots."); } }, it.off ? "Resume" : "Suspend")));
 }
 function drillOne(id) {
   const item = itemFromId(id); if (!item) return toast("This question is no longer in the app.");
@@ -1350,35 +1361,68 @@ const WEAK_TESTS = {
   step: (v, id, it) => it.box === +v,
   due: (v, id, it) => (v === "now") === (it.due <= Date.now())
 };
-function weakFilters(ws, draw) {
-  const cats = [...new Set(ws.map(([id, it]) => categoryOf(id, it)))].sort();
-  if (!cats.includes(weakFilter.cat)) weakFilter.cat = "";
-  const pick = (k, label, opts) => { const s = h("select", { "aria-label": "Filter by " + label, onchange: () => { weakFilter[k] = s.value; draw(); } }, ...[["", "All"], ...opts].map(([v, t]) => h("option", { value: v }, t))); s.value = weakFilter[k]; return s; };
-  const text = h("input", { type: "search", placeholder: "Search…", "aria-label": "Filter by item", oninput: () => { weakFilter.item = text.value; draw(); } }); text.value = weakFilter.item;
-  return h("div", { class: "weakrow filters" }, text, pick("cat", "category", cats.map(c => [c, c])), pick("missed", "times missed", [["1", "1×"], ["2", "2×"], ["3", "3× or more"]]),
-    pick("drilled", "drilled", [["no", "Not yet"], ["yes", "Drilled"]]), pick("step", "progress", [0, 1, 2, 3, 4].map(n => [String(n), `${n} of 5`])), pick("due", "next review", [["now", "Now"], ["later", "Later"]]),
-    h("button", { onclick: () => { for (const k in weakFilter) weakFilter[k] = ""; renderWeakLists(!!$("details.suspended")?.open); } }, "Clear filters"));
+// each column header opens a menu to sort by that column and, where it helps, to show only some rows
+let weakSort = ["missed", 0], weakOpen = null;
+const WEAK_COLS = [["item", "Item", "A to Z", "Z to A"], ["cat", "Category", "A to Z", "Z to A"], ["missed", "Missed", "Most first", "Fewest first"], ["drilled", "Drilled", "Most first", "Fewest first"], ["step", "Progress", "Least first", "Most first"], ["due", "Next", "Soonest first", "Latest first"]];
+const WEAK_ORDER = { // the first sort option of each column
+  item: (a, b) => describe(a[0]).localeCompare(describe(b[0]), "fr"), cat: (a, b) => categoryOf(...a).localeCompare(categoryOf(...b), "en"), missed: (a, b) => b[1].wrong - a[1].wrong,
+  drilled: (a, b) => (b[1].drills || 0) - (a[1].drills || 0), step: (a, b) => a[1].box - b[1].box, due: (a, b) => a[1].due - b[1].due
+};
+function weakMenu(key, ws, redraw) {
+  const [, , ...sorts] = WEAK_COLS.find(c => c[0] === key), box = h("div", { class: "colmenu", "data-col": key });
+  const add = (text, on, act) => box.append(h("button", { class: on ? "on" : "", "aria-pressed": String(on), onclick: () => { act(); redraw(); } }, text)), head = t => box.append(h("div", { class: "muted small" }, t));
+  head("Sort"); sorts.forEach((t, i) => add(t, weakSort[0] === key && weakSort[1] === i, () => weakSort = [key, i]));
+  if (key === "item") {
+    const text = h("input", { type: "search", "aria-label": "Search the items", placeholder: "Search…", oninput: () => { weakFilter.item = text.value; redraw(true); }, onkeydown: e => { if (e.key === "Enter") redraw(); } }); text.value = weakFilter.item;
+    head("Search"); box.append(text);
+  }
+  const pick = (k, title, opts) => { head(title); [["", "All"], ...opts].forEach(([v, t]) => add(t, weakFilter[k] === v, () => weakFilter[k] = v)); };
+  const cats = [...new Set(ws.map(([id, it]) => categoryOf(id, it)))].sort().map(c => [c, c]);
+  if (key === "cat" || key === "item" && matchMedia("(max-width: 760px)").matches) pick("cat", "Show category", cats); // no category column on a phone
+  if (key === "missed") pick("missed", "Show", [["1", "1×"], ["2", "2×"], ["3", "3× or more"]]);
+  if (key === "drilled") pick("drilled", "Show", [["no", "Not yet"], ["yes", "Drilled"]]);
+  if (key === "step") pick("step", "Show", [0, 1, 2, 3, 4].map(n => [String(n), `${n} of 5`]));
+  if (key === "due") pick("due", "Show", [["now", "Now"], ["later", "Later"]]);
+  return box;
 }
+document.addEventListener("click", e => { if (e.target.isConnected && !e.target.closest(".colmenu, .colhead")) $(".colmenu")?.remove(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $(".colmenu")?.remove(); });
 function renderWeak() { renderWeakLists(renderWeak.showOff); $("#weakArea").innerHTML = ""; }
 function renderWeakLists(showOff) {
   const list = $("#weakList"); list.innerHTML = "";
-  const ws = weakItems().sort((a, b) => b[1].wrong - a[1].wrong);
+  const ws = weakItems();
   if (!ws.length) { list.append(h("p", { class: "muted" }, "Nothing here yet: weak spots appear after your first mistakes.")); }
   else {
-    const title = h("h3", { style: "margin-top:18px" }), rows = h("div", { id: "weakRows" });
-    const draw = () => {
+    if (!ws.some(w => categoryOf(...w) === weakFilter.cat)) weakFilter.cat = "";
+    const title = h("h3", { style: "margin-top:18px" }), rows = h("tbody", { id: "weakRows" }), head = h("tr", {}), wrap = h("div", { class: "weakwrap" });
+    const clear = h("button", { class: "link", id: "weakClear", onclick: () => { for (const k in weakFilter) weakFilter[k] = ""; draw(); } }, "Clear filters");
+    const draw = keepMenu => { // keepMenu: she is typing in the search box
       const on = Object.keys(weakFilter).filter(k => weakFilter[k].trim()), shown = ws.filter(([id, it]) => on.every(k => WEAK_TESTS[k](weakFilter[k], id, it)));
+      shown.sort((a, b) => WEAK_ORDER[weakSort[0]](a, b) * (weakSort[1] ? -1 : 1));
       title.textContent = `Your weak spots (${on.length ? `${shown.length} of ` : ""}${ws.length})`;
       rows.replaceChildren(...shown.slice(0, 80).map(([id, it]) => weakRow(id, it)));
-      if (!shown.length) rows.append(h("p", { class: "muted small" }, "No weak spots match these filters."));
-      if (shown.length > 80) rows.append(h("p", { class: "muted small" }, `Showing the first 80 of ${shown.length}. Use the filters to find the others.`));
+      const note = t => rows.append(h("tr", {}, h("td", { class: "muted small", colspan: "7" }, t)));
+      if (!shown.length) note("No weak spots match these filters.");
+      if (shown.length > 80) note(`Showing the first 80 of ${shown.length}. Use the column headers to find the others.`);
+      if (!keepMenu) wrap.querySelector(".colmenu")?.remove();
+      clear.hidden = !on.length;
+      head.replaceChildren(...WEAK_COLS.map(([k, name]) => {
+        const sorted = weakSort[0] === k, up = ["missed", "drilled"].includes(k) ? weakSort[1] : !weakSort[1];
+        const active = sorted || on.includes(k) || k === "item" && on.includes("cat");
+        return h("th", { class: k === "cat" || k === "drilled" ? "wide" : "", "aria-sort": sorted ? up ? "ascending" : "descending" : "none" },
+          h("button", { class: "colhead" + (active ? " on" : ""), "data-col": k, onclick: e => openMenu(k, e.currentTarget) }, `${name} ${sorted ? up ? "↑" : "↓" : "▾"}`));
+      }), h("th", { class: "wide" }));
     };
-    list.append(title);
-    list.append(h("div", { class: "weakrow muted small" }, ...["Item", "Category", "Missed", "Drilled", "Progress", "Next review", ""].map(t => h("span", {}, t))));
-    list.append(weakFilters(ws, draw), rows); draw();
+    const openMenu = (k, btn) => {
+      const was = $(".colmenu"); was?.remove(); if (was?.dataset.col === k) return;
+      const m = weakMenu(k, ws, draw), w = wrap.getBoundingClientRect(), r = btn.getBoundingClientRect(); wrap.append(m);
+      m.style.top = `${r.bottom - w.top}px`; m.style.left = `${Math.max(0, Math.min(r.left - w.left, w.width - m.offsetWidth))}px`;
+    };
+    wrap.append(h("table", { class: "weaktable" }, h("thead", {}, head), rows));
+    list.append(title, wrap, clear); draw();
   }
   const off = Object.entries(store.items).filter(([, it]) => it.off);
-  if (off.length) list.append(h("details", { class: "suspended", open: showOff }, h("summary", {}, `Suspended (${off.length})`), ...off.map(([id, it]) => weakRow(id, it))));
+  if (off.length) list.append(h("details", { class: "suspended", open: showOff }, h("summary", {}, `Suspended (${off.length})`), h("table", { class: "weaktable" }, h("tbody", {}, ...off.map(([id, it]) => weakRow(id, it))))));
   const sp = Object.entries(store.speak).filter(([, v]) => v.best < 80);
   if (sp.length) list.append(h("p", { class: "muted small" }, `Pronunciation: ${sp.length} sentence(s) under 80%. Practise them under General Exercises → Pronunciation → Your hardest.`));
   renderReview();
