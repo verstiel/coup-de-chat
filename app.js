@@ -749,8 +749,8 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
         const r = check(inp2.value, answers);
         inp2.classList.add(r.ok ? "ok" : "bad");
         if (!r.ok) { toast("Not yet. Try again, or press Show the answer."); inp2.classList.remove("ok"); return; }
-        // step 6: new related examples
-        const rel = relatedItems(item, 2, x => !used.has(itemKey(x)));
+        // step 6: new related examples (not in Weak Spots, where she only wants her own mistakes)
+        const rel = area.id === "weakArea" ? [] : relatedItems(item, 2, x => !used.has(itemKey(x)));
         rel.forEach(x => used.add(itemKey(x)));
         rel.forEach(x => x.related = true); queue.unshift(...rel); total += rel.length;
         box.append(h("div", { class: "tip" }, rel.length ? `Right. Next: ${rel.length} related example${rel.length > 1 ? "s" : ""} on the same point.` : "Right."));
