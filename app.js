@@ -1322,7 +1322,7 @@ function describe(id) {
   if (it.kind === "form") { const v = VERB[it.verb]; return `${v.inf} · ${TENSES[it.tense]} · ${v.impersonal ? "il" : PRONOUNS[it.person]}`; }
   if (it.kind === "t3") return `${it.data.q} (Task 3 opinion, ${T3_LEVELS[it.level].name})`;
   if (it.kind === "num") return `Number you heard: ${it.data.show}`;
-  if (it.kind === "mcq") return `${it.data.q} (${it.data.level} · ${id})`;
+  if (it.kind === "mcq") return it.data.q;
   return it.data.prompt + (it.data.clue ? `  (${it.data.clue})` : "");
 }
 // keep the Weak Spots page up to date while she drills on it: once per answer, without touching the drill itself
