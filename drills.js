@@ -50,7 +50,7 @@ function startNumbers(type = numberType) {
   numberType = type; stopExam(); stopSpeech();
   const area = $("#compArea"); area.innerHTML = "";
   const round = h("div");
-  area.append(h("div", { class: "card" }, h("h2", {}, "Numbers drill"), h("p", { class: "muted small" }, "Listen and type the digits. Press Play to hear the number; you can replay it or slow it down."),
+  area.append(h("div", { class: "card" }, h("h2", { class: "paw" }, "Numbers drill"), h("p", { class: "muted small" }, "Listen and type the digits. Press Play to hear the number; you can replay it or slow it down."),
     h("div", { class: "chips" }, ...[["mix", "Mixed"], ...Object.entries(NUMBER_KINDS).map(([k, v]) => [k, v.name])]
       .map(([k, name]) => h("button", { class: "chip" + (k === type ? " on" : ""), onclick: () => startNumbers(k) }, name)))), round);
   const kinds = Object.keys(NUMBER_KINDS), ids = new Set();
@@ -77,7 +77,7 @@ function examIntro() {
   const rules = listening
     ? ["You hear each recording once, at normal speed.", `Then you have ${ANSWER_SECONDS} seconds to answer. The next question starts by itself.`, "You can't go back."]
     : ["One clock for the whole test, at the real exam's pace (39 questions in 60 minutes).", "You can move between questions and change your answers until you finish.", "It ends by itself when the time is up."];
-  area.append(h("div", { class: "card" }, h("h2", {}, "Timed exam"), h("ul", {}, ...[...rules, "It can't be paused. You can end it at any time with End exam, even with questions left, and see the answers.", "No right or wrong until the end. Then you see your score by level and every question you missed."].map(r => h("li", {}, r))),
+  area.append(h("div", { class: "card" }, h("h2", { class: "paw" }, "Timed exam"), h("ul", {}, ...[...rules, "It can't be paused. You can end it at any time with End exam, even with questions left, and see the answers.", "No right or wrong until the end. Then you see your score by level and every question you missed."].map(r => h("li", {}, r))),
     h("p", { class: "muted small" }, "Goes from A1 to B2. It uses new questions first, so those count as seen in your daily sets."),
     h("div", { class: "actions" }, h("button", { class: "primary", onclick: () => startExam(kind, 13) }, "Short: 13 questions"), h("button", { onclick: () => startExam(kind, 39) }, "Full: 39 questions"))));
 }

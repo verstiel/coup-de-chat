@@ -49,7 +49,7 @@ function startTask3(level = store.settings.t3Level || "easy") {
   const themes = [...new Set(T3.map(d => d.theme))].sort((a, b) => a.localeCompare(b, "fr")), theme = store.settings.t3Theme || "";
   const pool = t3Pool(level).filter(d => !theme || d.theme === theme), seen = d => store.items[`t3:${level}:${d.id}`]?.seen || 0;
   const rate = store.settings.t3Rate?.[level] || L.rate, rateVal = h("span", {}, `${rate}×`);
-  area.append(h("div", { class: "card" }, h("h2", {}, "Task 3 opinions"),
+  area.append(h("div", { class: "card" }, h("h2", { class: "paw" }, "Task 3 opinions"),
     h("p", { class: "muted small" }, "Someone gives their opinion, as in speaking task 3. Find the topic, then fill in words you heard."),
     h("div", { class: "optgroup" }, h("span", { class: "optlabel" }, "Difficulty"), h("div", { class: "chips" }, ...Object.entries(T3_LEVELS).filter(([k]) => t3Pool(k).length).map(([k, v]) => h("button", { class: "chip" + (k === level ? " on" : ""), onclick: () => startTask3(k) }, v.name))),
       h("p", { class: "small", style: "margin:6px 0 0" }, h("b", {}, L.name), ": " + L.note)),
