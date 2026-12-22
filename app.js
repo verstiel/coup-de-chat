@@ -37,11 +37,13 @@ const AUX_AVOIR = ["ai", "as", "a", "avons", "avez", "ont", "avais", "avait", "a
 const AUX_ETRE = ["suis", "es", "est", "sommes", "êtes", "sont", "étais", "était", "étions", "étiez", "étaient"];
 
 // ------------------------------------------------- accents & answer checking
-const SHORTHAND = [["e'", "é"], ["E'", "É"], ["e`", "è"], ["a`", "à"], ["A`", "À"], ["u`", "ù"], ["e^", "ê"], ["a^", "â"], ["i^", "î"], ["o^", "ô"], ["u^", "û"], ["c,", "ç"], ["e:", "ë"], ["i:", "ï"]];
+const SHORTHAND = [["e`", "è"], ["a`", "à"], ["A`", "À"], ["u`", "ù"], ["e^", "ê"], ["a^", "â"], ["i^", "î"], ["o^", "ô"], ["u^", "û"]];
 function applyShorthand(s) {
-  // only convert e' when it isn't an elision like "que'": French never writes e' so it's safe
   for (const [k, v] of SHORTHAND) s = s.split(k).join(v);
-  return s;
+  // these can also be ordinary punctuation, so they only count inside a word: "franc,ais" but "donc, merci", "Noe:l" but "ma liste: du pain"
+  s = s.replace(/c,(?=[aouâôû])/gi, c => c[0] === "C" ? "Ç" : "ç").replace(/e:(?=\p{L})/gu, "ë").replace(/i:(?=\p{L})/gu, "ï");
+  // French never writes e' as an elision; the one exception is the end of a 'quoted phrase'
+  return s.replace(/[eE]'/g, (m, i, all) => /(^|[\s(])'[^']*$/.test(all.slice(0, i)) ? m : m[0] === "E" ? "É" : "é");
 }
 function wireAccentInput(input) {
   input.addEventListener("input", () => {
@@ -687,13 +689,13 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); (actions.querySelector("button.primary") || checkBtn).click(); } });
     inp.focus();
     const filled = () => before + answers[0].replace(/\([^)]*\)/g, "") + (after ?? "");
-    const id = item.id;
+    const id = item.id, given = el => item.kind === "form" ? dropPronoun(el.value) : el.value; // "j'ai" counts as "ai", as in the full table
     let stage = "answer", explain = null; // explain: the box with the answer, hidden while she re-types it
 
     function doCheck() {
       if (stage === "answer") {
-        const r = check(inp.value, answers);
-        record(id, r.ok, item.kind === "form" ? { kind: "form", verb, tense, person } : { kind: "fill", src: item.data.source }, inp.value);
+        const user = given(inp), r = check(user, answers);
+        record(id, r.ok, item.kind === "form" ? { kind: "form", verb, tense, person } : { kind: "fill", src: item.data.source }, user);
         results.total++; if (r.ok) { results.right++; results.firstTry++; }
         inp.classList.add(r.ok ? "ok" : r.slip ? "slip" : "bad"); inp.disabled = true;
         if (engEl) { engEl.style.display = ""; actions.lastChild.remove(); } // the translation is showing, so its button goes
@@ -709,10 +711,10 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
         }
         // step 3: explain, no redo yet
         // the sentence's own tip comes first; generic tips only add the accent and helper checks then
-        let generic = tipsFor({ verb, tense, person, user: inp.value, answer: r.slip ? answers.flatMap(variants).find(x => deaccent(norm(x)) === deaccent(norm(inp.value))) : answers[0] });
+        let generic = tipsFor({ verb, tense, person, user, answer: r.slip ? answers.flatMap(variants).find(x => deaccent(norm(x)) === deaccent(norm(user))) : answers[0] });
         if (tipList.length) generic = generic.filter(t => /^Accent: |helper is/.test(t));
         const tips = r.slip ? [...generic, ...tipList] : [...tipList, ...generic];
-        missed(id, inp.value, answers.join("  or  "), item.kind === "fill" ? fullSentence.cloneNode(true) : `${verb}, ${TENSES[tense]}: ${prompt.replace(" ____", "")}`, tips[0]);
+        missed(id, user, answers.join("  or  "), item.kind === "fill" ? fullSentence.cloneNode(true) : `${verb}, ${TENSES[tense]}: ${prompt.replace(" ____", "")}`, tips[0]);
         fb.append(explain = h("div", { class: "feedback " + (r.slip ? "slip" : "bad") },
           h("h3", {}, r.slip ? "Almost: accent slip" : "Not quite"),
           h("div", {}, "You wrote: ", h("b", {}, inp.value || "(blank)")),
@@ -746,7 +748,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
       const box = h("div", { class: "feedback" }, h("h3", {}, "Now type the corrected answer"),
         blankLine(before, inp2, after, clue), english ? h("div", { class: "english" }, english) : null);
       const ok = h("button", { class: "primary", onclick: () => {
-        const r = check(inp2.value, answers);
+        const r = check(given(inp2), answers);
         inp2.classList.add(r.ok ? "ok" : "bad");
         if (!r.ok) { toast("Not yet. Try again, or press Show the answer."); inp2.classList.remove("ok"); return; }
         box.append(h("div", { class: "tip" }, "Right."));
@@ -827,11 +829,13 @@ function itemFromId(id) {
 function openGuide(id) { // one guide at a time; null closes them all
   $$("[data-jump]").forEach(b => { const on = b.dataset.jump === id; b.classList.toggle("on", on); b.setAttribute("aria-expanded", on); $("#" + b.dataset.jump).hidden = !on; });
 }
+// a reload can't bring back an open exercise, so these two pages go back to the menu
+const menuFor = name => name === "comp" || name === "tcf" ? "tcfhub" : name;
 function activate(name) { // switch page and menu only; showView also refreshes the page's content
   $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
   const tab = { comp: "tcfhub", tcf: "tcfhub", fill: "genhub", conj: "genhub", pron: "genhub" }[name] || name;
   $$("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === tab));
-  history.replaceState(null, "", "#" + name);
+  history.replaceState(null, "", "#" + menuFor(name));
 }
 function showView(name) {
   activate(name); $("#guideBack").hidden = true;
@@ -878,12 +882,10 @@ function renderWeek(tile) {
 // HOME
 function renderHome() {
   const d = store.days[today()] || { right: 0, wrong: 0 };
-  // consecutive days with at least one answer, counting back from today (today may still be empty)
+  // consecutive days with any practice, written and spoken answers included, counting back from today (today may still be empty)
+  const practised = new Set([...Object.keys(store.days), ...store.tcf.filter(x => x.date).map(x => localDay(x.date))]);
   let streak = 0;
-  for (let t = Date.now(); streak < 3650; t -= DAY) {
-    const k = localDay(t);
-    if (store.days[k]) streak++; else if (k !== today()) break;
-  }
+  for (let i = 0; i < 3650; i++) if (practised.has(localDay(dayStart(-i)))) streak++; else if (i) break;
   const kinds = d.kinds || {}, n = k => kinds[k]?.n || 0, r = k => kinds[k]?.right || 0;
   const answered = store.tcf.filter(x => x.date && localDay(x.date) === today());
   const wrote = answered.filter(x => window.TCF.tasks[x.task]?.mode === "write").length, spoke = answered.length - wrote;
@@ -1032,7 +1034,6 @@ function startComp(kind, extra) {
   $("#compNumbers").hidden = $("#compTask3").hidden = !listening; $("#b2Toggle").checked = !!store.settings.b2;
   showView("comp"); renderPool();
   $("#compToday").classList.toggle("primary", !extra); $("#compExtra").classList.toggle("primary", !!extra);
-  history.replaceState(null, "", "#tcfhub"); // a reload goes back to the menu
   runSession($("#compArea"), ids.map(itemFromId).filter(Boolean), { mode: name + (extra ? " (extra)" : ""), again: extra ? "Another extra round" : "Repeat today's set", onDone: () => startComp(kind, extra) });
 }
 function openSkill(skill) {
@@ -1062,6 +1063,7 @@ function renderTcfPool() {
   $("#tcfPool").textContent = left ? `${left} of ${qs.length} prompts still new.` : `You've completed all ${qs.length} prompts!`;
 }
 function clearSpeak() {
+  speakTurn++;
   if (speakRec) { speakRec.abort(); speakRec = null; }
   $("#speakArea").innerHTML = ""; $("#pronArea").innerHTML = ""; $$("#speakSets .chip").forEach(c => c.classList.remove("on"));
 }
@@ -1098,6 +1100,7 @@ function renderTcf(task, q, all) {
   const mic = h("button", { class: "mic", onclick: toggleMic }, "🎙 Speak");
   function toggleMic() {
     if (tcfRec) { tcfRec.stop(); tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; return; }
+    speakTurn++; if (speakRec) speakRec.stop(); // one microphone at a time
     const session = tcfRec = recognise({
       onInterim: t => interim.textContent = t,
       onFinal: alts => { ta.value = (ta.value ? ta.value.trimEnd() + " " : "") + alts[0]; interim.textContent = ""; ta.dispatchEvent(new Event("input")); },
@@ -1210,10 +1213,12 @@ function speakCustom(text) {
   const sentences = text.split(/(?<=[.!?])\s+|\n+/).map(s => s.replace(/^•\s*/, "").trim()).filter(s => s.length > 3);
   renderSpeak({ custom: true, name: "Model answer", tip: "One sentence at a time.", items: sentences.map(fr => ({ fr, en: "" })) }, 0);
 }
+let speakTurn = 0; // goes up when she leaves or moves on, so a microphone still opening is dropped
 let speakRec = null, mediaRec = null, myAudioUrl = null;
 // phones give the microphone to one thing at a time: recording her voice as well would leave speech recognition with nothing
 const ON_PHONE = matchMedia("(pointer: coarse)").matches;
 function renderSpeak(set, i) {
+  speakTurn++;
   if (speakRec) { speakRec.abort(); speakRec = null; }
   const area = $(set.custom ? "#speakArea" : "#pronArea"); area.innerHTML = ""; // custom = a model answer from a TCF task
   const it = set.items[i]; if (!it) return;
@@ -1233,15 +1238,19 @@ function renderSpeak(set, i) {
   ex.append(score, heard);
   async function start() {
     if (speakRec) { speakRec.stop(); return; }
-    stopSpeech();
+    stopSpeech(); if (tcfRec) tcfRec.stop(); // one microphone at a time
+    const turn = ++speakTurn; rec.disabled = true; mediaRec = null; // no second click while the microphone opens
     // record her own voice too (MediaRecorder: free, stays on this computer)
-    if (!ON_PHONE) try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const chunks = []; mediaRec = new MediaRecorder(stream);
+    let stream = null;
+    if (!ON_PHONE) try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { }
+    rec.disabled = false;
+    if (turn !== speakTurn) { stream?.getTracks().forEach(t => t.stop()); return; }
+    if (stream) try {
+      const chunks = []; mediaRec = new MediaRecorder(stream); const recorder = mediaRec;
       mediaRec.ondataavailable = e => chunks.push(e.data);
-      mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (myAudioUrl) URL.revokeObjectURL(myAudioUrl); myAudioUrl = URL.createObjectURL(new Blob(chunks, { type: mediaRec.mimeType })); playMine.disabled = false; };
+      mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (myAudioUrl) URL.revokeObjectURL(myAudioUrl); myAudioUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType })); playMine.disabled = false; };
       mediaRec.start();
-    } catch { mediaRec = null; }
+    } catch { mediaRec = null; stream.getTracks().forEach(t => t.stop()); }
     const parts = [], mine = mediaRec; // parts: what was heard, one entry (with alternatives) per phrase
     const said = () => parts.map(p => p[0]).join(" ");
     const session = recognise({
@@ -1513,6 +1522,6 @@ function init() {
   $("#envNote").textContent = notes.join(" ");
   setupConj(); setupFill(); setupScope(); setupTcf(); drawGuides();
   updateBadge(); renderHome();
-  const v = location.hash.slice(1); if (v && $("#view-" + v)) showView(v);
+  const v = menuFor(location.hash.slice(1)); if (v && $("#view-" + v)) showView(v);
 }
 init();

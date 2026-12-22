@@ -23,7 +23,7 @@ const NUMBER_KINDS = {
   look: { name: "Look-alikes", hint: "Type the number, e.g. 72.", make: () => pick(pick(LOOKALIKE)), say: numFr, show: spaced, ok: (s, v) => justDigits(s) === String(v) },
   price: { name: "Prices", hint: "Type the price, e.g. 12,50.", make: () => rint(2, 299) * 100 + pick([0, 25, 50, 75, 95, 99, rint(10, 98)]),
     say: v => `${numFr(Math.floor(v / 100))} dollars${v % 100 ? " " + numFr(v % 100) : ""}`, show: v => `${Math.floor(v / 100)}${v % 100 ? "," + String(v % 100).padStart(2, "0") : ""} $`,
-    ok: (s, v) => { const m = s.trim().match(/^\$?\s*(\d+)(?:\s*[.,$\s]\s*(\d{2}))?\s*\$?$/); return !!m && +m[1] * 100 + +(m[2] || 0) === v; } },
+    ok: (s, v) => { const m = s.trim().match(/^\$?\s*(\d+)(?:\s*[.,$\s]\s*(\d{1,2}))?\s*\$?$/); return !!m && +m[1] * 100 + +(m[2] || "").padEnd(2, "0") === v; } },
   year: { name: "Years", hint: "Type the year, e.g. 1987.", make: () => rint(1900, 2030), say: numFr, show: String, ok: (s, v) => justDigits(s) === String(v) },
   time: { name: "Times", hint: "Type the 24-hour time, e.g. 14:20.", make: () => rint(6, 23) * 100 + rint(0, 11) * 5,
     say: v => { const hr = Math.floor(v / 100); return `${hr === 21 ? "vingt et une" : numFr(hr)} heures${v % 100 ? " " + numFr(v % 100) : ""}`; },
