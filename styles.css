@@ -120,7 +120,7 @@ kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 4
 
 /* pixel theme: the backgrounds are drawn by tools/build_scenes.py (and build_bg.py for the classroom); index.html picks one, phones get the tall version */
 html { --wide: url("assets/room.png?v=1"); --tall: url("assets/room-tall.png?v=1"); }
-html[data-bg=rooftops] { --wide: url("assets/rooftops.png?v=1"); --tall: url("assets/rooftops-tall.png?v=1"); }
+html[data-bg=rooftops] { --wide: url("assets/rooftops.png?v=2"); --tall: url("assets/rooftops-tall.png?v=2"); }
 html[data-bg=classroom] { --wide: url("assets/classroom.svg?v=4"); --tall: url("assets/classroom-tall.png?v=1"); }
 html[data-bg=lake] { --wide: url("assets/lake.png?v=1"); --tall: url("assets/lake-tall.png?v=1"); }
 body { min-height: 100vh; }
