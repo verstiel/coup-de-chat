@@ -229,7 +229,7 @@ function renderReview() {
   }
 }
 
-// ---------------------------------------------------------------- "my ticked topics only"
+// ---------------------------------------------------------------- "only what I've studied"
 const TENSE_TOPIC = { passe_compose: "Le Passé Composé", imperfect: "L'Imparfait", pluperfect: "Le Plus-Que-Parfait", future: "Le Futur Simple", conditional: "Le Conditionnel Présent", subjunctive: "Le Subjonctif Présent" };
 // lesson -> the topic that unlocks it when practice is limited to chosen topics (window.TICKED; not used here)
 const LESSON_TOPIC = {
@@ -256,22 +256,34 @@ const LESSON_TOPIC = {
   "dont, auquel, duquel…": ["Relative Pronoun: auquel", "Relative Pronoun: duquel"], "si + présent → futur": "Le Futur Simple",
   "si + imparfait → conditionnel": ["L'Imparfait", "Le Conditionnel Présent"], "Subjonctif or indicatif?": "L'Indicatif vs Le Subjonctif"
 };
-const ticked = t => (window.TICKED || []).includes(t);
+const STUDIED = new Set([...(window.TICKED || []), ...(window.STUDIED || [])]); // done [x]
+const studied = t => STUDIED.has(t);
 const scoped = () => !!store.settings.tickedOnly;
-const tenseOk = t => !scoped() || t === "present" || ticked(TENSE_TOPIC[t]);
-// until Le Présent Simple is ticked, only être, avoir and aller
-const verbOk = inf => !scoped() || ticked("Le Présent Simple") || ["être", "avoir", "aller"].includes(inf);
-const fillOk = d => !scoped() || (d.lesson ? [LESSON_TOPIC[d.lesson]].flat().every(ticked) : tenseOk(d.tense) && verbOk(d.verb));
+const tenseOk = t => !scoped() || t === "present" || studied(TENSE_TOPIC[t]);
+// until Le Présent Simple is studied, only être, avoir and aller
+const verbOk = inf => !scoped() || studied("Le Présent Simple") || ["être", "avoir", "aller"].includes(inf);
+const fillOk = d => !scoped() || (d.lesson ? [LESSON_TOPIC[d.lesson]].flat().every(studied) : tenseOk(d.tense) && verbOk(d.verb));
 function conjTenses() {
   const sel = store.settings.conjTenses || ["passe_compose", "imperfect"];
-  const ok = sel.filter(tenseOk);
-  return ok.length || !scoped() ? ok : Object.keys(TENSES).filter(tenseOk);
+  return sel.filter(tenseOk);
+}
+// grey out what the switch leaves out; her own choice stays in the settings and comes back when the switch is off
+function lockChips() {
+  const lock = (box, key, all, ok) => {
+    const chosen = store.settings[key] || all;
+    $$("label.chip", $(box)).forEach(c => {
+      const i = $("input", c), off = !ok(i.value), on = !off && chosen.includes(i.value);
+      i.disabled = off; i.checked = on; c.classList.toggle("on", on); c.classList.toggle("locked", off); c.title = off ? "Not studied yet" : "";
+    });
+  };
+  lock("#conjTenses", "conjTenses", ["passe_compose", "imperfect"], tenseOk); lock("#fillTenses", "fillTenses", Object.keys(TENSES), tenseOk);
+  lock("#fillLessons", "fillLessons", window.LESSONS.map(x => x.lesson), lesson => fillOk({ lesson }));
 }
 function setupScope() {
   const upd = () => {
     $$(".scopeToggle").forEach(c => c.checked = scoped());
-    const allowed = Object.keys(TENSES).filter(tenseOk).map(t => TENSES[t]).join(", ");
-    $$(".scopeNote").forEach(n => n.textContent = scoped() ? `${(window.TICKED || []).length} topics chosen. Tenses allowed: ${allowed}.` : "");
+    lockChips(); const allowed = Object.keys(TENSES).filter(tenseOk).map(t => TENSES[t]).join(", ");
+    $$(".scopeNote").forEach(n => n.textContent = scoped() ? `Tenses so far: ${allowed}.` : "");
     $("#conjGroups").dispatchEvent(new Event("chipchange")); $("#fillSources").dispatchEvent(new Event("chipchange"));
   };
   $$(".scopeToggle").forEach(c => c.onchange = () => { store.settings.tickedOnly = c.checked; save(); upd(); });
@@ -935,7 +947,7 @@ function chipSet(container, options, selected, key) {
   for (const [val, label] of options) {
     const on = selected.includes(val);
     const c = h("label", { class: "chip" + (on ? " on" : "") }, h("input", { type: "checkbox", value: val, checked: on }), label);
-    c.querySelector("input").addEventListener("change", e => { c.classList.toggle("on", e.target.checked); store.settings[key] = $$("input:checked", container).map(i => i.value); save(); container.dispatchEvent(new Event("chipchange")); });
+    c.querySelector("input").addEventListener("change", e => { c.classList.toggle("on", e.target.checked); const was = store.settings[key] || selected; store.settings[key] = $$("input", container).filter(i => i.disabled ? was.includes(i.value) : i.checked).map(i => i.value); save(); container.dispatchEvent(new Event("chipchange")); });
     container.append(c);
   }
 }
@@ -982,7 +994,7 @@ function setupFill() {
     $("#fillCount").textContent = `${fillPool().length} questions match`;
   };
   ["#fillSources", "#fillLessons", "#fillTenses"].forEach(s => $(s).addEventListener("chipchange", upd)); upd();
-  $("#fillStart").onclick = startFill;
+  $("#fillStart").onclick = startFill; lockChips();
 }
 function fillPool() {
   const src = store.settings.fillSources || ["tcf", "lessons"];

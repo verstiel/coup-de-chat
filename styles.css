@@ -45,6 +45,7 @@ select { background: var(--panel2); color: var(--text); border: 1px solid var(--
 .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; font-size: 14px; cursor: pointer; user-select: none; }
 .chip input { margin-right: 6px; }
 .chip.on { border-color: var(--accent); }
+.chip.locked { opacity: .4; cursor: not-allowed; }
 button.chip.on { background: var(--accent); color: #3a2130; }
 
 /* exercise */
@@ -385,6 +386,9 @@ body:has(.view.active > :is(.hub, .welcome)) main { flex: 1; display: grid; plac
 @media (max-width: 760px) { #todayStats .stats:first-child { grid-template-columns: 1fr 1fr; } }
 /* long question titles in the picker must not push the page wider than a phone */
 .exhead { gap: 10px; } .exhead select { min-width: 0; }
+
+/* a hidden element stays hidden, whatever its class says (the PAUSED tag) */
+[hidden] { display: none !important; }
 
 /* phones */
 @media (max-width: 480px) { .skills:not(.two) { grid-template-columns: 1fr; } }
