@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Coup de chat</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/icon.png" alt="" width="24" height="24"> <b>Coup de chat</b> <span id="testTag" class="tensetag" hidden>TEST</span></div>
+  <nav id="nav">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="tcfhub">TCF Exercises</button>
+    <button data-view="genhub">General Exercises</button>
+    <button data-view="weak">Weak Spots <span id="weakBadge" class="badge"></span></button>
+    <button data-view="progress">Progress</button>
+    <button data-view="guides">Guides</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="card welcome">
+      <h1>Bonjour !</h1>
+      <p class="tagline"><i>Un petit coup de main en français</i></p>
+      <p class="muted" id="streakLine"></p>
+      <hr>
+      <p><i>What should we do today?</i></p>
+      <h2 class="paw">TCF exercises</h2>
+        <div class="skills two">
+          <button data-skill="co">Compréhension orale</button>
+          <button data-skill="ce">Compréhension écrite</button>
+          <button data-skill="write">Expression écrite</button>
+          <button data-skill="speak">Expression orale</button>
+        </div>
+      <h2 class="paw">General exercises</h2>
+        <div class="skills three">
+          <button data-goto="fill">Fill in the blanks</button>
+          <button data-goto="conj">Conjugations</button>
+          <button data-goto="pron">Pronunciation</button>
+        </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE MENUS -->
+  <section id="view-tcfhub" class="view">
+    <div class="card">
+      <h2 class="paw">TCF Exercises</h2>
+      <p class="muted small">The four parts of the TCF Canada. The comprehension parts have a set for each day.</p>
+        <div class="skills two">
+          <button data-skill="co">Compréhension orale</button>
+          <button data-skill="ce">Compréhension écrite</button>
+          <button data-skill="write">Expression écrite</button>
+          <button data-skill="speak">Expression orale</button>
+        </div>
+    </div>
+  </section>
+  <section id="view-genhub" class="view">
+    <div class="card">
+      <h2 class="paw">General Exercises</h2>
+      <p class="muted small">Drill grammar, verbs and pronunciation.</p>
+        <div class="skills three">
+          <button data-goto="fill">Fill in the blanks</button>
+          <button data-goto="conj">Conjugations</button>
+          <button data-goto="pron">Pronunciation</button>
+        </div>
+    </div>
+  </section>
+
+  <!-- COMPREHENSION (opened from Home) -->
+  <section id="view-comp" class="view">
+    <div class="card setup">
+      <h2 id="compTitle"></h2>
+      <p class="muted small" id="compNote"></p>
+      <p class="small" id="compPool"></p>
+      <div class="row gap"><button class="primary" id="compToday">Today's set</button><button id="compExtra">Extra round</button><button id="compExam">⏱ Timed exam</button><button id="compNumbers">🔢 Numbers drill</button><button id="compTask3">🎧 Task 3 opinions</button></div>
+      <label class="scopeline small" style="margin:12px 0 0"><input type="checkbox" id="b2Toggle"> Add B2 questions to my daily sets</label>
+    </div>
+    <div id="compArea"></div>
+  </section>
+
+  <!-- CONJUGATE -->
+  <section id="view-conj" class="view">
+    <div class="card setup" id="conjSetup">
+      <h2>Conjugations</h2>
+      <div class="optgroup"><span class="optlabel">Verb groups</span><div id="conjGroups" class="chips"></div></div>
+      <div class="optgroup"><span class="optlabel">Tenses</span><div id="conjTenses" class="chips"></div></div>
+      <div class="optgroup"><span class="optlabel">Format</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="conjFormat" value="table" checked> Full table (6 forms)</label>
+          <label class="chip"><input type="radio" name="conjFormat" value="one"> One form at a time</label>
+        </div>
+      </div>
+      <div class="optgroup"><span class="optlabel">Round</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="conjLen" value="5"> 5</label>
+          <label class="chip"><input type="radio" name="conjLen" value="10" checked> 10</label>
+          <label class="chip"><input type="radio" name="conjLen" value="20"> 20</label>
+        </div>
+      </div>
+      <button class="primary" id="conjStart">Start</button>
+      <span class="muted small" id="conjCount"></span>
+    </div>
+    <div id="conjArea"></div>
+  </section>
+
+  <!-- FILL -->
+  <section id="view-fill" class="view">
+    <div class="card setup" id="fillSetup">
+      <h2>Fill in the blanks</h2>
+      <div class="optgroup"><span class="optlabel">Source</span><div id="fillSources" class="chips"></div></div>
+      <div class="optgroup" id="lessonGroup"><span class="optlabel">Grammar lessons</span>
+        <div class="row gap small"><button class="link" id="lessonAll">all</button><button class="link" id="lessonNone">none</button></div>
+        <div id="fillLessons" class="chips"></div></div>
+      <div class="optgroup"><span class="optlabel">Tenses (for the TCF-style sentences)</span><div id="fillTenses" class="chips"></div></div>
+      <div class="optgroup"><span class="optlabel">Round</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="fillLen" value="10" checked> 10</label>
+          <label class="chip"><input type="radio" name="fillLen" value="20"> 20</label>
+          <label class="chip"><input type="radio" name="fillLen" value="30"> 30</label>
+        </div>
+      </div>
+      <button class="primary" id="fillStart">Start</button>
+      <span class="muted small" id="fillCount"></span>
+    </div>
+    <div id="fillArea"></div>
+  </section>
+
+  <!-- TCF -->
+  <section id="view-tcf" class="view">
+    <div class="card setup">
+      <h2 id="tcfTitle"></h2>
+      <p class="muted small"><span id="tcfHow"></span> Then compare with the model answer and tick the checklist. You can save your response at any point after that. For a full correction, use <b>Copy for Claude</b> and paste it into a Claude chat.</p>
+      <div class="optgroup"><span class="optlabel">Exam tasks</span><div class="chips" id="tcfTasks"></div></div>
+      <p class="small" id="tcfPool"></p>
+      <div class="optgroup" id="warmGroup"><span class="optlabel">Task 2 warm-up</span><button id="warmupBtn">Keywords in 2 minutes</button></div>
+    </div>
+    <div id="tcfArea"></div>
+    <div id="speakArea"></div>
+    <div class="card" id="tcfHistoryCard">
+      <h2>Your Answers</h2>
+      <div id="tcfHistory"></div>
+    </div>
+  </section>
+
+  <!-- PRONUNCIATION -->
+  <section id="view-pron" class="view">
+    <div class="card setup">
+      <h2>Pronunciation</h2>
+      <p class="muted small">Pick a set, listen, then say the sentence. Green words were understood; red words were missed or heard as something else. This checks whether you're understood, not each sound.</p>
+      <div id="speakSets" class="chips"></div>
+    </div>
+    <div id="pronArea"></div>
+  </section>
+
+  <!-- WEAK -->
+  <section id="view-weak" class="view">
+    <div class="card">
+      <h2 class="paw">Weak Spots</h2>
+      <p class="muted small">Every question you miss, in any exercise, comes back here until you've got it right five times, with longer and longer waits.</p>
+      <div class="ladder"><span>Missed<b>due now</b></span><span>Right 1×<b>wait 1 day</b></span><span>Right 2×<b>wait 3 days</b></span><span>Right 3×<b>wait 7 days</b></span><span>Right 4×<b>wait 21 days</b></span><span>Right 5×<b>learned</b></span></div>
+      <details class="how"><summary>How it works</summary><ul class="small">
+        <li><b>Review what's due</b> gives you up to 20 items whose wait is over. This is the one to do daily.</li>
+        <li><b>Review all weak spots</b> also includes the ones still waiting. Extra practice counts as a drill, but it only moves an item up if it was due. Waiting is what tests your memory.</li>
+        <li><b>A miss at any point</b> sends the item back to the start.</li>
+        <li><b>Category</b> is the kind of mistake you made last time, with the same names as the topics to review.</li>
+        <li><b>Drilled</b> is how many times you've answered the item since you first missed it.</li>
+        <li><b>Drill</b> next to a topic practises your recent misses on that topic together. <b>Drill</b> in the table practises that one item.</li>
+        <li><b>Filters</b> under the column names narrow the table. They don't change what the review buttons give you.</li>
+        <li><b>Suspend</b> takes an item out of reviews, the count and the topic list. Its history is kept, and <b>Resume</b> brings it back at the same step. It can still turn up in normal exercises.</li>
+      </ul></details>
+      <div class="row gap"><button class="primary" id="weakStart">Review what's due</button><button id="weakAll">Review all weak spots</button></div>
+      <div id="review"></div>
+      <div id="weakList"></div>
+    </div>
+    <div id="weakArea"></div>
+    <div class="card">
+      <h2>Your error families</h2>
+      <p class="muted small">From your practice sessions. The tips in the drills target these.</p>
+      <ul class="slips">
+        <li><b>être vs avoir</b> in the passé composé: <i>arriver, partir, venir, aller</i> take <b>être</b>; <i>prendre, finir</i> take <b>avoir</b>.</li>
+        <li><b>Participles</b>: <i>pris</i> (not <i>prendu</i>), <i>fait</i> (not <i>fais</i>), <i>vendu</i> (not <i>vendré</i>).</li>
+        <li><b>Imparfait endings</b>: je/tu <b>-ais</b>, il/elle <b>-ait</b>, ils/elles <b>-aient</b>.</li>
+        <li><b>Agreement with être</b>: <i>elle est allée</i>, <i>ils sont venus</i>.</li>
+        <li><b>Accents</b>: é, è, à, ç change meaning, so they count.</li>
+      </ul>
+    </div>
+    <div class="card" id="recentCard">
+      <h2>Recent sessions</h2>
+      <div id="recentLog"></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="view-progress" class="view">
+    <div class="card">
+      <h2 class="paw">Progress</h2>
+      <h3>Today</h3>
+      <div id="todayStats"></div>
+    </div>
+    <div class="card">
+      <h2>Last 7 days</h2>
+      <div id="weekStats"></div>
+    </div>
+  </section>
+
+  <section id="view-guides" class="view">
+    <button id="guideBack" class="primary" hidden>← Back to my results</button>
+    <div class="card">
+      <h2 class="paw">Guides</h2>
+      <p class="muted small" style="margin-bottom:4px">TCF</p>
+      <div class="chips"><button class="chip" data-jump="g-writing">Writing structure</button><button class="chip" data-jump="g-speaking">Speaking plan</button></div>
+      <p class="muted small" style="margin-bottom:4px">Verbs</p>
+      <div class="chips"><button class="chip" data-jump="g-tenses">Which tense?</button><button class="chip" data-jump="g-endings">Verb endings</button><button class="chip" data-jump="g-irreg">Irregular present</button><button class="chip" data-jump="g-spelling">Spelling-change verbs</button><button class="chip" data-jump="g-house">The être house</button><button class="chip" data-jump="g-would">Would, could, should, if</button><button class="chip" data-jump="g-subj">Subjunctive</button><button class="chip" data-jump="g-forms">Other verb forms</button></div>
+      <p class="muted small" style="margin-bottom:4px">Words and sentences</p>
+      <div class="chips"><button class="chip" data-jump="g-articles">Articles</button><button class="chip" data-jump="g-adj">Adjectives and possessives</button><button class="chip" data-jump="g-compare">Adverbs and comparing</button><button class="chip" data-jump="g-pron">Pronouns</button><button class="chip" data-jump="g-prep">Verb + preposition</button><button class="chip" data-jump="g-place">Prepositions: place and time</button><button class="chip" data-jump="g-links">Connectors</button><button class="chip" data-jump="g-quest">Questions and negation</button><button class="chip" data-jump="g-num">Numbers, dates and time</button><button class="chip" data-jump="g-accents">Accents and colours</button></div>
+    </div>
+    <div class="card" id="g-writing" hidden>
+      <h2>TCF writing: what goes where</h2>
+      <p class="muted small">60 minutes for the three tasks. The times below are the ones the app's timer uses.</p>
+      <h3>Task 1 · a message · 60–120 words · 10 min</h3>
+      <div class="blocks">
+        <div class="b1"><b>Greeting</b>Salut Marc, / Bonjour Madame,</div>
+        <div class="b2"><b>Answer everything asked</b>One or two sentences for each point in the prompt. Merci pour ton message ! D'abord… Ensuite… Par contre…</div>
+        <div class="b3"><b>Invite a reply</b>Est-ce que tu veux venir samedi ? Dis-moi si ça te va.</div>
+        <div class="b1"><b>Closing</b>À bientôt, / Cordialement, + your name</div>
+      </div>
+      <h3>Task 2 · an experience · 120–150 words · 20 min</h3>
+      <div class="blocks">
+        <div class="b1"><b>Title</b>Short and clear: Mon premier hiver à Calgary</div>
+        <div class="b2"><b>Opening</b>What happened, when, and why it mattered. L'année dernière, j'ai décidé de…</div>
+        <div class="b4"><b>The experience</b>Events in order (passé composé), scene and feelings (imparfait). Au début… Puis… Grâce à…</div>
+        <div class="b3"><b>Opinion or advice</b>Je vous recommande de… Cette expérience m'a appris que…</div>
+      </div>
+      <h3>Task 3 · two documents · 120–180 words · 30 min</h3>
+      <div class="blocks">
+        <div class="b1"><b>Title</b>The topic, or your position in a few words</div>
+        <div class="b2"><b>Part 1: summary, 40–60 words</b>Both views in your own words, no opinion yet. Certains pensent que… D'autres, au contraire, affirment que…</div>
+        <div class="b4"><b>Part 2: your view, 80–120 words</b>À mon avis… D'abord… De plus… Par exemple…</div>
+        <div class="b3"><b>Nuance and finish</b>Cependant… C'est une bonne idée, à condition que… (+ subjonctif)</div>
+      </div>
+    </div>
+    <div class="card" id="g-speaking" hidden>
+      <h2>TCF speaking plan</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Task</th><th>Time</th><th>How to do it</th><th>Useful phrases</th></tr>
+        <tr><td><b>1. Interview</b></td><td>2 min, no preparation</td><td>Prepare the content: who you are, where you live, work or studies, free time, plans. Then list the follow-up questions each part invites. <b>Don't recite:</b> the official manual says a memorised text can be marked « A1 non atteint ».</td><td>Je m'appelle… · Je viens de… · Je travaille comme… · Ce que j'aime, c'est… · Plus tard, je voudrais…</td></tr>
+        <tr><td><b>2. Role-play</b></td><td>2 min to prepare, then 3½ min</td><td>You ask the questions. In the preparation, write <b>keywords, not sentences</b>: prix, horaires, durée, lieu… Aim for 8. React to each answer before the next question.</td><td>Je vous appelle au sujet de… · Pourriez-vous me dire… ? · D'accord, et… ? · Et si… ? · Merci pour votre aide.</td></tr>
+        <tr><td><b>3. Opinion</b></td><td>4½ min, no preparation</td><td>Use the same outline every time: restate the question → your position → argument 1 + example → argument 2 + example → a nuance → conclusion.</td><td>La question est de savoir si… · À mon avis… · Par exemple… · Il est vrai que…, mais… · En conclusion…</td></tr>
+      </table></div>
+      <p class="muted small">Practise task 2 with Expression orale → Keywords in 2 minutes.</p>
+    </div>
+    <div class="card" id="g-tenses" hidden>
+      <h2>Which tense is which?</h2>
+      <div id="timeline"></div>
+    </div>
+    <div class="card" id="g-endings" hidden>
+      <h2>Verb endings on one page</h2>
+      <p class="muted small">For regular verbs. Green is the part you add.</p>
+      <div class="scrollx"><table class="gtable">
+        <tr><th></th><th>Présent<br><i>parler</i></th><th>Présent<br><i>finir</i></th><th>Présent<br><i>vendre</i></th><th>Imparfait</th><th>Futur simple</th><th>Conditionnel</th></tr>
+        <tr><th>je</th><td>parl<b class="c-end">e</b></td><td>fin<b class="c-end">is</b></td><td>vend<b class="c-end">s</b></td><td>parl<b class="c-end">ais</b></td><td>parler<b class="c-end">ai</b></td><td>parler<b class="c-end">ais</b></td></tr>
+        <tr><th>tu</th><td>parl<b class="c-end">es</b></td><td>fin<b class="c-end">is</b></td><td>vend<b class="c-end">s</b></td><td>parl<b class="c-end">ais</b></td><td>parler<b class="c-end">as</b></td><td>parler<b class="c-end">ais</b></td></tr>
+        <tr><th>il/elle/on</th><td>parl<b class="c-end">e</b></td><td>fin<b class="c-end">it</b></td><td>vend <span class="muted">(nothing)</span></td><td>parl<b class="c-end">ait</b></td><td>parler<b class="c-end">a</b></td><td>parler<b class="c-end">ait</b></td></tr>
+        <tr><th>nous</th><td>parl<b class="c-end">ons</b></td><td>fin<b class="c-end">issons</b></td><td>vend<b class="c-end">ons</b></td><td>parl<b class="c-end">ions</b></td><td>parler<b class="c-end">ons</b></td><td>parler<b class="c-end">ions</b></td></tr>
+        <tr><th>vous</th><td>parl<b class="c-end">ez</b></td><td>fin<b class="c-end">issez</b></td><td>vend<b class="c-end">ez</b></td><td>parl<b class="c-end">iez</b></td><td>parler<b class="c-end">ez</b></td><td>parler<b class="c-end">iez</b></td></tr>
+        <tr><th>ils/elles</th><td>parl<b class="c-end">ent</b></td><td>fin<b class="c-end">issent</b></td><td>vend<b class="c-end">ent</b></td><td>parl<b class="c-end">aient</b></td><td>parler<b class="c-end">ont</b></td><td>parler<b class="c-end">aient</b></td></tr>
+      </table></div>
+      <h3>How one tense builds the next</h3>
+      <ul>
+        <li><b>Imparfait</b> = the <i>nous</i> form without -ons: nous finissons → finiss- → je finiss<b class="c-end">ais</b>. Only <i>être</i> is different: j'étais.</li>
+        <li><b>Futur simple</b> = the infinitive (drop the last -e of -re verbs): vendre → je vendr<b class="c-end">ai</b>.</li>
+        <li><b>Conditionnel</b> = the futur stem + the imparfait endings: je vendr<b class="c-end">ais</b>.</li>
+        <li><b>Subjonctif</b> = the <i>ils</i> form without -ent: ils prennent → que je prenn<b class="c-end">e</b>. <i>nous</i> and <i>vous</i> look like the imparfait.</li>
+        <li><b>Passé composé</b> = <span class="c-aux">avoir or être</span> in the présent + participle: -er → é, -ir → i, -re → u.</li>
+      </ul>
+      <p>Irregular futur stems, also used for the conditionnel: <span class="c-irr">ser-</span> (être), <span class="c-irr">aur-</span> (avoir), <span class="c-irr">ir-</span> (aller), <span class="c-irr">fer-</span> (faire), <span class="c-irr">pourr-</span> (pouvoir), <span class="c-irr">voudr-</span> (vouloir), <span class="c-irr">devr-</span> (devoir), <span class="c-irr">saur-</span> (savoir), <span class="c-irr">viendr-</span> (venir), <span class="c-irr">verr-</span> (voir), <span class="c-irr">enverr-</span> (envoyer), <span class="c-irr">courr-</span> (courir), <span class="c-irr">faudr-</span> (falloir).</p>
+      <h3>Irregular participles</h3>
+      <ul>
+        <li><b>-u:</b> avoir → <b class="c-irr">eu</b>, voir → <b class="c-irr">vu</b>, lire → <b class="c-irr">lu</b>, boire → <b class="c-irr">bu</b>, croire → <b class="c-irr">cru</b>, pouvoir → <b class="c-irr">pu</b>, savoir → <b class="c-irr">su</b>, devoir → <b class="c-irr">dû</b>, vouloir → <b class="c-irr">voulu</b>, recevoir → <b class="c-irr">reçu</b>, connaître → <b class="c-irr">connu</b>, venir → <b class="c-irr">venu</b>, courir → <b class="c-irr">couru</b>, vivre → <b class="c-irr">vécu</b></li>
+        <li><b>-is:</b> prendre → <b class="c-irr">pris</b>, mettre → <b class="c-irr">mis</b></li>
+        <li><b>-it:</b> faire → <b class="c-irr">fait</b>, dire → <b class="c-irr">dit</b>, écrire → <b class="c-irr">écrit</b></li>
+        <li><b>Others:</b> être → <b class="c-irr">été</b>, naître → <b class="c-irr">né</b>, mourir → <b class="c-irr">mort</b>, ouvrir → <b class="c-irr">ouvert</b>, suivre → <b class="c-irr">suivi</b></li>
+      </ul>
+      <p><b>Plus-que-parfait</b> = the same participle, with the helper in the imparfait: j'<span class="c-aux">avais</span> mangé, j'<span class="c-aux">étais</span> venu(e).</p>
+    </div>
+    <div class="card" id="g-spelling" hidden>
+      <h2>Spelling-change verbs</h2>
+      <p class="muted small">The endings are regular. Only the stem changes, usually to keep the sound the same.</p>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Verbs like</th><th>What changes</th><th>je</th><th>nous</th><th>futur (je)</th></tr>
+        <tr><td>manger, voyager</td><td>keep the <b class="c-irr">e</b> before a and o</td><td>mange</td><td>mang<b class="c-irr">e</b>ons</td><td>mangerai</td></tr>
+        <tr><td>commencer, effacer</td><td>c → <b class="c-irr">ç</b> before a and o</td><td>commence</td><td>commen<b class="c-irr">ç</b>ons</td><td>commencerai</td></tr>
+        <tr><td>acheter, lever, amener</td><td>e → <b class="c-irr">è</b> before a silent ending</td><td>ach<b class="c-irr">è</b>te</td><td>achetons</td><td>ach<b class="c-irr">è</b>terai</td></tr>
+        <tr><td>préférer, répéter</td><td>é → <b class="c-irr">è</b> before a silent ending</td><td>préf<b class="c-irr">è</b>re</td><td>préférons</td><td>préférerai or préf<b class="c-irr">è</b>rerai</td></tr>
+        <tr><td>appeler, jeter</td><td>double the <b class="c-irr">l</b> or <b class="c-irr">t</b> before a silent ending</td><td>appe<b class="c-irr">ll</b>e</td><td>appelons</td><td>appe<b class="c-irr">ll</b>erai</td></tr>
+        <tr><td>payer, essayer</td><td>y → <b class="c-irr">i</b> before a silent ending (paye is also correct)</td><td>pa<b class="c-irr">i</b>e</td><td>payons</td><td>pa<b class="c-irr">i</b>erai</td></tr>
+        <tr><td>envoyer</td><td>y → <b class="c-irr">i</b>, and an irregular futur</td><td>envo<b class="c-irr">i</b>e</td><td>envoyons</td><td>env<b class="c-irr">err</b>ai</td></tr>
+      </table></div>
+      <p><b>The boot:</b> for the last five rows, <i>je, tu, il/elle, ils/elles</i> change and <i>nous, vous</i> don't. The first two rows also change in the imparfait: je mang<b class="c-irr">e</b>ais, je commen<b class="c-irr">ç</b>ais, but nous mangions, nous commencions.</p>
+    </div>
+    <div class="card" id="g-house" hidden>
+      <h2>The <i>être</i> house: the 16 verbs that take <i>être</i></h2>
+      <p class="muted small">Five pairs of opposites, plus the related verbs. All reflexive verbs (se lever, se laver…) take <i>être</i> too. With <i>être</i>, the participle agrees with the subject.</p>
+      <div id="house"></div>
+    </div>
+    <div class="card" id="g-would" hidden>
+      <h2>Would, could, should, if</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>English</th><th>Now or later</th><th>In the past (it didn't happen)</th></tr>
+        <tr><td>I <b>would</b> eat</td><td>je mangerais</td><td>j'aurais mangé <span class="muted">(would have eaten)</span></td></tr>
+        <tr><td>I <b>could</b> eat</td><td>je pourrais manger</td><td>j'aurais pu manger <span class="muted">(could have eaten)</span></td></tr>
+        <tr><td>I <b>should</b> eat</td><td>je devrais manger</td><td>j'aurais dû manger <span class="muted">(should have eaten)</span></td></tr>
+        <tr><td>I <b>would like</b> to eat</td><td>je voudrais manger, j'aimerais manger</td><td>j'aurais voulu manger, j'aurais aimé manger</td></tr>
+      </table></div>
+      <p>After <i>pouvoir</i>, <i>devoir</i> and <i>vouloir</i>, the second verb stays in the infinitive.</p>
+      <h3>Si sentences</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Situation</th><th>After si</th><th>The other part</th><th>Example</th></tr>
+        <tr><td>Possible</td><td>présent</td><td>futur simple (or présent)</td><td>Si j'ai le temps, je <b>viendrai</b>.</td></tr>
+        <tr><td>Imagined, now or later</td><td>imparfait</td><td>conditionnel</td><td>Si j'avais le temps, je <b>viendrais</b>.</td></tr>
+        <tr><td>Too late, in the past</td><td>plus-que-parfait</td><td>conditionnel passé</td><td>Si j'avais eu le temps, je <b>serais venue</b>.</td></tr>
+      </table></div>
+      <p>Never put a futur or a conditionnel right after <i>si</i> in these sentences.</p>
+      <h3>When English tricks you</h3>
+      <ul>
+        <li><b>would = used to</b> → imparfait. <i>Every summer we would go to the lake</i> = Chaque été, nous <b>allions</b> au lac.</li>
+        <li><b>could = was able to</b> → pouvoir in the imparfait or passé composé. <i>I couldn't sleep</i> = Je ne <b>pouvais</b> pas dormir, or Je n'<b>ai</b> pas <b>pu</b> dormir.</li>
+        <li><b>if I could</b> → imparfait after <i>si</i>. Si je <b>pouvais</b>, je viendrais.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-prep" hidden>
+      <h2>Verb + preposition map</h2>
+      <p class="muted small">Learn each verb with its preposition. That one choice decides the pronoun, the linking word and the question.</p>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>The verb takes</th><th>Sentence</th><th>Pronoun</th><th>Linking word</th><th>Question</th></tr>
+        <tr><td><b class="c-hl">nothing</b><br><span class="muted">manger, écouter, attendre, chercher</span></td><td>Je mange une orange.</td><td>Je <b class="c-hl">la</b> mange.</td><td>l'orange <b class="c-hl">que</b> je mange</td><td>Qu'est-ce que tu manges ?</td></tr>
+        <tr><td><b class="c-irr">de</b><br><span class="muted">parler de, avoir besoin de, s'occuper de</span></td><td>J'ai besoin d'un stylo.</td><td>J'<b class="c-irr">en</b> ai besoin.</td><td>le stylo <b class="c-irr">dont</b> j'ai besoin</td><td>De quoi as-tu besoin ?</td></tr>
+        <tr><td><b class="c-end">à + a person</b><br><span class="muted">parler à, téléphoner à, répondre à</span></td><td>Je parle à ma sœur.</td><td>Je <b class="c-end">lui</b> parle. <span class="muted">(plural: leur)</span></td><td>la personne <b class="c-end">à qui</b> je parle</td><td>À qui parles-tu ?</td></tr>
+        <tr><td><b class="c-aux">à + a thing</b><br><span class="muted">répondre à, participer à, s'habituer à</span></td><td>Je réponds au message.</td><td>J'<b class="c-aux">y</b> réponds.</td><td>le message <b class="c-aux">auquel</b> je réponds</td><td>À quoi réponds-tu ?</td></tr>
+        <tr><td><b>sur, pour, avec…</b></td><td>Je suis assis sur la chaise.</td><td>Je suis assis <b>dessus</b>.</td><td>la chaise sur <b>laquelle</b> je suis assis</td><td>Sur quoi es-tu assis ?</td></tr>
+        <tr><td><b>à côté de, en face de…</b></td><td>J'habite à côté du parc.</td><td>J'habite <b>à côté</b>.</td><td>le parc à côté <b>duquel</b> j'habite</td><td>À côté de quoi habites-tu ?</td></tr>
+      </table></div>
+      <ul>
+        <li><b>auquel</b> and <b>duquel</b> follow the noun: auquel, à laquelle, auxquels, auxquelles · duquel, de laquelle, desquels, desquelles.</li>
+        <li><b>« What I… »</b>: ce que je mange · ce dont j'ai besoin · ce à quoi je réponds. Don't add <i>en</i> after <i>dont</i>: it already replaces the noun.</li>
+        <li><b>qui</b> is for the subject, the one doing the action: C'est Marie <b>qui</b> a mangé l'orange.</li>
+        <li><b>Orange has two genders.</b> The fruit is feminine: <b>une</b> orange. The colour is masculine: <b>un</b> orange vif (a bright orange).</li>
+      </ul>
+    </div>
+    <div class="card" id="g-irreg" hidden>
+      <h2>Irregular verbs in the present</h2>
+      <p class="muted small">Learn each verb as a set. Verbs in the same group follow the same pattern.</p>
+      <div class="scrollx" id="irregTable"></div>
+      <h3>Patterns that help</h3>
+      <ul>
+        <li><b>Most end in -s, -s, -t</b> in the singular: je <b class="c-hl">sais</b>, tu <b class="c-hl">sais</b>, il <b class="c-hl">sait</b>. <i>pouvoir</i> and <i>vouloir</i> take -x, -x, -t: je peu<b class="c-hl">x</b>, tu veu<b class="c-hl">x</b>, il peu<b class="c-hl">t</b>.</li>
+        <li><b>nous and vous often keep the stem of the infinitive:</b> <i>devoir</i> → nous <b>dev</b>ons but je dois. <i>boire</i> (nous buvons) and <i>prendre</i> (nous prenons) don't.</li>
+        <li><b>Only three verbs end in -tes with vous:</b> vous <b class="c-hl">êtes</b>, vous <b class="c-hl">faites</b>, vous <b class="c-hl">dites</b>.</li>
+        <li><b>Only four end in -ont with ils:</b> ils <b class="c-hl">sont</b>, ils <b class="c-hl">ont</b>, ils <b class="c-hl">vont</b>, ils <b class="c-hl">font</b>.</li>
+        <li><b>ouvrir</b> (also <i>offrir, découvrir</i>) takes the -er endings: j'ouvre, tu ouvres, il ouvre.</li>
+        <li><b>partir, sortir, dormir</b> drop the last consonant of the stem in the singular: je par<b class="c-hl">s</b>, je sor<b class="c-hl">s</b>, je dor<b class="c-hl">s</b>, but nous par<b class="c-hl">t</b>ons, nous dor<b class="c-hl">m</b>ons.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-subj" hidden>
+      <h2>Subjunctive or indicative?</h2>
+      <p>The subjunctive usually needs three things: an expression that asks for it, <i>que</i>, and <b>two different subjects</b>. With one subject, use the infinitive: <i>Je veux partir</i>, but <i>Je veux que <b class="c-hl">tu partes</b></i>.</p>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Meaning</th><th>Subjunctive after</th><th>Example</th></tr>
+        <tr><td>Need, order, wish</td><td>il faut que, vouloir que, demander que, il est important que</td><td>Il faut que tu <b>viennes</b>.</td></tr>
+        <tr><td>Feeling</td><td>être content que, avoir peur que, être triste que</td><td>Je suis contente que tu <b>sois</b> là.</td></tr>
+        <tr><td>Doubt</td><td>douter que, ne pas penser que, ne pas croire que</td><td>Je ne pense pas qu'il <b>ait</b> raison.</td></tr>
+        <tr><td>Linking words</td><td>bien que, pour que, avant que, jusqu'à ce que, à condition que, sans que</td><td>Je reste jusqu'à ce qu'il <b>revienne</b>.</td></tr>
+      </table></div>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Meaning</th><th>Indicative after</th><th>Example</th></tr>
+        <tr><td>Fact, certainty</td><td>savoir que, dire que, être sûr que, il est certain que</td><td>Je sais qu'il <b>est</b> là.</td></tr>
+        <tr><td>Opinion (affirmative)</td><td>penser que, croire que, trouver que</td><td>Je pense qu'il <b>vient</b>.</td></tr>
+        <tr><td>Hope</td><td>espérer que</td><td>J'espère qu'il <b>viendra</b>.</td></tr>
+        <tr><td>Linking words</td><td>parce que, pendant que, dès que, depuis que, après que</td><td>Dès qu'il <b>rentre</b>, on mange.</td></tr>
+      </table></div>
+      <h3>How to form it</h3>
+      <p>Take the <i>ils</i> form of the present, drop -ent, add <b>-e, -es, -e, -ions, -iez, -ent</b>: ils finissent → que je finiss<b class="c-hl">e</b>. If <i>nous</i> has a different stem in the present, <i>nous</i> and <i>vous</i> keep it: que je vienne, que nous <b class="c-hl">venions</b>.</p>
+      <p>These are irregular:</p>
+      <div class="scrollx" id="subjTable"></div>
+    </div>
+    <div class="card" id="g-forms" hidden>
+      <h2>Commands, futur proche, gérondif, infinitive, reflexives</h2>
+      <h3>Commands (impératif)</h3>
+      <ul>
+        <li>Use the present of <i>tu, nous, vous</i> without the pronoun: Finis ! Finissons ! Finissez !</li>
+        <li><b>-er verbs lose the -s with tu:</b> tu parles → <b class="c-hl">Parle</b> ! Also <i>aller</i> (Va !) and <i>ouvrir</i> (Ouvre !). The -s comes back before <i>y</i> and <i>en</i>: Va<b class="c-hl">s</b>-y ! Parle<b class="c-hl">s</b>-en !</li>
+        <li><b>Irregular:</b> être → sois, soyons, soyez · avoir → aie, ayons, ayez · savoir → sache, sachons, sachez · vouloir → veuillez (polite).</li>
+        <li><b>Negative:</b> ne + verb + pas: <b class="c-hl">Ne</b> parlez <b class="c-hl">pas</b> ! N'ayez pas peur !</li>
+        <li><b>Reflexive:</b> the pronoun goes after, with a hyphen, and <i>te</i> becomes <i>toi</i>: Lève-<b class="c-hl">toi</b> ! Reposons-<b class="c-hl">nous</b> ! In the negative it goes back in front: Ne <b class="c-hl">te</b> lève pas !</li>
+      </ul>
+      <h3>Futur proche and passé récent</h3>
+      <ul>
+        <li><b>Going to do</b> = <i>aller</i> in the present + infinitive: Je <b class="c-hl">vais manger</b>. Negative: Je ne vais pas manger.</li>
+        <li><b>Just did</b> = <i>venir de</i> in the present + infinitive: Je <b class="c-hl">viens de manger</b>.</li>
+      </ul>
+      <h3>Gérondif: while doing, by doing</h3>
+      <ul>
+        <li><b class="c-hl">en</b> + the <i>nous</i> form of the present without -ons + <b>-ant</b>: nous prenons → en pren<b class="c-hl">ant</b>.</li>
+        <li><b>Irregular:</b> être → en étant · avoir → en ayant · savoir → en sachant.</li>
+        <li>Both actions have the same subject: Elle chante en cuisinant.</li>
+      </ul>
+      <h3>Infinitive</h3>
+      <ul>
+        <li><b>After another conjugated verb:</b> Je veux <b class="c-hl">regarder</b> ce film. Ils peuvent <b class="c-hl">répondre</b>.</li>
+        <li><b>After a preposition:</b> pour <b class="c-hl">comprendre</b>, sans <b class="c-hl">dire</b> un mot, avant de <b class="c-hl">partir</b>. <i>en</i> is different: it takes -ant.</li>
+        <li><b>After après, use avoir or être + participle:</b> après <b class="c-hl">avoir mangé</b>, après <b class="c-hl">être parti</b>.</li>
+        <li><b>Negative infinitive:</b> both words go in front: <b class="c-hl">ne pas</b> fumer.</li>
+      </ul>
+      <h3>Reflexive verbs</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>je</th><th>tu</th><th>il/elle/on</th><th>nous</th><th>vous</th><th>ils/elles</th></tr>
+        <tr><td>je <b class="c-hl">me</b> lave</td><td>tu <b class="c-hl">te</b> laves</td><td>il <b class="c-hl">se</b> lave</td><td>nous <b class="c-hl">nous</b> lavons</td><td>vous <b class="c-hl">vous</b> lavez</td><td>ils <b class="c-hl">se</b> lavent</td></tr>
+      </table></div>
+      <ul>
+        <li><i>me, te, se</i> become <b>m', t', s'</b> before a vowel: je m'habille.</li>
+        <li><b>In the past they take être:</b> je me <b class="c-hl">suis</b> levé(e). Negative: je ne me suis pas levé(e).</li>
+        <li><b>After another verb,</b> the pronoun still matches the subject: Je vais <b class="c-hl">me</b> reposer.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-articles" hidden>
+      <h2>Articles: le, un or du?</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Type</th><th>Masculine</th><th>Feminine</th><th>Before a vowel or silent h</th><th>Plural</th><th>Meaning</th></tr>
+        <tr><td><b>Definite</b></td><td>le</td><td>la</td><td>l'</td><td>les</td><td>the one we both know, or things in general</td></tr>
+        <tr><td><b>Indefinite</b></td><td>un</td><td>une</td><td>un / une</td><td>des</td><td>a, one, some: not a particular one</td></tr>
+        <tr><td><b>Partitive</b></td><td>du</td><td>de la</td><td>de l'</td><td>(des)</td><td>some of something you don't count</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Tastes take le, la, les:</b> J'aime <b class="c-hl">le</b> café. <b>Eating and drinking take du, de la:</b> Je bois <b class="c-hl">du</b> café.</li>
+        <li><b>After a negative, un, une, des, du, de la become de:</b> J'ai une voiture → Je n'ai pas <b class="c-hl">de</b> voiture. <i>le, la, les</i> stay: Je n'aime pas <b class="c-hl">le</b> café. With <i>être</i>, nothing changes: Ce n'est pas <b class="c-hl">un</b> problème.</li>
+        <li><b>After a quantity, use de:</b> beaucoup <b class="c-hl">de</b> travail, un kilo <b class="c-hl">de</b> pommes, trop <b class="c-hl">de</b> bruit.</li>
+      </ul>
+      <h3>Combined with à and de</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>With</th><th>le</th><th>la</th><th>l'</th><th>les</th></tr>
+        <tr><td><b>à</b></td><td><b class="c-hl">au</b> bureau</td><td>à la gare</td><td>à l'école</td><td><b class="c-hl">aux</b> enfants</td></tr>
+        <tr><td><b>de</b></td><td><b class="c-hl">du</b> bureau</td><td>de la gare</td><td>de l'école</td><td><b class="c-hl">des</b> enfants</td></tr>
+      </table></div>
+      <h3>Masculine or feminine? Clues from the ending</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Usually feminine</th><th>Usually masculine</th></tr>
+        <tr><td>-tion, -sion: la question, la télévision</td><td>-ment: le gouvernement, l'appartement</td></tr>
+        <tr><td>-té: la santé, la liberté</td><td>-age: le voyage, le fromage</td></tr>
+        <tr><td>-ette: la cigarette</td><td>-eau: le bureau, le gâteau</td></tr>
+        <tr><td>-ure: la voiture</td><td>-isme: le tourisme</td></tr>
+        <tr><td>-ence, -ance: la différence, la chance</td><td>-oir: le soir, le devoir</td></tr>
+      </table></div>
+      <p>These are clues, not rules. Common exceptions: la page, la plage, l'image (f), l'eau (f), la peau, l'été (m), le côté, le silence.</p>
+    </div>
+    <div class="card" id="g-adj" hidden>
+      <h2>Adjectives, possessives, this and that</h2>
+      <p>An adjective copies the gender and number of its noun: un petit parc, une petit<b class="c-hl">e</b> rue, des petit<b class="c-hl">s</b> parcs, des petit<b class="c-hl">es</b> rues.</p>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Masculine</th><th>Feminine</th><th>Example</th></tr>
+        <tr><td>already ends in -e</td><td>no change</td><td>rouge → rouge</td></tr>
+        <tr><td>-eux</td><td>-euse</td><td>heureux → heureuse</td></tr>
+        <tr><td>-if</td><td>-ive</td><td>sportif → sportive</td></tr>
+        <tr><td>-er</td><td>-ère</td><td>cher → chère</td></tr>
+        <tr><td>-en, -on, -el</td><td>double the consonant + e</td><td>canadien → canadienne, bon → bonne</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Learn these:</b> blanc → blanche · long → longue · gentil → gentille · gros → grosse · doux → douce · frais → fraîche.</li>
+        <li><b>Plural:</b> add -s. Words ending in -s or -x don't change: un homme heureux, des hommes heureux. Most in -al become -aux: national → nationaux.</li>
+        <li><b>Three change before a masculine vowel sound:</b> un <b class="c-hl">bel</b> homme, un <b class="c-hl">nouvel</b> ami, un <b class="c-hl">vieil</b> arbre (beau, nouveau, vieux · feminine: belle, nouvelle, vieille).</li>
+        <li><b>Place:</b> usually after the noun: une robe noire. Short common ones go before: petit, grand, bon, mauvais, beau, joli, jeune, vieux, nouveau.</li>
+        <li><b>marron and orange never change</b> when they are colours: des chaussures marron.</li>
+      </ul>
+      <h3>My, your, his, her</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Owner</th><th>Masculine</th><th>Feminine</th><th>Plural</th></tr>
+        <tr><td>je</td><td>mon</td><td>ma</td><td>mes</td></tr>
+        <tr><td>tu</td><td>ton</td><td>ta</td><td>tes</td></tr>
+        <tr><td>il / elle / on</td><td>son</td><td>sa</td><td>ses</td></tr>
+        <tr><td>nous</td><td>notre</td><td>notre</td><td>nos</td></tr>
+        <tr><td>vous</td><td>votre</td><td>votre</td><td>vos</td></tr>
+        <tr><td>ils / elles</td><td>leur</td><td>leur</td><td>leurs</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Match the thing, not the owner:</b> <i>son père</i> = his father or her father.</li>
+        <li><b>Before a vowel sound, use mon, ton, son even with a feminine noun:</b> <b class="c-hl">mon</b> amie, <b class="c-hl">son</b> école.</li>
+      </ul>
+      <h3>This, that, these</h3>
+      <p><b class="c-hl">ce</b> pull (m) · <b class="c-hl">cet</b> arbre (m, before a vowel or silent h) · <b class="c-hl">cette</b> voiture (f) · <b class="c-hl">ces</b> livres (plural)</p>
+    </div>
+    <div class="card" id="g-compare" hidden>
+      <h2>Adverbs and comparing</h2>
+      <h3>Adverbs: how you do something</h3>
+      <ul>
+        <li><b>Feminine adjective + -ment:</b> lent → lente → <b class="c-hl">lentement</b>. If the masculine ends in a vowel, add -ment to it: vrai → <b class="c-hl">vraiment</b>, poli → <b class="c-hl">poliment</b>.</li>
+        <li><b>-ant → -amment, -ent → -emment:</b> courant → couramment, récent → récemment. (<i>lent</i> is an exception.)</li>
+        <li><b>Irregular:</b> bon → <b class="c-hl">bien</b>, mauvais → <b class="c-hl">mal</b>, gentil → <b class="c-hl">gentiment</b>. <i>vite</i> is already an adverb.</li>
+        <li><b>Adverbs never agree:</b> Elles jouent bien.</li>
+      </ul>
+      <h3>How often</h3>
+      <p>toujours (always) · souvent (often) · parfois (sometimes) · rarement (rarely) · ne … jamais (never)</p>
+      <p>They go right after the verb: Je mange <b class="c-hl">souvent</b> ici. In the passé composé, after the helper: J'ai <b class="c-hl">souvent</b> mangé ici.</p>
+      <h3>More, as, less</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Comparing</th><th>More</th><th>As</th><th>Less</th></tr>
+        <tr><td>an adjective or adverb</td><td><b class="c-hl">plus</b> grand <b class="c-hl">que</b></td><td><b class="c-hl">aussi</b> grand <b class="c-hl">que</b></td><td><b class="c-hl">moins</b> grand <b class="c-hl">que</b></td></tr>
+        <tr><td>a noun</td><td><b class="c-hl">plus de</b> livres <b class="c-hl">que</b></td><td><b class="c-hl">autant de</b> livres <b class="c-hl">que</b></td><td><b class="c-hl">moins de</b> livres <b class="c-hl">que</b></td></tr>
+        <tr><td>a verb</td><td>il mange <b class="c-hl">plus que</b> moi</td><td>il mange <b class="c-hl">autant que</b> moi</td><td>il mange <b class="c-hl">moins que</b> moi</td></tr>
+      </table></div>
+      <h3>The most, the least</h3>
+      <ul>
+        <li><b>le, la, les + plus or moins + adjective, then de:</b> C'est <b class="c-hl">la plus grande</b> ville <b class="c-hl">du</b> pays.</li>
+        <li><b>If the adjective goes after the noun, repeat the article:</b> le garçon <b class="c-hl">le plus</b> intelligent de la classe.</li>
+        <li><b>With a noun:</b> Il a <b class="c-hl">le plus d'</b>amis. <b>With a verb:</b> C'est lui qui travaille <b class="c-hl">le plus</b>.</li>
+      </ul>
+      <h3>Good and well</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Word</th><th>Better</th><th>The best</th></tr>
+        <tr><td><b>bon</b> (describes a noun)</td><td>meilleur, meilleure, meilleurs, meilleures</td><td>le meilleur, la meilleure, les meilleurs, les meilleures</td></tr>
+        <tr><td><b>bien</b> (describes a verb)</td><td>mieux</td><td>le mieux</td></tr>
+        <tr><td><b>mauvais</b></td><td>pire, or plus mauvais</td><td>le pire, la pire, les pires</td></tr>
+      </table></div>
+      <p>Never say <i>plus bon</i> or <i>plus bien</i> for "better".</p>
+    </div>
+    <div class="card" id="g-pron" hidden>
+      <h2>Pronouns</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Person</th><th>Direct: who? what?</th><th>Indirect: to whom?</th><th>After a preposition</th></tr>
+        <tr><td>je</td><td>me</td><td>me</td><td>moi</td></tr>
+        <tr><td>tu</td><td>te</td><td>te</td><td>toi</td></tr>
+        <tr><td>il</td><td><b class="c-hl">le</b></td><td><b class="c-hl">lui</b></td><td>lui</td></tr>
+        <tr><td>elle</td><td><b class="c-hl">la</b></td><td><b class="c-hl">lui</b></td><td>elle</td></tr>
+        <tr><td>nous</td><td>nous</td><td>nous</td><td>nous</td></tr>
+        <tr><td>vous</td><td>vous</td><td>vous</td><td>vous</td></tr>
+        <tr><td>ils</td><td><b class="c-hl">les</b></td><td><b class="c-hl">leur</b></td><td>eux</td></tr>
+        <tr><td>elles</td><td><b class="c-hl">les</b></td><td><b class="c-hl">leur</b></td><td>elles</td></tr>
+      </table></div>
+      <ul>
+        <li><i>me, te, le, la</i> become <b>m', t', l'</b> before a vowel: Je l'aime.</li>
+        <li><b>Verb + à + a person = lui or leur:</b> Je téléphone à ma mère → Je <b class="c-hl">lui</b> téléphone. The verb decides, so see the Verb + preposition guide, which also has <i>y</i> and <i>en</i>.</li>
+      </ul>
+      <h3>Where it goes</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Sentence</th><th>Place</th><th>Example</th></tr>
+        <tr><td>Normal</td><td>before the verb</td><td>Je <b>le</b> vois.</td></tr>
+        <tr><td>Negative</td><td>between ne and the verb</td><td>Je ne <b>le</b> vois pas.</td></tr>
+        <tr><td>Passé composé</td><td>before the helper</td><td>Je <b>l'</b>ai vu.</td></tr>
+        <tr><td>Two verbs</td><td>before the infinitive</td><td>Je vais <b>le</b> voir.</td></tr>
+        <tr><td>Command</td><td>after, with a hyphen (me → moi)</td><td>Regarde-<b>le</b> ! Écoute-<b>moi</b> !</td></tr>
+        <tr><td>Negative command</td><td>before the verb</td><td>Ne <b>le</b> regarde pas !</td></tr>
+      </table></div>
+      <ul>
+        <li><b>Two pronouns, in this order:</b> me, te, nous, vous → le, la, les → lui, leur → y → en. Je <b class="c-hl">te le</b> donne. Je <b class="c-hl">le lui</b> donne.</li>
+        <li><b>With avoir, the participle agrees with a direct object that comes before it:</b> la lettre → je l'ai écrit<b class="c-hl">e</b>.</li>
+      </ul>
+      <h3>qui, que, où, dont</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Word</th><th>Replaces</th><th>Example</th></tr>
+        <tr><td><b>qui</b></td><td>the subject (a verb comes next)</td><td>l'homme <b>qui</b> parle</td></tr>
+        <tr><td><b>que, qu'</b></td><td>the direct object (a subject comes next)</td><td>le film <b>que</b> je regarde</td></tr>
+        <tr><td><b>où</b></td><td>a place or a time</td><td>la ville <b>où</b> j'habite, le jour <b>où</b> je suis arrivée</td></tr>
+        <tr><td><b>dont</b></td><td>something with de</td><td>le livre <b>dont</b> je parle</td></tr>
+      </table></div>
+      <h3>Mine, yours, theirs</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Owner</th><th>Masculine</th><th>Feminine</th><th>Masculine plural</th><th>Feminine plural</th></tr>
+        <tr><td>je</td><td>le mien</td><td>la mienne</td><td>les miens</td><td>les miennes</td></tr>
+        <tr><td>tu</td><td>le tien</td><td>la tienne</td><td>les tiens</td><td>les tiennes</td></tr>
+        <tr><td>il / elle</td><td>le sien</td><td>la sienne</td><td>les siens</td><td>les siennes</td></tr>
+        <tr><td>nous</td><td>le nôtre</td><td>la nôtre</td><td>les nôtres</td><td>les nôtres</td></tr>
+        <tr><td>vous</td><td>le vôtre</td><td>la vôtre</td><td>les vôtres</td><td>les vôtres</td></tr>
+        <tr><td>ils / elles</td><td>le leur</td><td>la leur</td><td>les leurs</td><td>les leurs</td></tr>
+      </table></div>
+      <h3>This one, that one, the one</h3>
+      <p><b class="c-hl">celui</b> (m) · <b class="c-hl">celle</b> (f) · <b class="c-hl">ceux</b> (m plural) · <b class="c-hl">celles</b> (f plural). They can't stand alone. Add <b>-ci</b> or <b>-là</b> (celui-ci), <b>de</b> (celle de Marie), or <b>qui, que</b> (ceux que j'aime).</p>
+    </div>
+    <div class="card" id="g-place" hidden>
+      <h2>Prepositions of place and time</h2>
+      <h3>Where something is</h3>
+      <p>dans (in) · sur (on) · sous (under) · devant (in front of) · derrière (behind) · entre (between) · à côté de (next to) · près de (near) · loin de (far from) · en face de (across from) · chez (at someone's home or office) · vers (towards)</p>
+      <p>The ones with <i>de</i> combine with the article: à côté <b class="c-hl">du</b> parc, près <b class="c-hl">des</b> magasins.</p>
+      <h3>Cities, provinces, countries</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Place</th><th>In or to</th><th>From</th></tr>
+        <tr><td>a city</td><td><b class="c-hl">à</b> Calgary</td><td><b class="c-hl">de</b> Calgary</td></tr>
+        <tr><td>feminine (most end in -e), or starts with a vowel</td><td><b class="c-hl">en</b> France, <b class="c-hl">en</b> Alberta, <b class="c-hl">en</b> Ontario</td><td><b class="c-hl">de</b> France, <b class="c-hl">d'</b>Alberta</td></tr>
+        <tr><td>masculine</td><td><b class="c-hl">au</b> Canada, <b class="c-hl">au</b> Québec (the province)</td><td><b class="c-hl">du</b> Canada</td></tr>
+        <tr><td>plural</td><td><b class="c-hl">aux</b> États-Unis</td><td><b class="c-hl">des</b> États-Unis</td></tr>
+      </table></div>
+      <p>Exceptions: <i>le Mexique</i> and <i>le Cambodge</i> are masculine (au Mexique). A person takes <i>chez</i>: <b class="c-hl">chez</b> le médecin.</p>
+      <h3>How long and when</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Word</th><th>Use it for</th><th>Tense</th><th>Example</th></tr>
+        <tr><td><b>depuis</b></td><td>started in the past, still going on</td><td>présent</td><td>J'habite ici <b>depuis</b> deux ans.</td></tr>
+        <tr><td><b>pendant</b></td><td>a length of time, start to finish</td><td>often passé composé</td><td>J'ai étudié <b>pendant</b> deux heures.</td></tr>
+        <tr><td><b>pour</b></td><td>a planned length of time</td><td>présent or futur</td><td>Je pars <b>pour</b> un mois.</td></tr>
+        <tr><td><b>il y a</b></td><td>ago</td><td>a past tense</td><td>Je suis arrivée <b>il y a</b> deux ans.</td></tr>
+        <tr><td><b>dans</b></td><td>from now, in the future</td><td>présent or futur</td><td>Je pars <b>dans</b> dix minutes.</td></tr>
+        <tr><td><b>en</b></td><td>the time needed to finish</td><td>any</td><td>J'ai fait l'exercice <b>en</b> dix minutes.</td></tr>
+      </table></div>
+      <h3>il y a = there is, there are</h3>
+      <ul>
+        <li>It never changes for the plural: Il y a une pomme. Il y a des pommes.</li>
+        <li><b>Negative:</b> Il <b class="c-hl">n'y a pas de</b> pain. <b>Past:</b> il y avait. <b>Future:</b> il y aura.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-links" hidden>
+      <h2>Connectors: which linking word?</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>You want to say</th><th>Use</th><th>Example</th></tr>
+        <tr><td>and, also</td><td>et, aussi, de plus</td><td>De plus, c'est moins cher.</td></tr>
+        <tr><td>or</td><td>ou</td><td>Tu veux du thé <b>ou</b> du café ?</td></tr>
+        <tr><td>but, however</td><td>mais, pourtant, cependant, par contre</td><td>Il est fatigué, <b>mais</b> il travaille.</td></tr>
+        <tr><td>although</td><td>bien que + subjunctive · malgré + noun</td><td><b>Bien qu'</b>il pleuve, je sors. <b>Malgré</b> la pluie, je sors.</td></tr>
+        <tr><td>because</td><td>parce que, car · comme (at the start of the sentence)</td><td><b>Comme</b> il pleuvait, on est restés.</td></tr>
+        <tr><td>because of, thanks to</td><td>à cause de + noun (bad) · grâce à + noun (good)</td><td><b>Grâce à</b> toi, j'ai réussi.</td></tr>
+        <tr><td>so</td><td>donc, alors, c'est pourquoi</td><td>Il pleut, <b>donc</b> je reste.</td></tr>
+        <tr><td>in order to</td><td>pour + infinitive · pour que + subjunctive</td><td>J'étudie <b>pour</b> réussir.</td></tr>
+        <tr><td>when, while, as soon as</td><td>quand, pendant que, dès que</td><td><b>Dès qu'</b>il rentre, on mange.</td></tr>
+        <tr><td>before, until</td><td>avant que, jusqu'à ce que + subjunctive</td><td>Je reste <b>jusqu'à ce qu'</b>il revienne.</td></tr>
+        <tr><td>if</td><td>si (never followed by a futur or conditionnel)</td><td><b>S'</b>il pleut, je reste.</td></tr>
+      </table></div>
+      <ul>
+        <li><i>que</i> becomes <b>qu'</b> before a vowel: parce qu'elle. <i>si</i> becomes <b>s'</b> only before <i>il</i> and <i>ils</i>: s'il, but si elle.</li>
+        <li><b>After quand and dès que, use the futur for a future action:</b> Quand j'<b class="c-hl">aurai</b> le temps, je t'appellerai. English uses the present here.</li>
+        <li><b>To put ideas in order:</b> d'abord → ensuite, puis → enfin.</li>
+        <li><i>car</i> can't start a sentence. <i>comme</i> meaning "since" usually does.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-quest" hidden>
+      <h2>Questions and negation</h2>
+      <h3>Three ways to ask</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Style</th><th>Example</th></tr>
+        <tr><td>everyday: your voice goes up</td><td>Tu travailles demain ?</td></tr>
+        <tr><td>neutral: est-ce que</td><td><b>Est-ce que</b> tu travailles demain ?</td></tr>
+        <tr><td>formal: verb first, with a hyphen</td><td><b>Travailles-tu</b> demain ?</td></tr>
+      </table></div>
+      <p>In the formal one, add <b>-t-</b> between two vowels: A-<b class="c-hl">t</b>-il fini ? Parle-<b class="c-hl">t</b>-elle français ? To check something, end with <i>n'est-ce pas ?</i> or <i>non ?</i></p>
+      <h3>Question words</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Word</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>qui</td><td>who</td><td><b>Qui</b> est à la porte ?</td></tr>
+        <tr><td>que, qu'est-ce que</td><td>what (object)</td><td><b>Qu'est-ce que</b> tu fais ? = <b>Que</b> fais-tu ?</td></tr>
+        <tr><td>qu'est-ce qui</td><td>what (subject)</td><td><b>Qu'est-ce qui</b> se passe ?</td></tr>
+        <tr><td>quoi</td><td>what, after a preposition</td><td>De <b>quoi</b> parles-tu ?</td></tr>
+        <tr><td>où, quand, comment, pourquoi</td><td>where, when, how, why</td><td><b>Où</b> habites-tu ?</td></tr>
+        <tr><td>combien, combien de + noun</td><td>how much, how many</td><td><b>Combien de</b> livres as-tu ?</td></tr>
+        <tr><td>quel, quelle, quels, quelles</td><td>which, what + noun</td><td><b>Quelle</b> heure est-il ?</td></tr>
+        <tr><td>lequel, laquelle, lesquels, lesquelles</td><td>which one, which ones</td><td><b>Lequel</b> de ces livres préfères-tu ?</td></tr>
+      </table></div>
+      <p><b>est-ce que</b> alone asks yes or no. <b>qu'est-ce que</b> asks what. To say yes to a negative question, use <i>si</i>: Tu ne viens pas ? <b class="c-hl">Si</b>, je viens.</p>
+      <h3>Not, never, nothing, nobody</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Words</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>ne … pas</td><td>not</td><td>Je <b>ne</b> travaille <b>pas</b>.</td></tr>
+        <tr><td>ne … jamais</td><td>never</td><td>Elle <b>ne</b> sort <b>jamais</b>.</td></tr>
+        <tr><td>ne … plus</td><td>no longer</td><td>Il <b>ne</b> fume <b>plus</b>.</td></tr>
+        <tr><td>ne … rien</td><td>nothing</td><td>Je <b>ne</b> vois <b>rien</b>.</td></tr>
+        <tr><td>ne … personne</td><td>nobody</td><td>Nous <b>ne</b> voyons <b>personne</b>.</td></tr>
+        <tr><td>ne … pas encore</td><td>not yet</td><td>Je <b>n'</b>ai <b>pas encore</b> fini.</td></tr>
+        <tr><td>ne … que</td><td>only</td><td>Je <b>n'</b>ai <b>que</b> dix dollars.</td></tr>
+      </table></div>
+      <ul>
+        <li><b>The two words go around the conjugated verb.</b> In the passé composé, that's the helper: Je <b class="c-hl">n'</b>ai <b class="c-hl">pas</b> mangé.</li>
+        <li><b>personne goes after the participle:</b> Je n'ai vu <b class="c-hl">personne</b>. But: Je n'ai <b class="c-hl">rien</b> vu.</li>
+        <li><b>rien and personne can be the subject:</b> <b class="c-hl">Personne ne</b> vient. <b class="c-hl">Rien ne</b> marche.</li>
+        <li><i>jamais, plus, rien</i> and <i>personne</i> replace <i>pas</i>. Don't use both.</li>
+        <li>People often drop <i>ne</i> when they speak. Keep it in the exam.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-num" hidden>
+      <h2>Numbers, dates and time</h2>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Number</th><th>French</th><th>How it works</th></tr>
+        <tr><td>21, 31 … 61</td><td>vingt et un, soixante et un</td><td><i>et</i> before <i>un</i></td></tr>
+        <tr><td>70</td><td>soixante-dix</td><td>60 + 10</td></tr>
+        <tr><td>71</td><td>soixante et onze</td><td>60 + 11, with <i>et</i></td></tr>
+        <tr><td>75</td><td>soixante-quinze</td><td>60 + 15</td></tr>
+        <tr><td>80</td><td>quatre-vingts</td><td>4 × 20, with an -s</td></tr>
+        <tr><td>81</td><td>quatre-vingt-un</td><td>no -s, no <i>et</i></td></tr>
+        <tr><td>90</td><td>quatre-vingt-dix</td><td>80 + 10</td></tr>
+        <tr><td>91</td><td>quatre-vingt-onze</td><td>80 + 11</td></tr>
+        <tr><td>99</td><td>quatre-vingt-dix-neuf</td><td>80 + 19</td></tr>
+      </table></div>
+      <ul>
+        <li><b>cent takes -s only when it's multiplied and nothing follows:</b> deux cent<b class="c-hl">s</b>, but deux cent dix. <i>quatre-vingts</i> works the same way.</li>
+        <li><b>mille never takes -s:</b> trois mille. And no <i>un</i> before <i>cent</i> or <i>mille</i>: 1 000 = mille.</li>
+        <li><b>million and milliard are nouns,</b> so they take -s and <i>de</i>: deux million<b class="c-hl">s</b> <b class="c-hl">de</b> personnes.</li>
+        <li><b>Writing numbers:</b> a space for thousands and a comma for decimals: 1 250,50 $.</li>
+      </ul>
+      <h3>First, second, third</h3>
+      <ul>
+        <li><b>1st</b> = premier, première. <b>The others</b> = number + -ième: deuxième, troisième. A final -e drops: quatre → quatrième.</li>
+        <li><b>Two spelling changes:</b> cinq → cin<b class="c-hl">qu</b>ième, neuf → neu<b class="c-hl">v</b>ième.</li>
+        <li><b>Short forms:</b> 1er, 1re, 2e, 9e.</li>
+      </ul>
+      <h3>Dates</h3>
+      <p>le <b class="c-hl">premier</b> mai, but le <b class="c-hl">deux</b> mai. No word for "on": Je pars <b class="c-hl">le</b> 5 juin. Years: <b class="c-hl">en</b> 2026. Months and days have no capital letter.</p>
+      <h3>Time</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Clock</th><th>Everyday</th><th>24-hour</th></tr>
+        <tr><td>2:00</td><td>deux heures</td><td>deux heures, or quatorze heures</td></tr>
+        <tr><td>2:15</td><td>deux heures et quart</td><td>quatorze heures quinze</td></tr>
+        <tr><td>2:30</td><td>deux heures et demie</td><td>quatorze heures trente</td></tr>
+        <tr><td>2:45</td><td>trois heures moins le quart</td><td>quatorze heures quarante-cinq</td></tr>
+        <tr><td>1:50</td><td>deux heures moins dix</td><td>treize heures cinquante</td></tr>
+        <tr><td>12:00</td><td>midi, minuit</td><td>douze heures, zéro heure</td></tr>
+      </table></div>
+      <ul>
+        <li>It's always <b class="c-hl">il est</b>: Il est trois heures. <i>heure</i> takes -s from two up.</li>
+        <li><b>Use et quart, et demie, moins only with the everyday clock,</b> never with 13 to 23.</li>
+        <li><b>moins counts back from the next hour,</b> so listen to the end before you write the number.</li>
+      </ul>
+    </div>
+    <div class="card" id="g-accents" hidden>
+      <h2>Accents: which one, and when?</h2>
+      <h3>é or è? Listen to the next syllable</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Letter</th><th>Use it</th><th>Examples</th></tr>
+        <tr><td><b class="c-hl">è</b></td><td>when a consonant and a <b>silent e</b> come next</td><td>m<b>è</b>re, deuxi<b>è</b>me, j'ach<b>è</b>te, ils ach<b>è</b>tent, j'ach<b>è</b>terai</td></tr>
+        <tr><td><b class="c-hl">è</b></td><td>before a final -s</td><td>tr<b>è</b>s, apr<b>è</b>s, pr<b>è</b>s</td></tr>
+        <tr><td><b class="c-hl">é</b></td><td>at the end of a word (also -ée, -és, -ées)</td><td>parl<b>é</b>, caf<b>é</b>, all<b>é</b>e</td></tr>
+        <tr><td><b class="c-hl">é</b></td><td>at the start of a word</td><td><b>é</b>cole, <b>é</b>crire, <b>é</b>tudier</td></tr>
+        <tr><td><b class="c-hl">é</b></td><td>before a syllable you hear</td><td>pr<b>é</b>f<b>é</b>rer, t<b>é</b>l<b>é</b>phone</td></tr>
+        <tr><td>e, no accent</td><td>before a double consonant</td><td>app<b>e</b>lle, j<b>e</b>tte, c<b>e</b>tte</td></tr>
+        <tr><td>e, no accent</td><td>in -er, -ez, -et at the end</td><td>parl<b>e</b>r, parl<b>e</b>z, bill<b>e</b>t</td></tr>
+        <tr><td>e, no accent</td><td>before two different consonants, usually</td><td>r<b>e</b>ster, m<b>e</b>rci</td></tr>
+      </table></div>
+      <p>One pair shows the rule: <i>je préf<b class="c-hl">è</b>re</i> (the last e is silent) but <i>nous préf<b class="c-hl">é</b>rons</i> (you hear -ons). A few words break it, such as <i>médecin</i> and <i>événement</i>.</p>
+      <h3>ç, and the other accents</h3>
+      <div class="scrollx"><table class="gtable">
+        <tr><th>Letter</th><th>Use it</th><th>Examples</th></tr>
+        <tr><td><b class="c-hl">ç</b></td><td>before <b>a, o, u</b>, to keep the "s" sound. Never before e or i.</td><td><b>ç</b>a, nous commen<b>ç</b>ons, re<b>ç</b>u, but commencer, merci</td></tr>
+        <tr><td><b class="c-hl">à</b></td><td><i>à</i> = to, at. <i>a</i> = has. Test: if <i>avait</i> fits, there's no accent.</td><td>Il a une sœur <b>à</b> Calgary.</td></tr>
+        <tr><td><b class="c-hl">là</b>, <b class="c-hl">déjà</b></td><td><i>là</i> = there. <i>la</i> = the, her.</td><td>Elle est l<b>à</b>. La porte.</td></tr>
+        <tr><td><b class="c-hl">où</b></td><td><i>où</i> = where. <i>ou</i> = or.</td><td>O<b>ù</b> vas-tu ? Thé ou café ?</td></tr>
+        <tr><td><b class="c-hl">dû</b></td><td><i>dû</i> = had to (devoir). <i>du</i> = some, of the.</td><td>J'ai d<b>û</b> partir. Du pain.</td></tr>
+        <tr><td><b class="c-hl">ê, î, ô, â, û</b></td><td>often where an old <b>s</b> was; English may still have it</td><td>for<b>ê</b>t (forest), h<b>ô</b>pital (hospital), vous <b>ê</b>tes, m<b>ê</b>me</td></tr>
+        <tr><td><b class="c-hl">î</b></td><td>in <i>connaître</i> and <i>naître</i>, only before <b>t</b></td><td>il conna<b>î</b>t, but je connais</td></tr>
+        <tr><td><b class="c-hl">ë, ï</b></td><td>to say two vowels separately</td><td>No<b>ë</b>l, ma<b>ï</b>s</td></tr>
+      </table></div>
+      <h3>Typing accents</h3>
+      <p>On a Mac, hold down a letter (e.g. <kbd>e</kbd>) and pick the number. Your shorthand also works and turns into accents as you type:</p>
+      <table class="mini">
+        <tr><td><kbd>e'</kbd> → é</td><td><kbd>e`</kbd> → è</td><td><kbd>a`</kbd> → à</td><td><kbd>u`</kbd> → ù</td></tr>
+        <tr><td><kbd>e^</kbd> → ê</td><td><kbd>a^</kbd> → â</td><td><kbd>i^</kbd> → î</td><td><kbd>o^</kbd> → ô</td></tr>
+        <tr><td><kbd>c,</kbd> → ç</td><td><kbd>e:</kbd> → ë</td><td><kbd>i:</kbd> → ï</td><td><kbd>u^</kbd> → û</td></tr>
+      </table>
+      <h3>Colour code</h3>
+      <p><span class="c-end">green</span> regular ending · <span class="c-irr">orange</span> irregular stem or participle · <span class="c-aux">blue</span> helper verb (avoir / être) · <span class="c-hl">cyan</span> the word you had to find</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2 class="paw">Settings</h2>
+      <label class="field">French voice
+        <select id="voiceSel"></select>
+      </label>
+      <label class="field">Speaking speed <span id="rateVal"></span>
+        <input type="range" id="rateSel" min="0.5" max="1.1" step="0.05">
+      </label>
+      <label class="field">Speech recognition accent
+        <select id="recLang">
+          <option value="fr-FR">French (France)</option>
+          <option value="fr-CA">French (Canada)</option>
+        </select>
+      </label>
+      <div class="row gap">
+        <button id="testVoice">🔊 Test voice</button>
+        <button id="exportBtn">Back up progress</button>
+        <label class="filebtn">Restore backup<input type="file" id="importFile" accept=".json"></label>
+      </div>
+      <p class="muted small" id="envNote"></p>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script src="data/verbs.js"></script>
+<script src="data/sentences.js"></script>
+<script src="data/lessons.js"></script>
+<script src="data/extra.js?v=31"></script>
+<script src="data/tcf.js?v=31"></script>
+<script src="data/sounds.js"></script>
+<script src="data/comp.js?v=31"></script>
+<script src="data/warmup.js?v=31"></script>
+<script src="data/task3_easy.js?v=31"></script>
+<script src="task3.js?v=31"></script>
+<script src="drills.js?v=31"></script>
+<script src="app.js?v=31"></script>
+</body>
+</html>
