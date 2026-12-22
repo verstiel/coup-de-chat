@@ -879,19 +879,20 @@ function dayTotals(ts) {
     rows: [n("co", "num", "t3"), n("ce"), wrote, tcf.length - wrote + n("warm"), n("fill"), n("conj"), n("pron")] };
 }
 function renderWeek(tile) {
-  const days = [-6, -5, -4, -3, -2, -1, 0].map(i => dayTotals(dayStart(i))), sum = k => days.reduce((s, d) => s + d[k], 0);
+  const now = (new Date(dayStart(0)).getDay() + 6) % 7, days = [0, 1, 2, 3, 4, 5, 6].map(i => dayTotals(dayStart(i - now))), // Monday to Sunday
+    sum = k => days.reduce((s, d) => s + d[k], 0);
   const all = { n: sum("n"), right: sum("right") }, max = Math.max(1, ...days.map(d => d.n)), active = days.filter(d => d.rows.some(Boolean)).length;
-  const fmt = (d, o) => new Date(d.ts).toLocaleDateString("en-CA", o), short = (d, i) => i === 6 ? "Today" : fmt(d, { weekday: "short" });
+  const fmt = (d, o) => new Date(d.ts).toLocaleDateString("en-CA", o), short = (d, i) => fmt(d, { weekday: "short" }).replace(".", "") + (i === now ? " <span>(<b><i>Today</i></b>)</span>" : "");
   const px = v => Math.round(130 * v / max);
   const col = (d, i) => {
-    const miss = d.n - d.right, say = `${fmt(d, { weekday: "long", month: "short", day: "numeric" })}: ${d.n ? `${d.n} answered, ${d.right} right, ${miss} missed` : "no questions answered"}`;
+    const miss = d.n - d.right, say = `${fmt(d, { weekday: "long", month: "short", day: "numeric" })}: ${d.n ? Math.round(100 * d.right / d.n) + "%" : "no answers"}`;
     return `<div class="wcol" tabindex="0" role="img" aria-label="${say}"><span class="wtip">${say}</span><b>${d.n ? `${d.right}/${d.n}` : ""}</b>${miss ? `<i class="wmiss" style="height:${Math.max(2, px(miss))}px"></i>` : ""}${d.right ? `<i class="wok" style="height:${Math.max(2, px(d.right))}px"></i>` : ""}</div>`;
   };
   const names = ["Compréhension orale", "Compréhension écrite", "Expression écrite", "Expression orale", "Fill in the blanks", "Conjugations", "Pronunciation"];
   const row = (name, v, cls = "") => `<tr${cls}><th>${name}</th>${v.map(x => `<td>${x || "–"}</td>`).join("")}<td><b>${v.reduce((a, b) => a + b, 0) || "–"}</b></td></tr>`;
   $("#weekStats").innerHTML = `<div class="stats">` + tile("Correct answers", score(all.right, all.n)) + tile("Days practised", `${active} of 7`) + `</div>
     <h3>Correct answers out of questions answered, each day</h3><p class="wkey"><span><i class="wok"></i>Right</span><span><i class="wmiss"></i>Missed</span></p>
-    ${all.n ? "" : `<p class="muted small">No questions answered yet. Each day gets one bar, with the numbers above it.</p>`}<div class="wchart">${days.map(col).join("")}</div><div class="wdays">${days.map((d, i) => `<span>${short(d, i)}</span>`).join("")}</div>
+    ${all.n ? "" : `<p class="muted small">No questions answered yet this week. Each day gets one bar, with the numbers above it.</p>`}<div class="wchart">${days.map(col).join("")}</div><div class="wdays">${days.map((d, i) => `<span>${short(d, i)}</span>`).join("")}</div>
     <h3>By exercise</h3><div class="wscroll"><table class="wtable"><tr><th>Exercise</th>${days.map((d, i) => `<th>${short(d, i)}</th>`).join("")}<th>Total</th></tr>${names.map((name, k) => row(name, days.map(d => d.rows[k]))).join("")}</table></div>`;
 }
 
