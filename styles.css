@@ -304,5 +304,23 @@ details.translate { margin: 4px 0; } details.translate summary { cursor: pointer
 @media (max-width: 480px) { #weekStats .stat b { font-size: 17px; white-space: nowrap; } }
 @media (max-width: 370px) { .hint { white-space: normal; min-width: 0; overflow-wrap: anywhere; } }
 
+/* TCF Exercises: one box in the middle of the screen; the cat acts out the button you point at (assets drawn by tools/build_cat.py) */
+body:has(#view-tcfhub.active) { display: flex; flex-direction: column; min-height: 100svh; }
+body:has(#view-tcfhub.active) main { flex: 1; display: grid; place-items: center; width: 100%; }
+#view-tcfhub { width: min(640px, 100%); }
+.hub { margin: 0; padding: 32px 36px 36px; text-align: center; }
+.hub h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; }
+.hub h2.paw::before { width: 28px; height: 24px; }
+.hub p { margin: 0; }
+.mascot { display: grid; justify-content: center; margin: 16px 0 18px; }
+.mascot img { grid-area: 1 / 1; image-rendering: pixelated; visibility: hidden; }
+.mascot .pose-sleep { visibility: visible; }
+#view-tcfhub:has([data-skill=co]:is(:hover, :focus-visible, :active)) .mascot .pose-co,
+#view-tcfhub:has([data-skill=ce]:is(:hover, :focus-visible, :active)) .mascot .pose-ce,
+#view-tcfhub:has([data-skill=write]:is(:hover, :focus-visible, :active)) .mascot .pose-write,
+#view-tcfhub:has([data-skill=speak]:is(:hover, :focus-visible, :active)) .mascot .pose-speak { visibility: visible; }
+#view-tcfhub:has([data-skill]:is(:hover, :focus-visible, :active)) .mascot .pose-sleep { visibility: hidden; }
+@media (max-width: 480px) { .hub { padding: 24px 16px 26px; } .hub h2 { font-size: 26px; } #view-tcfhub .skills button { font-size: 13px; } }
+
 /* phones */
 @media (max-width: 480px) { .skills:not(.two) { grid-template-columns: 1fr; } }
