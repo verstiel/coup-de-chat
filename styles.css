@@ -358,6 +358,8 @@ body:has(.view.active > :is(.hub, .welcome)) main { flex: 1; display: grid; plac
 .wkey { justify-content: center; }
 .wdays > span > span, .wtable th > span { white-space: nowrap; }
 @media (min-width: 761px) { #todayStats .stats, #weekStats .stats { display: flex; justify-content: center; } #todayStats .stat, #weekStats .stat { flex: 0 0 calc(25% - 9px); } }
+.wtable th:not(:first-child), .wtable td { text-align: center; }
+.wtable tr:first-child th { vertical-align: top; line-height: 1.3; }
 
 /* phones */
 @media (max-width: 480px) { .skills:not(.two) { grid-template-columns: 1fr; } }
