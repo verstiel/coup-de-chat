@@ -210,6 +210,7 @@ function renderReview() {
       h("span", {}, `${r.ids.size} item${r.ids.size > 1 ? "s" : ""}`),
       h("button", { onclick: () => {
         const items = [...r.ids].map(itemFromId).filter(Boolean);
+        $("#weakBox").open = false;
         runSession($("#weakArea"), uniqueItems(shuffle(items)).slice(0, 15), { mode: `Review: ${name}`, onDone: () => renderWeak() });
         $("#weakArea").scrollIntoView({ behavior: "smooth" });
       } }, "Drill")));
@@ -1349,6 +1350,7 @@ function weakRow(id, it) {
 }
 function drillOne(id) {
   const item = itemFromId(id); if (!item) return toast("This question is no longer in the app.");
+  $("#weakBox").open = false;
   runSession($("#weakArea"), [item], { mode: "Weak spot: " + describe(id), onDone: () => { renderWeak(); renderHome(); } });
   $("#weakArea").scrollIntoView({ behavior: "smooth" });
 }
