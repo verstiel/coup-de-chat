@@ -209,7 +209,10 @@ select.gap { font-size: 16px; }
 select.gap.ok { border-color: var(--ok); } select.gap.bad { border-color: var(--bad); }
 input[type=range], input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
 .brand img { vertical-align: -6px; margin-right: 4px; border-radius: 4px; image-rendering: pixelated; }
-.welcome .tagline { margin-bottom: 6px; color: var(--accent); }
+.welcome h1 { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.welcome h1 img { flex: none; image-rendering: pixelated; }
+#streakLine { font-size: clamp(11.5px, 3.7vw, 16px); white-space: nowrap; }
+@media (max-width: 480px) { .welcome { padding: 24px 18px 28px; } .welcome h1 { font-size: 26px; } }
 h2.paw::before { content: ""; display: inline-block; width: 21px; height: 18px; margin-right: 9px; vertical-align: -2px; background: url("assets/paw.svg") center / contain no-repeat; }
 .exfoot { display: flex; justify-content: flex-end; margin-top: 14px; }
 .misses { margin-top: 26px; }

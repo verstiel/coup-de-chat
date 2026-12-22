@@ -1,11 +1,11 @@
 /* Compréhension orale → Task 3 opinions: listen to an opinion, find its topic, then fill in words you heard.
-   Easy uses data/task3_easy.js; Medium and Hard appear only if a data/task3.js with longer samples is added. */
+   Easy uses data/task3_easy.js; Medium and Hard use data/task3_b2.js. */
 "use strict";
-const T3 = [...window.TASK3_EASY, ...(window.TASK3 || [])];
+const T3 = [...window.TASK3_EASY, ...window.TASK3_B2, ...(window.TASK3 || [])];
 const T3_LEVELS = {
   easy: { name: "Easy", rate: 0.75, gaps: 3, n: 3, note: "a short, simple answer (A2). Choose the missing words from a list. Replay as often as you like." },
   medium: { name: "Medium", rate: 0.9, gaps: 5, n: 2, note: "the opening of a sample answer (B2). Type 5 words, with the first letter given. Replay as often as you like." },
-  hard: { name: "Hard", rate: 1, gaps: 8, n: 1, note: "a full sample, two to four minutes. Type 8 words, no hints. You hear it once for the topic and once more for the words." }
+  hard: { name: "Hard", rate: 1, gaps: 8, n: 1, note: "a full answer, about two to four minutes. Type 8 words, no hints. You hear it once for the topic and once more for the words." }
 };
 const t3Text = (d, level) => {
   let k = d.p.length; // Medium: at least two paragraphs, more if they are short
