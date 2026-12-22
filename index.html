@@ -7,7 +7,28 @@
 <title>Coup de chat</title>
 <link rel="icon" href="assets/icon.png?v=2">
 <link rel="apple-touch-icon" href="assets/icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
+<script>
+// the background: a new one each time the app is opened (all of them come up before one repeats), or the one chosen in Settings
+window.BG = {
+  names: ["room", "rooftops", "classroom", "lake"], key: "monfrancais-bg",
+  read(store, k) { try { return JSON.parse(store.getItem(k)) || {}; } catch { return {}; } },
+  show() {
+    const s = this.read(localStorage, this.key), now = this.read(sessionStorage, this.key), day = new Date().toDateString();
+    let bg = this.names.includes(s.fixed) ? s.fixed : now.day === day && this.names.includes(now.bg) ? now.bg : null;
+    if (!bg) {
+      let left = (s.left || []).filter(n => this.names.includes(n));
+      if (!left.length) left = this.names.filter(n => n !== s.last);
+      bg = left[Math.floor(Math.random() * left.length)];
+      s.left = left.filter(n => n !== bg); s.last = bg;
+      try { localStorage.setItem(this.key, JSON.stringify(s)); sessionStorage.setItem(this.key, JSON.stringify({ bg, day })); } catch { /* private window: a random one each time */ }
+    }
+    document.documentElement.dataset.bg = bg;
+  },
+  choose(fixed) { const s = this.read(localStorage, this.key); s.fixed = fixed; localStorage.setItem(this.key, JSON.stringify(s)); this.show(); }
+};
+BG.show();
+</script>
 </head>
 <body>
 <header class="top">
@@ -771,6 +792,15 @@
           <option value="fr-CA">French (Canada)</option>
         </select>
       </label>
+      <label class="field">Background
+        <select id="bgSel">
+          <option value="">Change every session</option>
+          <option value="room">Study room</option>
+          <option value="rooftops">Paris rooftops</option>
+          <option value="classroom">Classroom</option>
+          <option value="lake">Mountain lake</option>
+        </select>
+      </label>
       <div class="row gap">
         <button id="testVoice">🔊 Test voice</button>
         <button id="exportBtn">Back up progress</button>
@@ -786,15 +816,15 @@
 <script src="data/verbs.js"></script>
 <script src="data/sentences.js"></script>
 <script src="data/lessons.js"></script>
-<script src="data/extra.js?v=50"></script>
-<script src="data/tcf.js?v=50"></script>
+<script src="data/extra.js?v=51"></script>
+<script src="data/tcf.js?v=51"></script>
 <script src="data/sounds.js"></script>
-<script src="data/comp.js?v=50"></script>
-<script src="data/warmup.js?v=50"></script>
-<script src="data/task3_easy.js?v=50"></script>
-<script src="data/task3_b2.js?v=50"></script>
-<script src="task3.js?v=50"></script>
-<script src="drills.js?v=50"></script>
-<script src="app.js?v=50"></script>
+<script src="data/comp.js?v=51"></script>
+<script src="data/warmup.js?v=51"></script>
+<script src="data/task3_easy.js?v=51"></script>
+<script src="data/task3_b2.js?v=51"></script>
+<script src="task3.js?v=51"></script>
+<script src="drills.js?v=51"></script>
+<script src="app.js?v=51"></script>
 </body>
 </html>

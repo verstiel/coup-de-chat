@@ -1492,6 +1492,7 @@ function init() {
   $("#weakAll").onclick = () => startWeak(true);
   const rate = $("#rateSel"); rate.value = store.settings.rate || 0.85; $("#rateVal").textContent = rate.value + "×";
   rate.oninput = () => { store.settings.rate = +rate.value; $("#rateVal").textContent = rate.value + "×"; save(); };
+  if (window.BG) { $("#bgSel").value = BG.read(localStorage, BG.key).fixed || ""; $("#bgSel").onchange = e => BG.choose(e.target.value); }
   $("#voiceSel").onchange = e => { store.settings.voice = e.target.value; save(); };
   $("#recLang").value = store.settings.recLang || "fr-FR"; $("#recLang").onchange = e => { store.settings.recLang = e.target.value; save(); };
   $("#testVoice").replaceWith(listenBtn("Bonjour ! Aujourd'hui, il fait froid, mais je suis contente d'étudier le français.", "🔊 Test voice"));
