@@ -521,7 +521,7 @@ const uniqueItems = items => [...new Map(items.map(x => [itemKey(x), x]).reverse
 function runSession(area, items, { mode, onDone, again = "Another round" }) {
   area.innerHTML = "";
   items = uniqueItems(items);
-  const queue = [...items], used = new Set(items.map(itemKey));
+  const queue = [...items];
   const results = { right: 0, total: 0, firstTry: 0, misses: [] };
   let idx = 0, total = items.length;
   const exEl = h("div"), foot = h("div", { class: "exfoot" }, h("button", { onclick: () => finish(true) }, "End practice"));
@@ -535,7 +535,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     render(item);
   }
   function header(item) {
-    return [h("div", { class: "exhead" }, h("span", {}, `Question ${Math.min(idx, total)} of ${total}${item.related ? " · related example" : ""}`), h("span", {}, `${queue.length ? `${queue.length} more after this` : "Last one"} · ${results.right} right`)),
+    return [h("div", { class: "exhead" }, h("span", {}, `Question ${Math.min(idx, total)} of ${total}`), h("span", {}, `${queue.length ? `${queue.length} more after this` : "Last one"} · ${results.right} right`)),
       h("div", { class: "progressbar" }, h("div", { style: `width:${Math.min(100, (idx - 1) / total * 100)}%` }))];
   }
   function finish(ended) { // ended: she pressed End practice
@@ -658,7 +658,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     }
   }
 
-  // ---- single answer (one form, or fill-in sentence) with her six-step workflow
+  // ---- single answer (one form, or fill-in sentence): explain, check she understands, retype
   function renderSingle(item) {
     let prompt, answers, clue, english, tense, verb, tipList = [], person, instruction, lesson;
     if (item.kind === "form") {
@@ -749,11 +749,7 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
         const r = check(inp2.value, answers);
         inp2.classList.add(r.ok ? "ok" : "bad");
         if (!r.ok) { toast("Not yet. Try again, or press Show the answer."); inp2.classList.remove("ok"); return; }
-        // step 6: new related examples (not in Weak Spots, where she only wants her own mistakes)
-        const rel = area.id === "weakArea" ? [] : relatedItems(item, 2, x => !used.has(itemKey(x)));
-        rel.forEach(x => used.add(itemKey(x)));
-        rel.forEach(x => x.related = true); queue.unshift(...rel); total += rel.length;
-        box.append(h("div", { class: "tip" }, rel.length ? `Right. Next: ${rel.length} related example${rel.length > 1 ? "s" : ""} on the same point.` : "Right."));
+        box.append(h("div", { class: "tip" }, "Right."));
         ok.remove(); peek.remove(); const n = h("button", { class: "primary", onclick: next }, "Next →"); box.append(h("div", { class: "actions end" }, n)); n.focus();
       } }, "Check");
       inp2.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); (box.querySelector("button.primary") || ok).click(); } });
@@ -808,24 +804,6 @@ function visitGuide(id) {
   const back = $("#guideBack"); back.hidden = false;
   back.onclick = () => { activate(from); back.hidden = true; window.scrollTo(0, y); };
   window.scrollTo(0, Math.max(0, $("#" + id).offsetTop - 140));
-}
-
-// related examples: same verb or tense
-function relatedItems(item, n, isNew = () => true) { // isNew: false for questions already in this run
-  if (item.kind === "form") {
-    const v = VERB[item.verb];
-    const others = shuffle(personsOf(v).filter(p => p !== item.person)).map(p => ({ kind: "form", id: `conj:${v.inf}:${item.tense}:${p}`, verb: v.inf, tense: item.tense, person: p })).filter(isNew).slice(0, 1);
-    const sameT = shuffle(window.VERBS.filter(x => x.inf !== v.inf && !x.impersonal && x.group === v.group && (item.tense !== "passe_compose" || x.aux === v.aux)))
-      .map(x => { const p = item.person; return { kind: "form", id: `conj:${x.inf}:${item.tense}:${p}`, verb: x.inf, tense: item.tense, person: p }; }).filter(isNew);
-    return [...others, ...sameT].filter(x => verbOk(x.verb)).slice(0, n);
-  }
-  const d = item.data;
-  const pool = allFillItems().filter(x => x.id !== item.id && fillOk(x.data) && isNew(x));
-  let cands = d.pattern ? pool.filter(x => x.data.lesson === d.lesson) : [];
-  if (cands.length < n) cands = cands.concat(pool.filter(x => d.verb && x.data.verb === d.verb && x.data.tense === d.tense));
-  if (cands.length < n) cands = cands.concat(pool.filter(x => d.tense && x.data.tense === d.tense && (!d.helper || x.data.helper === d.helper)));
-  if (cands.length < n && d.lesson) cands = cands.concat(pool.filter(x => x.data.lesson === d.lesson));
-  return shuffle(uniqueItems(cands)).slice(0, n);
 }
 
 // ---------------------------------------------------------------- data pools
