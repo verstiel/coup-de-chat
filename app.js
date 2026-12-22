@@ -1210,8 +1210,7 @@ function answerRow(a) {
   }
   return h("div", { class: "histitem" }, h("div", { class: "histmain" },
     h("div", { class: "q" }, `${new Date(a.date).toLocaleString()} · ${window.TCF.tasks[a.task]?.name} · ${tcfTitle(a.q)}`), body,
-    h("div", { class: "muted small" }, `${a.saved ? "Saved" : "Not saved yet"} · checklist: ${a.checks?.length || 0} ticked`),
-    h("button", { class: "link", onclick: () => copyForClaude(a.task, { q: a.q }, a.answer) }, "Copy for Claude")), h("div", { class: "rowbtns" }, ...side));
+    h("div", { class: "muted small" }, `${a.saved ? "Saved" : "Not saved yet"} · checklist: ${a.checks?.length || 0} ticked`)), h("div", { class: "rowbtns" }, ...side));
 }
 
 // SPEAK
