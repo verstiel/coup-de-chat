@@ -1131,7 +1131,7 @@ function renderTcf(task, q, all) {
   ex.append(h("div", { class: "actions" }, listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🔊 Play"), listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🐢 Slow", 0.65), h("button", { onclick: () => en.style.display = "" }, "Show English"), startBtn, timerEl));
   ex.append(ta, interim, h("div", { class: "row gap" }, T.mode === "speak" ? mic : "", wc));
   const done = h("button", { class: "primary", onclick: reveal }, "Show Model Answer");
-  const out = h("div"), end = h("div"); // out: the model answer; end: save, copy and next, after the model is shown
+  const out = h("div"), end = h("div"); // out: the model answer; end: save and next, after the model is shown
   ex.append(h("div", { class: "actions" }, done), out, end);
   let checks = null; // the checklist, made the first time she presses either button
   // stops the timer and the microphone, and lists the answer; resolves once the last spoken words are in the box
