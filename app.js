@@ -92,14 +92,15 @@ const BOX_DAYS = [0, 1, 3, 7, 21], LEARNED = 5; // box 5 = answered right after 
 const dayStart = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 // which "Today" tile an answer counts for
 const DAY_KIND = id => id.startsWith("co-") ? "co" : id.startsWith("num-") ? "num" : id.startsWith("t3:") ? "t3" : id.startsWith("ce-") ? "ce" : id.startsWith("conj:") ? "conj" : "fill";
-function countToday(kind, ok) {
+function countToday(kind, ok, again) { // again: she had missed this question before, so it counts as "After Drill"
   const d = store.days[today()] ||= { right: 0, wrong: 0 }, k = (d.kinds ||= {})[kind] ||= { n: 0, right: 0 };
   k.n++; if (ok) k.right++;
+  if (again) { const a = d.again ||= { n: 0, right: 0 }; a.n++; if (ok) a.right++; }
 }
 function record(id, ok, meta, user) {
   const it = store.items[id] ||= { right: 0, wrong: 0, box: 0, due: 0 };
   if (meta) it.meta = meta;
-  const now = Date.now(); it.seen = now;
+  const now = Date.now(), again = it.wrong > 0; it.seen = now;
   if (it.wrong > 0) { it.drills = (it.drills || 0) + 1; if (ok) it.drillsRight = (it.drillsRight || 0) + 1; }
   // a right answer moves up only when the item is due, so repeating it the same day doesn't skip the waits
   if (ok) { it.right++; if (it.wrong > 0 && it.box < LEARNED && it.due <= now) { it.box++; it.due = it.box < LEARNED ? dayStart(BOX_DAYS[it.box]) : 0; } }
@@ -109,7 +110,7 @@ function record(id, ok, meta, user) {
   }
   const d = store.days[today()] ||= { right: 0, wrong: 0 };
   ok ? d.right++ : d.wrong++;
-  countToday(DAY_KIND(id), ok);
+  countToday(DAY_KIND(id), ok, again);
   save(); updateBadge(); refreshSoon();
 }
 function weakItems() { return Object.entries(store.items).filter(([, it]) => it.wrong > 0 && it.box < LEARNED && !it.off); }
@@ -820,7 +821,7 @@ function itemFromId(id) {
   if (id.startsWith("conj:")) { const [, verb, tense, p] = id.split(":"); if (!VERB[verb]) return null; return { kind: "form", id, verb, tense, person: +p }; }
   if (id.startsWith("num-")) return numberItem(id);
   if (id.startsWith("t3:")) return t3Item(id);
-  if (id.startsWith("fix:")) return meta?.data ? { kind: "fill", id, data: meta.data } : null; // from Correct my answer
+  if (id.startsWith("fix:")) return meta?.data ? { kind: "fill", id, data: meta.data } : null; // from Check My Answer
   if (/^c[oe]-/.test(id)) { const d = window.COMP.find(x => x.id === id); return d ? { kind: "mcq", id, data: d } : null; }
   return allFillItems().find(x => x.id === id) || null;
 }
@@ -858,13 +859,16 @@ const score = (right, n) => { // "7/8 - 88%", green from 75%, yellow from 50%, o
 function dayTotals(ts) {
   const key = localDay(ts), kinds = store.days[key]?.kinds || {}, n = (...ks) => ks.reduce((s, k) => s + (kinds[k]?.n || 0), 0);
   const tcf = store.tcf.filter(x => x.date && localDay(x.date) === key), wrote = tcf.filter(x => window.TCF.tasks[x.task]?.mode === "write").length;
-  return { ts, n: n(...SCORED), right: SCORED.reduce((s, k) => s + (kinds[k]?.right || 0), 0),
+  return { ts, again: store.days[key]?.again || { n: 0, right: 0 }, n: n(...SCORED), right: SCORED.reduce((s, k) => s + (kinds[k]?.right || 0), 0),
     rows: [n("co", "num", "t3"), n("ce"), wrote, tcf.length - wrote + n("warm"), n("fill"), n("conj"), n("pron")] };
 }
+// first tries, then answers to questions she had missed before; a dash when there are none
+const runTiles = (tile, t) => [["Initial\u00a0Run", t.right - t.again.right, t.n - t.again.n], ["After\u00a0Drill", t.again.right, t.again.n]]
+  .map(([name, right, n]) => tile(`Correct Answers (${name})`, n ? score(right, n) : "–")).join("");
 function renderWeek(tile) {
   const now = (new Date(dayStart(0)).getDay() + 6) % 7, days = [0, 1, 2, 3, 4, 5, 6].map(i => dayTotals(dayStart(i - now))), // Monday to Sunday
     sum = k => days.reduce((s, d) => s + d[k], 0);
-  const all = { n: sum("n"), right: sum("right") }, max = Math.max(1, ...days.map(d => d.n)), active = days.filter(d => d.rows.some(Boolean)).length;
+  const all = { n: sum("n"), right: sum("right"), again: { n: days.reduce((s, d) => s + d.again.n, 0), right: days.reduce((s, d) => s + d.again.right, 0) } }, max = Math.max(1, ...days.map(d => d.n)), active = days.filter(d => d.rows.some(Boolean)).length;
   const fmt = (d, o) => new Date(d.ts).toLocaleDateString("en-CA", o), short = (d, i) => fmt(d, { weekday: "short" }).replace(".", "") + (i === now ? " <span>(<b><i>Today</i></b>)</span>" : "");
   const px = v => Math.round(130 * v / max);
   const col = (d, i) => {
@@ -873,7 +877,7 @@ function renderWeek(tile) {
   };
   const names = ["Compréhension orale", "Compréhension écrite", "Expression écrite", "Expression orale", "Fill in the blanks", "Conjugations", "Pronunciation"];
   const row = (name, v, cls = "") => `<tr${cls}><th>${name}</th>${v.map(x => `<td>${x || "–"}</td>`).join("")}<td><b>${v.reduce((a, b) => a + b, 0) || "–"}</b></td></tr>`;
-  $("#weekStats").innerHTML = `<div class="stats">` + tile("Correct answers", score(all.right, all.n)) + tile("Days practised", `${active} of 7`) + `</div>
+  $("#weekStats").innerHTML = `<div class="stats">` + runTiles(tile, all) + tile("Days practised", `${active} of 7`) + `</div>
     <h3>Correct answers out of questions answered, each day</h3><p class="wkey"><span><i class="wok"></i>Right</span><span><i class="wmiss"></i>Missed</span></p>
     ${all.n ? "" : `<p class="muted small">No questions answered yet this week. Each day gets one bar, with the numbers above it.</p>`}<div class="wchart">${days.map(col).join("")}</div><div class="wdays">${days.map((d, i) => `<span>${short(d, i)}</span>`).join("")}</div>
     <h3>By exercise</h3><div class="wscroll"><table class="wtable"><tr><th>Exercise</th>${days.map((d, i) => `<th>${short(d, i)}</th>`).join("")}<th>Total</th></tr>${names.map((name, k) => row(name, days.map(d => d.rows[k]))).join("")}</table></div>`;
@@ -892,12 +896,14 @@ function renderHome() {
   const tile = (name, big, ...sub) => `<div class="stat"><b>${big}</b><span>${name}</span>${sub.filter(Boolean).map(s => `<small>${s}</small>`).join("")}</div>`;
   const today0 = (right, count) => count ? score(right, count) : "–"; // a dash: not practised today
   const scored = (name, k) => tile(name, today0(r(k), n(k)));
-  const part = (k, name) => n(k) && `${name}: ${r(k)}/${n(k)}`;
+  // the small lines under a tile say what its total is made of, so one kind alone needs none
+  const parts = (...list) => { const used = list.filter(([, count]) => count); return used.length > 1 ? used.map(([name, count, right]) => `${name}: ${right == null ? "" : right + "/"}${count}`) : []; };
+  const part = (k, name) => [name, n(k), r(k)];
   const t = dayTotals(dayStart(0));
-  $("#todayStats").innerHTML = `<div class="stats">` + tile("Weak spots due", dueItems().length) + tile("Correct answers", today0(t.right, t.n)) + tile("Day streak", streak) +
+  $("#todayStats").innerHTML = `<div class="stats">` + tile("Weak spots due", dueItems().length) + runTiles(tile, t) + tile("Day streak", streak) +
     `</div><h3>TCF exercises</h3><div class="stats">` +
-    tile("Compréhension orale", today0(r("co") + r("num") + r("t3"), n("co") + n("num") + n("t3")), part("co", "Questions"), part("num", "Numbers"), part("t3", "Task 3 opinions")) + scored("Compréhension écrite", "ce") +
-    tile("Expression écrite", wrote || "–", wrote && "answers written") + tile("Expression orale", spoke + n("warm") || "–", spoke && `Answers: ${spoke}`, n("warm") && `Task 2 warm-ups: ${n("warm")}`) +
+    tile("Compréhension orale", today0(r("co") + r("num") + r("t3"), n("co") + n("num") + n("t3")), ...parts(part("co", "Questions"), part("num", "Numbers"), part("t3", "Task 3 opinions"))) + scored("Compréhension écrite", "ce") +
+    tile("Expression écrite", wrote || "–") + tile("Expression orale", spoke + n("warm") || "–", ...parts(["Answers", spoke], ["Task 2 warm-ups", n("warm")])) +
     `</div><h3>General exercises</h3><div class="stats">` + scored("Fill in the blanks", "fill") + scored("Conjugations", "conj") + scored("Pronunciation", "pron") + `</div>`;
   renderWeek(tile);
   $("#streakLine").textContent = streak ? `${streak}-day streak. Keep it going.` : "Answer one question to start a streak.";
@@ -1098,13 +1104,15 @@ function renderTcf(task, q, all) {
   ta.addEventListener("input", updWc); updWc();
   const interim = h("div", { class: "heard small" });
   const mic = h("button", { class: "mic", onclick: toggleMic }, "🎙 Speak");
+  let micDone = null; // settles when the microphone has sent its last words
   function toggleMic() {
     if (tcfRec) { tcfRec.stop(); tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; return; }
     speakTurn++; if (speakRec) speakRec.stop(); // one microphone at a time
+    let ended; micDone = new Promise(r => ended = r);
     const session = tcfRec = recognise({
       onInterim: t => interim.textContent = t,
       onFinal: alts => { ta.value = (ta.value ? ta.value.trimEnd() + " " : "") + alts[0]; interim.textContent = ""; ta.dispatchEvent(new Event("input")); },
-      onEnd: () => { if (tcfRec && tcfRec !== session) return; tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; } });
+      onEnd: () => { ended(); if (tcfRec && tcfRec !== session) return; tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; } });
     if (tcfRec) { mic.classList.add("on"); mic.textContent = "⏹ Stop"; }
   }
   let left = T.seconds, prep = T.prep || 0;
@@ -1122,16 +1130,23 @@ function renderTcf(task, q, all) {
   } }, prep ? "Start (2 min prep)" : "Start timer");
   ex.append(h("div", { class: "actions" }, listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🔊 Play"), listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🐢 Slow", 0.65), h("button", { onclick: () => en.style.display = "" }, "Show English"), startBtn, timerEl));
   ex.append(ta, interim, h("div", { class: "row gap" }, T.mode === "speak" ? mic : "", wc));
-  const done = h("button", { class: "primary", onclick: reveal }, "Done - Show Model Answer");
-  ex.append(h("div", { class: "actions" }, done));
-  const out = h("div"); ex.append(out);
-  function reveal() {
-    stopTcf(); mic.classList.remove("on"); mic.textContent = "🎙 Speak"; done.remove();
+  const done = h("button", { class: "primary", onclick: reveal }, "Show Model Answer");
+  const out = h("div"), end = h("div"); // out: the model answer; end: save, copy and next, after the model is shown
+  ex.append(h("div", { class: "actions" }, done), out, end);
+  let checks = null; // the checklist, made the first time she presses either button
+  // stops the timer and the microphone, and lists the answer; resolves once the last spoken words are in the box
+  async function finishAnswer() {
+    const last = tcfRec && micDone;
+    stopTcf(); mic.classList.remove("on"); mic.textContent = "🎙 Speak";
+    if (!checks) listAnswer();
+    if (last) await Promise.race([last, new Promise(r => setTimeout(r, 2000))]);
+  }
+  function listAnswer() {
     const list = window.TCF.checklists[task] || window.TCF.checklists[T.mode];
     // the answer counts as practice as soon as the model is shown; "saved" puts it in Your saved answers for good
     const entry = tcfDraft = { date: new Date().toISOString(), task, q: q.q, answer: "", checks: [], saved: false };
     const boxes = list.map(() => h("input", { type: "checkbox", onchange: sync }));
-    const checks = list.map((c, i) => h("label", {}, boxes[i], " " + c));
+    checks = list.map((c, i) => h("label", {}, boxes[i], " " + c));
     const saveBtn = h("button", { class: "primary", onclick: () => { entry.saved = true; entry.deleted = false; entry.savedText = ta.value.trim(); sync(); toast("Saved in Your Answers."); } }, "Save My Response");
     const why = h("span", { class: "muted small" });
     function sync() {
@@ -1146,18 +1161,21 @@ function renderTcf(task, q, all) {
     }
     tcfSync = text => { if (text != null) { ta.value = text; updWc(); } sync(); };
     ta.addEventListener("input", sync);
+    end.append(h("div", { class: "actions" }, saveBtn, why),
+      h("div", { class: "actions" },
+        h("button", { onclick: () => copyForClaude(task, q, ta.value) }, "📋 Copy for Claude"),
+        h("button", { onclick: () => tcfPick(task) }, "Next question →")));
+    sync();
+  }
+  function reveal() {
+    finishAnswer(); done.remove();
     const modelEn = h("div", { class: "model english", hidden: true }, q.modelEn);
     const enBtn = h("button", { onclick: () => { modelEn.hidden = !modelEn.hidden; enBtn.textContent = modelEn.hidden ? "Show English" : "Hide English"; } }, "Show English");
     out.append(h("div", { class: "feedback" },
       h("h3", {}, "Model answer"), h("div", { class: "model" }, q.model), modelEn,
       q.tip ? h("div", { class: "tip" }, q.tip) : null,
       h("div", { class: "actions" }, listenBtn(q.model, "🔊 Hear the model"), enBtn, h("button", { onclick: () => { speakCustom(q.model); $("#speakArea").scrollIntoView({ behavior: "smooth" }); } }, "Practise saying it")),
-      h("h3", { style: "margin-top:12px" }, "Check your answer"), h("div", { class: "checklist" }, ...checks),
-      h("div", { class: "actions" }, saveBtn, why),
-      h("div", { class: "actions" },
-        h("button", { onclick: () => copyForClaude(task, q, ta.value) }, "📋 Copy for Claude"),
-        h("button", { onclick: () => tcfPick(task) }, "Next question →"))));
-    sync();
+      h("h3", { style: "margin-top:12px" }, "Checklist"), h("div", { class: "checklist" }, ...checks)));
   }
 }
 function fmt(s) { return `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, "0")}`; }
@@ -1278,7 +1296,7 @@ function renderSpeak(set, i) {
     target.innerHTML = html;
     score.textContent = `${best.pct}% understood`;
     heard.textContent = `Heard: “${best.text}”`;
-    const s = store.speak[it.fr] ||= { best: 0, tries: 0 }; s.tries++; s.best = Math.max(s.best, best.pct); s.last = best.pct; countToday("pron", best.pct >= 80); save();
+    const s = store.speak[it.fr] ||= { best: 0, tries: 0 }; const again = s.tries > 0 && s.best < 80; s.tries++; s.best = Math.max(s.best, best.pct); s.last = best.pct; countToday("pron", best.pct >= 80, again); save();
     if (best.pct === 100) toast("Parfait !");
   }
 }

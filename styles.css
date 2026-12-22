@@ -381,5 +381,10 @@ body:has(.view.active > :is(.hub, .welcome)) main { flex: 1; display: grid; plac
 }
 #weakBox { margin-top: 14px; } #weakBox > summary { font-size: 14px; }
 
+/* four summary tiles on Progress: two by two on a phone */
+@media (max-width: 760px) { #todayStats .stats:first-child { grid-template-columns: 1fr 1fr; } }
+/* long question titles in the picker must not push the page wider than a phone */
+.exhead { gap: 10px; } .exhead select { min-width: 0; }
+
 /* phones */
 @media (max-width: 480px) { .skills:not(.two) { grid-template-columns: 1fr; } }
