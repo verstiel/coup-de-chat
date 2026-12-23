@@ -1,6 +1,6 @@
 # Coup de chat
 
-A free TCF Canada practice app: comprehension questions, timed writing and speaking prompts, conjugations, grammar drills and pronunciation. It runs entirely in your browser.
+A free TCF Canada practice app: comprehension questions, timed writing and speaking prompts, a full writing or speaking mock, conjugations, grammar drills, dictation and pronunciation. It runs entirely in your browser.
 
 - Open it in Google Chrome for speech recognition. Chrome sends microphone audio to Google to transcribe it.
 - Your progress stays in your own browser. Use **Settings → Back up progress** to keep a copy.

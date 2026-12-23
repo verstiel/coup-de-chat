@@ -223,9 +223,7 @@ h2.paw::before { content: ""; display: inline-block; width: 21px; height: 18px; 
 .guidelink { display: inline-block; margin-top: 6px; color: var(--accent); }
 #guideBack { position: sticky; top: 64px; z-index: 2; margin-bottom: 14px; }
 #guideBack[hidden] { display: none; }
-#fillArea, #conjArea, #weakArea, #compArea { scroll-margin-top: 76px; }
-.skills.three { grid-template-columns: repeat(3, 1fr); }
-.skills.three button { padding-left: 6px; padding-right: 6px; }
+#fillArea, #conjArea, #weakArea, #compArea, #dicArea, #tcfArea { scroll-margin-top: 76px; }
 .weakrow button { white-space: nowrap; }
 .rowbtns { display: flex; gap: 6px; justify-content: flex-end; }
 .weaktable td.rowbtns { display: table-cell; text-align: right; } td.rowbtns button + button { margin-left: 6px; }
@@ -254,6 +252,10 @@ i.wok { background: #3987e5; } i.wmiss { background: #c98500; }
 .histitem .rowbtns button { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
 .histitem .answertext { white-space: pre-wrap; overflow-wrap: anywhere; }
 .histitem textarea { min-height: 120px; }
+.dicplay { margin: 10px 0 14px; }
+.mockpart details { margin: 6px 0; } .mockpart .question { font-size: 17px; }
+textarea[readonly] { background: var(--panel2); cursor: default; } /* spoken answers: only the microphone writes here */
+textarea[readonly]:focus { outline: none; }
 .histitem button.sure { border-color: var(--bad); }
 
 .usagewarn { color: var(--warn); font-weight: bold; }
@@ -331,6 +333,7 @@ body:has(.view.active > :is(.hub, .welcome)) main { flex: 1; display: grid; plac
 #view-genhub:has([data-goto=fill]:is(:hover, :focus-visible, :active)) .mascot .pose-fill,
 #view-genhub:has([data-goto=conj]:is(:hover, :focus-visible, :active)) .mascot .pose-conj,
 #view-genhub:has([data-goto=pron]:is(:hover, :focus-visible, :active)) .mascot .pose-pron,
+#view-genhub:has([data-goto=dic]:is(:hover, :focus-visible, :active)) .mascot .pose-dic,
 #view-tcfhub:has([data-skill=speak]:is(:hover, :focus-visible, :active)) .mascot .pose-speak { visibility: visible; }
 .view:has(.skills button:is(:hover, :focus-visible, :active)) .mascot .pose-sleep { visibility: hidden; }
 @media (max-width: 480px) { .hub { padding: 24px 16px 26px; } .hub h2 { font-size: 26px; } #view-genhub h2 { font-size: 23px; white-space: nowrap; } #view-genhub .skills { grid-template-columns: 1fr; } #view-tcfhub .skills button { font-size: 13px; } }

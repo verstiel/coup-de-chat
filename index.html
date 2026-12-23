@@ -7,7 +7,7 @@
 <title>Coup de chat</title>
 <link rel="icon" href="assets/icon.png?v=2">
 <link rel="apple-touch-icon" href="assets/icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=59">
+<link rel="stylesheet" href="styles.css?v=61">
 <script>
 // the background: a new one each time the app is opened (all of them come up before one repeats), or the one chosen in Settings
 window.BG = {
@@ -78,12 +78,13 @@ BG.show();
   <section id="view-genhub" class="view">
     <div class="card hub">
       <h2 class="paw">General Exercises</h2>
-      <p class="muted">Drill grammar, verbs and pronunciation.</p>
-      <div class="mascot"><img class="pose-sleep" src="assets/cat-sleep.svg?v=4" width="200" height="100" alt=""><img class="pose-fill" src="assets/cat-fill.svg?v=4" width="200" height="100" alt=""><img class="pose-conj" src="assets/cat-conjugate.svg?v=4" width="200" height="100" alt=""><img class="pose-pron" src="assets/cat-pronounce.svg?v=4" width="200" height="100" alt=""></div>
-        <div class="skills three">
+      <p class="muted">Drill grammar, verbs, pronunciation and dictation.</p>
+      <div class="mascot"><img class="pose-sleep" src="assets/cat-sleep.svg?v=4" width="200" height="100" alt=""><img class="pose-fill" src="assets/cat-fill.svg?v=4" width="200" height="100" alt=""><img class="pose-conj" src="assets/cat-conjugate.svg?v=4" width="200" height="100" alt=""><img class="pose-pron" src="assets/cat-pronounce.svg?v=4" width="200" height="100" alt=""><img class="pose-dic" src="assets/cat-dictate.svg?v=1" width="200" height="100" alt=""></div>
+        <div class="skills two">
           <button data-goto="fill">Fill in the blanks</button>
           <button data-goto="conj">Conjugations</button>
           <button data-goto="pron">Pronunciation</button>
+          <button data-goto="dic">Dictation</button>
         </div>
     </div>
   </section>
@@ -154,6 +155,7 @@ BG.show();
       <p class="muted small"><span id="tcfHow"></span> Then press <b>Show Model Answer</b> to compare and tick the checklist. You can save your response after that. For a full correction, use <b>Copy for Claude</b> and paste it into a Claude chat.</p>
       <div class="optgroup"><span class="optlabel">Exam tasks</span><div class="chips" id="tcfTasks"></div></div>
       <p class="small" id="tcfPool"></p>
+      <div class="optgroup"><span class="optlabel">Exam practice</span><button id="mockBtn">⏱ Full mock</button></div>
       <div class="optgroup" id="warmGroup"><span class="optlabel">Task 2 warm-up</span><button id="warmupBtn">Keywords in 2 minutes</button></div>
     </div>
     <div id="tcfArea"></div>
@@ -162,6 +164,24 @@ BG.show();
       <h2>Your Answers</h2>
       <div id="tcfHistory"></div>
     </div>
+  </section>
+
+  <!-- DICTATION -->
+  <section id="view-dic" class="view">
+    <div class="card setup" id="dicSetup">
+      <h2 class="paw">Dictation</h2>
+      <p class="muted small">Listen to a sentence and type all of it, accents included. Capitals and punctuation don't count.</p>
+      <div class="optgroup"><span class="optlabel">Round</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="dicLen" value="5"> 5</label>
+          <label class="chip"><input type="radio" name="dicLen" value="10" checked> 10</label>
+          <label class="chip"><input type="radio" name="dicLen" value="20"> 20</label>
+        </div>
+      </div>
+      <button class="primary" id="dicStart">Start</button>
+      <span class="muted small" id="dicCount"></span>
+    </div>
+    <div id="dicArea"></div>
   </section>
 
   <!-- PRONUNCIATION -->
@@ -819,15 +839,18 @@ BG.show();
 <script src="data/verbs.js"></script>
 <script src="data/sentences.js"></script>
 <script src="data/lessons.js"></script>
-<script src="data/extra.js?v=59"></script>
-<script src="data/tcf.js?v=59"></script>
+<script src="data/extra.js?v=61"></script>
+<script src="data/tcf.js?v=61"></script>
 <script src="data/sounds.js"></script>
-<script src="data/comp.js?v=59"></script>
-<script src="data/warmup.js?v=59"></script>
-<script src="data/task3_easy.js?v=59"></script>
-<script src="data/task3_b2.js?v=59"></script>
-<script src="task3.js?v=59"></script>
-<script src="drills.js?v=59"></script>
-<script src="app.js?v=59"></script>
+<script src="data/comp.js?v=61"></script>
+<script src="data/warmup.js?v=61"></script>
+<script src="data/dictation.js?v=61"></script>
+<script src="data/task3_easy.js?v=61"></script>
+<script src="data/task3_b2.js?v=61"></script>
+<script src="task3.js?v=61"></script>
+<script src="drills.js?v=61"></script>
+<script src="dictation.js?v=61"></script>
+<script src="mock.js?v=61"></script>
+<script src="app.js?v=61"></script>
 </body>
 </html>

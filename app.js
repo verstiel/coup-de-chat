@@ -100,7 +100,7 @@ window.addEventListener("storage", e => {
 const BOX_DAYS = [0, 1, 3, 7, 21], LEARNED = 5; // box 5 = answered right after the 21-day wait: off the list
 const dayStart = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 // which "Today" tile an answer counts for
-const DAY_KIND = id => id.startsWith("co-") ? "co" : id.startsWith("num-") ? "num" : id.startsWith("t3:") ? "t3" : id.startsWith("ce-") ? "ce" : id.startsWith("conj:") ? "conj" : "fill";
+const DAY_KIND = id => id.startsWith("co-") ? "co" : id.startsWith("num-") ? "num" : id.startsWith("t3:") ? "t3" : id.startsWith("ce-") ? "ce" : id.startsWith("conj:") ? "conj" : id.startsWith("dic:") ? "dic" : "fill";
 function countToday(kind, ok, again) { // again: she had missed this question before, so it counts as "After Drill"
   const d = store.days[today()] ||= { right: 0, wrong: 0 }, k = (d.kinds ||= {})[kind] ||= { n: 0, right: 0 };
   k.n++; if (ok) k.right++;
@@ -149,6 +149,7 @@ const PATTERNS = {
   numbers: ["Numbers and time", "Say it out loud, then write it. Watch 60s/70s and 80s/90s."],
   questions: ["Questions and negation", "ne … pas goes around the verb."],
   accents: ["Accents", "The letters were right; an accent was missing or wrong."],
+  dictation: ["Dictation", "Play it slowly and write each word. Then check the endings: s, e, ent."],
   listening: ["Compréhension orale", "Play it slowly first, then at normal speed, before you look at the choices."],
   reading: ["Compréhension écrite", "Read the question first, then find the words in the text that answer it."],
   other: ["Other", "Read the explanation on each one."]
@@ -167,6 +168,7 @@ function categorise(id, user) {
   if (it.kind === "mcq") return id.startsWith("co-") ? "listening" : "reading";
   if (it.kind === "num") return "numbers";
   if (it.kind === "t3") return "listening";
+  if (it.kind === "dic") return user && dicCheck(user, it.data).slip ? "accents" : "dictation";
   const d = it.kind === "form" ? it : it.data;
   const answers = it.kind === "form" ? formAnswers(VERB[it.verb], it.tense, it.person) : d.answers;
   const u = norm(user || "");
@@ -284,7 +286,7 @@ function setupScope() {
     $$(".scopeToggle").forEach(c => c.checked = scoped());
     lockChips(); const allowed = Object.keys(TENSES).filter(tenseOk).map(t => TENSES[t]).join(", ");
     $$(".scopeNote").forEach(n => n.textContent = scoped() ? `Tenses so far: ${allowed}.` : "");
-    $("#conjGroups").dispatchEvent(new Event("chipchange")); $("#fillSources").dispatchEvent(new Event("chipchange"));
+    if (!$("#dicArea").firstChild) setupDictation(); $("#conjGroups").dispatchEvent(new Event("chipchange")); $("#fillSources").dispatchEvent(new Event("chipchange"));
   };
   $$(".scopeToggle").forEach(c => c.onchange = () => { store.settings.tickedOnly = c.checked; save(); upd(); });
   upd();
@@ -540,7 +542,7 @@ function tipsFor({ verb, tense, person, user, answer }) {
    { kind: "table", verb, tense }                       six forms
    { kind: "fill", id, data: {prompt, answers, clue, english, tense, verb, tip, instruction, lesson} } */
 // two items with the same key look like the same question, so one run never has both
-const itemKey = x => x.kind === "table" ? `${x.verb}:${x.tense}` : x.kind === "fill" ? norm(x.data.prompt) : x.kind === "t3" ? norm(x.data.q) : x.id;
+const itemKey = x => x.kind === "table" ? `${x.verb}:${x.tense}` : x.kind === "fill" ? norm(x.data.prompt) : x.kind === "t3" ? norm(x.data.q) : x.id; // dictation: every sentence has its own id
 const uniqueItems = items => [...new Map(items.map(x => [itemKey(x), x]).reverse()).values()].reverse(); // keeps the first of each
 function runSession(area, items, { mode, onDone, again = "Another round" }) {
   area.innerHTML = "";
@@ -579,6 +581,10 @@ function runSession(area, items, { mode, onDone, again = "Another round" }) {
     if (item.kind === "table") return renderTable(item);
     if (item.kind === "mcq") return renderMcq(item);
     if (item.kind === "num") return renderNum(item);
+    if (item.kind === "dic") {
+      item.next = next;
+      return renderDictation(item, exEl, (ok, user, tip) => { record(item.id, ok, { kind: "dic" }, user); results.total++; if (ok) { results.right++; results.firstTry++; } else missed(item.id, user, item.data.text, item.data.en, tip); });
+    }
     if (item.kind === "t3") {
       item.next = next;
       return renderT3(item, exEl, (ok, detail) => { record(item.id, ok, { kind: "t3" }, detail); results.total++; if (ok) { results.right++; results.firstTry++; } else missed(item.id, detail, "", item.data.q, ""); });
@@ -794,6 +800,7 @@ const LESSON_GUIDE = [
 function guideFor({ id, user, cat }) {
   const it = itemFromId(id); if (!it) return null;
   if (it.kind === "num") return "g-num";
+  if (it.kind === "dic") return cat === "accents" ? "g-accents" : null;
   if (!["form", "fill"].includes(it.kind)) return null; // comprehension: no guide explains one listening or reading question
   const d = it.kind === "form" ? it : it.data, v = VERB[d.verb], lesson = d.lesson || "";
   const compound = /passe_compose|pluperfect/.test(d.tense), spelling = v && /spelling change|stem change/.test(v.group) && !compound;
@@ -842,6 +849,7 @@ function itemFromId(id) {
   if (id.startsWith("conj:")) { const [, verb, tense, p] = id.split(":"); if (!VERB[verb]) return null; return { kind: "form", id, verb, tense, person: +p }; }
   if (id.startsWith("num-")) return numberItem(id);
   if (id.startsWith("t3:")) return t3Item(id);
+  if (id.startsWith("dic:")) return dictationItem(id);
   if (id.startsWith("fix:")) return meta?.data ? { kind: "fill", id, data: meta.data } : null; // from Check My Answer
   if (/^c[oe]-/.test(id)) { const d = window.COMP.find(x => x.id === id); return d ? { kind: "mcq", id, data: d } : null; }
   return allFillItems().find(x => x.id === id) || null;
@@ -855,7 +863,7 @@ function openGuide(id) { // one guide at a time; null closes them all
 const menuFor = name => name === "comp" || name === "tcf" ? "tcfhub" : name;
 function activate(name) { // switch page and menu only; showView also refreshes the page's content
   $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
-  const tab = { comp: "tcfhub", tcf: "tcfhub", fill: "genhub", conj: "genhub", pron: "genhub" }[name] || name;
+  const tab = { comp: "tcfhub", tcf: "tcfhub", fill: "genhub", conj: "genhub", pron: "genhub", dic: "genhub" }[name] || name;
   $$("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === tab));
   history.replaceState(null, "", "#" + menuFor(name));
 }
@@ -865,13 +873,13 @@ function showView(name) {
   if (name === "home" || name === "progress") renderHome();
   if (name === "guides") openGuide(null);
   if (name === "weak") { renderWeak(); renderHome(); }
-  clearSpeak(); if (name === "pron") setupSpeak();
-  if (name === "tcf") renderTcfHistory(); else if (tcfRec || tcfTimer) stopTcf();
+  clearSpeak(); if (name === "pron") setupSpeak(); if (name === "dic") setupDictation();
+  if (name === "tcf") renderTcfHistory(); else if (tcfRec || tcfTimer || mock) stopTcf();
   window.scrollTo(0, 0);
 }
 
 // PROGRESS
-const SCORED = ["co", "num", "t3", "ce", "fill", "conj", "pron"]; // written and spoken answers and warm-ups have no right or wrong
+const SCORED = ["co", "num", "t3", "ce", "fill", "conj", "pron", "dic"]; // written and spoken answers and warm-ups have no right or wrong
 const score = (right, n) => { // "7/8 - 88%", green from 75%, yellow from 50%, orange below
   if (!n) return "0/0";
   const p = Math.round(100 * right / n);
@@ -881,7 +889,7 @@ function dayTotals(ts) {
   const key = localDay(ts), kinds = store.days[key]?.kinds || {}, n = (...ks) => ks.reduce((s, k) => s + (kinds[k]?.n || 0), 0);
   const tcf = store.tcf.filter(x => x.date && localDay(x.date) === key), wrote = tcf.filter(x => window.TCF.tasks[x.task]?.mode === "write").length;
   return { ts, again: store.days[key]?.again || { n: 0, right: 0 }, n: n(...SCORED), right: SCORED.reduce((s, k) => s + (kinds[k]?.right || 0), 0),
-    rows: [n("co", "num", "t3"), n("ce"), wrote, tcf.length - wrote + n("warm"), n("fill"), n("conj"), n("pron")] };
+    rows: [n("co", "num", "t3"), n("ce"), wrote, tcf.length - wrote + n("warm"), n("fill"), n("conj"), n("pron"), n("dic")] };
 }
 // first tries, then answers to questions she had missed before; a dash when there are none
 const runTiles = (tile, t) => [["Initial\u00a0Run", t.right - t.again.right, t.n - t.again.n], ["After\u00a0Drill", t.again.right, t.again.n]]
@@ -896,7 +904,7 @@ function renderWeek(tile) {
     const miss = d.n - d.right, say = `${fmt(d, { weekday: "long", month: "short", day: "numeric" })}: ${d.n ? Math.round(100 * d.right / d.n) + "%" : "no answers"}`;
     return `<div class="wcol" tabindex="0" role="img" aria-label="${say}"><span class="wtip">${say}</span><b>${d.n ? `${d.right}/${d.n}` : ""}</b>${miss ? `<i class="wmiss" style="height:${Math.max(2, px(miss))}px"></i>` : ""}${d.right ? `<i class="wok" style="height:${Math.max(2, px(d.right))}px"></i>` : ""}</div>`;
   };
-  const names = ["Compréhension orale", "Compréhension écrite", "Expression écrite", "Expression orale", "Fill in the blanks", "Conjugations", "Pronunciation"];
+  const names = ["Compréhension orale", "Compréhension écrite", "Expression écrite", "Expression orale", "Fill in the blanks", "Conjugations", "Pronunciation", "Dictation"];
   const row = (name, v, cls = "") => `<tr${cls}><th>${name}</th>${v.map(x => `<td>${x || "–"}</td>`).join("")}<td><b>${v.reduce((a, b) => a + b, 0) || "–"}</b></td></tr>`;
   $("#weekStats").innerHTML = `<div class="stats">` + runTiles(tile, all) + tile("Days practised", `${active} of 7`) + `</div>
     <h3>Correct answers out of questions answered, each day</h3><p class="wkey"><span><i class="wok"></i>Right</span><span><i class="wmiss"></i>Missed</span></p>
@@ -925,7 +933,7 @@ function renderHome() {
     `</div><h3>TCF exercises</h3><div class="stats">` +
     tile("Compréhension orale", today0(r("co") + r("num") + r("t3"), n("co") + n("num") + n("t3")), ...parts(part("co", "Questions"), part("num", "Numbers"), part("t3", "Task 3 opinions"))) + scored("Compréhension écrite", "ce") +
     tile("Expression écrite", wrote || "–") + tile("Expression orale", spoke + n("warm") || "–", ...parts(["Answers", spoke], ["Task 2 warm-ups", n("warm")])) +
-    `</div><h3>General exercises</h3><div class="stats">` + scored("Fill in the blanks", "fill") + scored("Conjugations", "conj") + scored("Pronunciation", "pron") + `</div>`;
+    `</div><h3>General exercises</h3><div class="stats">` + scored("Fill in the blanks", "fill") + scored("Conjugations", "conj") + scored("Pronunciation", "pron") + scored("Dictation", "dic") + `</div>`;
   renderWeek(tile);
   $("#streakLine").textContent = streak ? `${streak}-day streak. Keep it going.` : "Answer one question to start a streak.";
   $("#recentLog").innerHTML = store.log.length
@@ -1075,7 +1083,7 @@ function setupTcf(mode = tcfMode) { // "write" = Expression écrite, "speak" = E
   tcfMode = mode; stopTcf(); $("#tcfArea").innerHTML = ""; clearSpeak();
   $("#tcfTitle").textContent = mode === "write" ? "Expression écrite" : "Expression orale";
   $("#warmGroup").style.display = mode === "speak" ? "" : "none";
-  $("#tcfHow").textContent = mode === "write" ? "Write your answer." : "Answer by speaking or typing.";
+  $("#tcfHow").textContent = mode === "write" ? "Write your answer." : SR ? "Answer out loud." : "Type your answer: this browser can't listen. Use Chrome to speak.";
   renderTcfPool();
   const box = $("#tcfTasks"); box.innerHTML = "";
   for (const [key, t] of Object.entries(window.TCF.tasks)) {
@@ -1099,15 +1107,51 @@ function tcfTitle(q) { // short name for menus and history; q is a question or i
   return (q.title || window.TCF.questions.find(x => x.q === text)?.title) || (first.length > 60 ? first.slice(0, 57).trimEnd() + "…" : first);
 }
 const tcfShown = new Set(), tcfLast = {}; // prompts already shown since the app was opened
-function tcfPick(task, qIndex) {
-  clearSpeak();
+// a prompt not shown since the app was opened, one she has never answered when there is one
+function freshPrompt(task) {
   const qs = window.TCF.questions.filter(q => q.task === task);
   const done = new Set(store.tcf.map(a => a.q));
-  if (qIndex == null && qs.every(q => tcfShown.has(q.q))) { const last = tcfLast[task]; qs.forEach(q => { if (q !== last) tcfShown.delete(q.q); }); }
+  if (qs.every(q => tcfShown.has(q.q))) { const last = tcfLast[task]; qs.forEach(q => { if (q !== last) tcfShown.delete(q.q); }); }
   const left = shuffle(qs.filter(q => !tcfShown.has(q.q)));
-  renderTcf(task, qIndex != null ? qs[qIndex] : left.find(q => !done.has(q.q)) || left[0] || qs[0], qs);
+  return left.find(q => !done.has(q.q)) || left[0] || qs[0];
 }
-function stopTcf() { clearInterval(tcfTimer); tcfTimer = null; if (tcfRec) { tcfRec.stop(); tcfRec = null; } stopSpeech(); }
+function tcfPick(task) {
+  clearSpeak();
+  renderTcf(task, freshPrompt(task), window.TCF.questions.filter(q => q.task === task));
+}
+function stopTcf() {
+  if (keepMock()) toast("Mock ended. Your answers so far are in Your Answers.");
+  clearInterval(tcfTimer); tcfTimer = null; if (tcfRec) { tcfRec.stop(); tcfRec = null; } stopSpeech();
+}
+const countWords = s => (s.match(/[\p{L}\d'’-]+/gu) || []).length;
+// a Speak / Stop button that writes what it hears into ta. finish() stops it and resolves once the last words are in; close() also locks the button once it's off
+function micControl(ta) {
+  const interim = h("div", { class: "heard small" }), btn = h("button", { class: "mic", onclick: toggle }, "🎙 Speak");
+  let done = null, closed = false; // done settles when the microphone has sent its last words
+  const off = () => { btn.classList.remove("on"); btn.textContent = "🎙 Speak"; btn.disabled = closed; };
+  function toggle() {
+    if (tcfRec) { tcfRec.stop(); tcfRec = null; return off(); }
+    speakTurn++; if (speakRec) speakRec.stop(); // one microphone at a time
+    let ended; done = new Promise(r => ended = r);
+    const session = tcfRec = recognise({
+      onInterim: t => interim.textContent = t,
+      onFinal: alts => { ta.value = (ta.value ? ta.value.trimEnd() + " " : "") + alts[0]; interim.textContent = ""; ta.dispatchEvent(new Event("input")); },
+      onEnd: () => { ended(); if (tcfRec && tcfRec !== session) return; tcfRec = null; off(); } });
+    if (tcfRec) { btn.classList.add("on"); btn.textContent = "⏹ Stop"; }
+  }
+  return { btn, interim, off, last: () => tcfRec && done, close: () => { closed = true; if (!tcfRec) off(); },
+    async finish() { const last = tcfRec && done; if (tcfRec) toggle(); if (last) await Promise.race([last, new Promise(r => setTimeout(r, 2000))]); } };
+}
+// the model answer with its English, tip and audio; checks: the checklist, when there is one
+function modelAnswer(task, q, checks) {
+  const modelEn = h("div", { class: "model english", hidden: true }, q.modelEn);
+  const enBtn = h("button", { onclick: () => { modelEn.hidden = !modelEn.hidden; enBtn.textContent = modelEn.hidden ? "Show English" : "Hide English"; } }, "Show English");
+  return h("div", { class: "feedback" },
+    h("h3", {}, "Model answer"), h("div", { class: "model" }, q.model), modelEn,
+    q.tip ? h("div", { class: "tip" }, q.tip) : null,
+    h("div", { class: "actions" }, listenBtn(q.model, "🔊 Hear the model"), enBtn, h("button", { onclick: () => { speakCustom(q.model); $("#speakArea").scrollIntoView({ behavior: "smooth" }); } }, "Practise saying it")),
+    checks ? [h("h3", { style: "margin-top:12px" }, "Checklist"), h("div", { class: "checklist" }, ...checks)] : null);
+}
 function renderTcf(task, q, all) {
   stopTcf(); tcfDraft = null; renderTcfHistory(); tcfShown.add(q.q); tcfLast[task] = q;
   const T = window.TCF.tasks[task], area = $("#tcfArea"); area.innerHTML = "";
@@ -1118,24 +1162,18 @@ function renderTcf(task, q, all) {
   ex.append(h("div", { class: "question" }, q.q));
   const en = h("div", { class: "english", style: "display:none" }, q.en); ex.append(en);
   const timerEl = h("span", { class: "timer" }, fmt(T.seconds));
-  const ta = h("textarea", { placeholder: T.mode === "speak" ? "Press 🎙 Speak and answer out loud; your words appear here. You can also type." : "Write your answer here…", spellcheck: "false" });
+  const spoken = T.mode === "speak" && !!SR; // the box then shows only what the microphone heard; she can edit the copy in Your Answers
+  const ta = h("textarea", { placeholder: spoken ? "Press 🎙 Speak and answer out loud. What you said appears here." : "Write your answer here…", spellcheck: "false" });
+  ta.readOnly = spoken;
   wireAccentInput(ta);
   const wc = h("span", { class: "muted small" });
-  const updWc = () => { const n = (ta.value.match(/[\p{L}\d'’-]+/gu) || []).length; wc.textContent = `${n} words` + (T.words ? ` (target ${T.words[0]}–${T.words[1]})` : ""); wc.style.color = T.words && (n < T.words[0] || n > T.words[1]) ? "var(--warn)" : ""; };
+  const updWc = () => { const n = countWords(ta.value); wc.textContent = `${n} words` + (T.words ? ` (target ${T.words[0]}–${T.words[1]})` : ""); wc.style.color = T.words && (n < T.words[0] || n > T.words[1]) ? "var(--warn)" : ""; };
   ta.addEventListener("input", updWc); updWc();
-  const interim = h("div", { class: "heard small" });
-  const mic = h("button", { class: "mic", onclick: toggleMic }, "🎙 Speak");
-  let micDone = null; // settles when the microphone has sent its last words
-  function toggleMic() {
-    if (tcfRec) { tcfRec.stop(); tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; return; }
-    speakTurn++; if (speakRec) speakRec.stop(); // one microphone at a time
-    let ended; micDone = new Promise(r => ended = r);
-    const session = tcfRec = recognise({
-      onInterim: t => interim.textContent = t,
-      onFinal: alts => { ta.value = (ta.value ? ta.value.trimEnd() + " " : "") + alts[0]; interim.textContent = ""; ta.dispatchEvent(new Event("input")); },
-      onEnd: () => { ended(); if (tcfRec && tcfRec !== session) return; tcfRec = null; mic.classList.remove("on"); mic.textContent = "🎙 Speak"; } });
-    if (tcfRec) { mic.classList.add("on"); mic.textContent = "⏹ Stop"; }
-  }
+  const micBtn = micControl(ta), interim = micBtn.interim, mic = micBtn.btn;
+  // a new try at the same question, since the box can't be edited; a second click confirms
+  const again = h("button", { disabled: true, onclick: () => { if (again.classList.contains("sure")) return renderTcf(task, q, all); again.classList.add("sure"); again.textContent = "Clear and start over?"; },
+    onblur: () => { again.classList.remove("sure"); again.textContent = "Start Over"; } }, "Start Over");
+  ta.addEventListener("input", () => again.disabled = !ta.value.trim());
   let left = T.seconds, prep = T.prep || 0;
   const startBtn = h("button", { class: "primary", onclick: () => {
     startBtn.disabled = true; let phase = prep ? "prep" : "go"; let t = prep || left;
@@ -1150,15 +1188,15 @@ function renderTcf(task, q, all) {
     }, 1000);
   } }, prep ? "Start (2 min prep)" : "Start timer");
   ex.append(h("div", { class: "actions" }, listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🔊 Play"), listenBtn(q.q.replace(/Document \d :|Thème :/g, ""), "🐢 Slow", 0.65), h("button", { onclick: () => en.style.display = "" }, "Show English"), startBtn, timerEl));
-  ex.append(ta, interim, h("div", { class: "row gap" }, T.mode === "speak" ? mic : "", wc));
+  ex.append(ta, interim, h("div", { class: "row gap" }, T.mode === "speak" ? mic : "", spoken ? again : "", wc));
   const done = h("button", { class: "primary", onclick: reveal }, "Show Model Answer");
   const out = h("div"), end = h("div"); // out: the model answer; end: save and next, after the model is shown
   ex.append(h("div", { class: "actions" }, done), out, end);
   let checks = null; // the checklist, made the first time she presses either button
   // stops the timer and the microphone, and lists the answer; resolves once the last spoken words are in the box
   async function finishAnswer() {
-    const last = tcfRec && micDone;
-    stopTcf(); mic.classList.remove("on"); mic.textContent = "🎙 Speak";
+    const last = micBtn.last();
+    stopTcf(); micBtn.off();
     if (!checks) listAnswer();
     if (last) await Promise.race([last, new Promise(r => setTimeout(r, 2000))]);
   }
@@ -1168,19 +1206,20 @@ function renderTcf(task, q, all) {
     const entry = tcfDraft = { date: new Date().toISOString(), task, q: q.q, answer: "", checks: [], saved: false };
     const boxes = list.map(() => h("input", { type: "checkbox", onchange: sync }));
     checks = list.map((c, i) => h("label", {}, boxes[i], " " + c));
-    const saveBtn = h("button", { class: "primary", onclick: () => { entry.saved = true; entry.deleted = false; entry.savedText = ta.value.trim(); sync(); toast("Saved in Your Answers."); } }, "Save My Response");
+    const saveBtn = h("button", { class: "primary", onclick: () => { editedAt = null; entry.saved = true; entry.deleted = false; entry.savedText = ta.value.trim(); sync(); toast("Saved in Your Answers."); } }, "Save My Response");
     const why = h("span", { class: "muted small" });
+    let editedAt = null; // spoken answers: what the box said when she edited the copy in Your Answers; the box itself never changes
     function sync() {
       const text = ta.value.trim(); entry.checks = list.filter((c, i) => boxes[i].checked);
-      if (!entry.deleted) entry.answer = text;
+      if (!entry.deleted && editedAt === null) entry.answer = text;
       if (text && !store.tcf.includes(entry)) { store.tcf.unshift(entry); store.tcf = store.tcf.slice(0, 200); }
-      const same = entry.saved && !entry.deleted && entry.savedText === text;
+      const same = entry.saved && !entry.deleted && (editedAt ?? entry.savedText) === text;
       saveBtn.disabled = !text || same;
       saveBtn.textContent = same ? "Saved ✓" : "Save My Response";
-      why.textContent = text ? "" : "Write an answer above to save it.";
+      why.textContent = text ? "" : spoken ? "Say an answer above to save it." : "Write an answer above to save it.";
       save(); renderTcfPool(); renderTcfHistory();
     }
-    tcfSync = text => { if (text != null) { ta.value = text; updWc(); } sync(); };
+    tcfSync = text => { if (text != null) { if (spoken) editedAt = ta.value.trim(); else { ta.value = text; updWc(); } } sync(); };
     ta.addEventListener("input", sync);
     end.append(h("div", { class: "actions" }, saveBtn, why),
       h("div", { class: "actions" },
@@ -1190,13 +1229,7 @@ function renderTcf(task, q, all) {
   }
   function reveal() {
     finishAnswer(); done.remove();
-    const modelEn = h("div", { class: "model english", hidden: true }, q.modelEn);
-    const enBtn = h("button", { onclick: () => { modelEn.hidden = !modelEn.hidden; enBtn.textContent = modelEn.hidden ? "Show English" : "Hide English"; } }, "Show English");
-    out.append(h("div", { class: "feedback" },
-      h("h3", {}, "Model answer"), h("div", { class: "model" }, q.model), modelEn,
-      q.tip ? h("div", { class: "tip" }, q.tip) : null,
-      h("div", { class: "actions" }, listenBtn(q.model, "🔊 Hear the model"), enBtn, h("button", { onclick: () => { speakCustom(q.model); $("#speakArea").scrollIntoView({ behavior: "smooth" }); } }, "Practise saying it")),
-      h("h3", { style: "margin-top:12px" }, "Checklist"), h("div", { class: "checklist" }, ...checks)));
+    out.append(modelAnswer(task, q, checks));
   }
 }
 function fmt(s) { return `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, "0")}`; }
@@ -1349,6 +1382,7 @@ function describe(id) {
   if (it.kind === "t3") return `${it.data.q} (Task 3 opinion, ${T3_LEVELS[it.level].name})`;
   if (it.kind === "num") return `Number you heard: ${it.data.show}`;
   if (it.kind === "mcq") return it.data.q;
+  if (it.kind === "dic") return `Dictation: ${it.data.text.split(" ").slice(0, 2).join(" ")}…`; // not the whole sentence: it's the answer
   return it.data.prompt + (it.data.clue ? `  (${it.data.clue})` : "");
 }
 // keep the Weak Spots page up to date while she drills on it: once per answer, without touching the drill itself
@@ -1534,7 +1568,7 @@ function init() {
   $("#compTask3").onclick = () => startTask3();
   $("#compNumbers").onclick = () => startNumbers();
   $("#b2Toggle").onchange = e => { store.settings.b2 = e.target.checked; save(); startComp(compKind); };
-  $("#warmupBtn").onclick = () => startWarmup();
+  $("#warmupBtn").onclick = () => startWarmup(); $("#mockBtn").onclick = mockIntro;
   $("#weakStart").onclick = () => startWeak(false);
   $("#weakAll").onclick = () => startWeak(true);
   const rate = $("#rateSel"); rate.value = store.settings.rate || 0.85; $("#rateVal").textContent = rate.value + "×";
